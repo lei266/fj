@@ -107,7 +107,7 @@
       .x-checks li > span:nth-child(2) { flex: 1; min-width: 0; }
       .x-checks small { display: block; font: var(--type-caption); color: var(--text-secondary); }
       .x-tick { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-pill); border: 1.5px solid var(--stroke-primary); font: var(--type-caption); color: transparent; }
-      .x-checks li.is-done .x-tick { background: var(--fill-system-green); border-color: var(--fill-system-green); color: var(--text-primary-on); }
+      .x-checks li.is-done .x-tick { background: color-mix(in srgb, var(--fill-system-green) 22%, var(--fill-primary-on)); border-color: var(--fill-system-green); color: var(--text-primary); }
       .x-checks li.is-done > span:nth-child(2) { color: var(--text-secondary); }
       .x-vslot { display: grid; gap: 16px; }
       .x-vslot .x-video { gap: 10px; }
@@ -145,6 +145,74 @@
       .x-method > div { display: grid; gap: 14px; padding-bottom: 18px; }
       .x-method ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; font: var(--type-small); color: var(--text-secondary); }
       .x-method ol b { color: var(--text-primary); font-weight: var(--weight-medium); }
+      .x-cue { animation: x-cue 1200ms var(--ease-out); }
+      @keyframes x-cue { 0%, 40% { box-shadow: 0 0 0 3px var(--fill-primary); border-radius: var(--r-l); } 100% { box-shadow: 0 0 0 0 transparent; } }
+      @media (prefers-reduced-motion: reduce) { .x-cue { animation: none; outline: 3px solid var(--fill-primary); outline-offset: 2px; } }
+      /* 功法图谱 */
+      .x-gmotto { font: var(--type-heading); line-height: 1.5; text-wrap: balance; }
+      .x-grealm { gap: 14px; }
+      .x-grealm.is-break { animation: x-gpop 900ms var(--ease-out); }
+      @keyframes x-gpop { 0% { transform: scale(1); } 30% { transform: scale(1.025); box-shadow: 0 0 0 4px var(--fill-system-green); } 100% { transform: scale(1); box-shadow: 0 0 0 0 transparent; } }
+      .x-grealm__top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .x-grealm__name { font: var(--type-title); }
+      .x-grealm__qi { font: var(--type-figure); }
+      .x-grealm__qi small { font: var(--type-small); color: var(--text-secondary); margin-left: 6px; }
+      .x-gladder { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+      .x-gladder li { padding: 4px 10px; border-radius: var(--r-pill); border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); font: var(--type-caption); color: var(--text-secondary); }
+      .x-gladder li.is-past { color: var(--text-primary); }
+      .x-gladder li.is-cur { background: var(--fill-primary); color: var(--text-primary-on); border-color: transparent; }
+      .x-gmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+      .x-gvol { display: grid; gap: 2px; align-content: start; min-height: 104px; padding: 14px 16px; text-align: left; border: 1px solid var(--stroke-secondary); border-radius: var(--r-m); background: var(--fill-tertiary); color: var(--text-primary); font: var(--type-small); }
+      .x-gvol b { font: var(--type-label); font-weight: var(--weight-medium); }
+      .x-gvol small { font: var(--type-caption); color: var(--text-secondary); }
+      .x-gvol i { font: var(--type-caption); font-style: normal; color: var(--text-secondary); }
+      .x-gvol.is-open { background: var(--fill-primary); color: var(--text-primary-on); border-color: transparent; cursor: pointer; }
+      .x-gvol.is-open small, .x-gvol.is-open i { color: inherit; opacity: 0.8; }
+      .x-gvol.is-open:hover { box-shadow: inset 0 0 0 100px var(--hover-wash-primary-on); }
+      .x-gvol:disabled { cursor: default; }
+      .x-gtrial { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font: var(--type-caption); color: var(--text-secondary); }
+      .x-gtrial::before, .x-gtrial::after { content: ""; flex: 1; border-top: 1px dashed var(--stroke-primary); }
+      .x-gprompt { font: var(--type-label); color: var(--text-secondary); }
+      .x-ghint { font: var(--type-heading); letter-spacing: 0.08em; }
+      .x-gin { display: block; width: 100%; min-height: var(--tap); padding: 0 14px; border: 1px solid var(--stroke-primary); border-radius: var(--r-s); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-body); font-size: 16px; }
+      .x-gin:focus { outline: 2px solid var(--fill-primary); outline-offset: 1px; }
+      .x-gin:disabled { color: var(--text-secondary); }
+      .x-gword { font: var(--type-display); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+      .x-gipa { font: var(--type-body); color: var(--text-secondary); margin-left: 8px; letter-spacing: 0; }
+      .x-groots { display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-groot { display: inline-flex; align-items: baseline; gap: 6px; padding: 8px 14px; border-radius: var(--r-pill); background: var(--fill-primary-on); border: 1px solid var(--stroke-primary); font: var(--type-small); }
+      .x-groot b { font-weight: var(--weight-bold); }
+      .x-groot small { font: var(--type-caption); color: var(--text-secondary); }
+      .x-gok { font: var(--type-label); }
+      .x-gok.is-yes::before { content: "✓ "; color: var(--fill-system-green); }
+      .x-gok.is-no::before { content: "✗ "; color: var(--fill-system-red); }
+      .x-gdots { display: flex; flex-wrap: wrap; justify-content: center; }
+      .x-gdots button { display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; border: 0; background: transparent; cursor: pointer; }
+      .x-gdots span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: var(--r-pill); border: 1.5px solid var(--stroke-primary); background: var(--fill-primary-on); color: var(--text-secondary); font: var(--type-caption); }
+      .x-gdots button.is-cur span { border: 2px solid var(--fill-primary); color: var(--text-primary); }
+      .x-gdots button.is-done span { background: color-mix(in srgb, var(--fill-system-green) 22%, var(--fill-primary-on)); border-color: var(--fill-system-green); color: var(--text-primary); }
+      .x-gmer { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+      .x-gmer > div { display: grid; gap: 12px; align-content: start; padding: 18px; border-radius: var(--r-l); background: var(--fill-tertiary); }
+      .x-gmer h3 { font: var(--type-heading); }
+      .x-gmer h3 small { font: var(--type-small); color: var(--text-secondary); margin-left: 6px; }
+      .x-gchips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .x-gchips span { padding: 4px 10px; border-radius: var(--r-pill); background: var(--fill-primary-on); font: var(--type-small); }
+      .x-gmer .x-word { justify-self: start; }
+      .x-gmer .x-word:disabled { cursor: default; color: var(--text-secondary); }
+      .x-gq { display: grid; gap: 10px; padding: 16px 0; border-top: 1px solid var(--stroke-secondary); }
+      .x-gq:first-of-type { border-top: 0; padding-top: 0; }
+      .x-gq__in { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+      .x-gquiz { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: q; }
+      .x-gquiz li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 12px; align-items: center; font: var(--type-body); }
+      .x-gquiz li .x-gok { grid-column: 1 / -1; }
+      #g-vol, #g-cardbox { scroll-margin-top: 84px; }
+      .x-gnext { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; font: var(--type-label); }
+      @media (prefers-reduced-motion: reduce) { .x-grealm.is-break { animation: none; } }
+      @media (max-width: 599px) {
+        .x-gquiz li { grid-template-columns: 1fr; }
+        .x-gword { font: var(--type-title); font-size: 30px; }
+        .x-gnext { grid-template-columns: 1fr; }
+      }
       @media (max-width: 599px) {
         .x-task { font: var(--type-title); font-weight: var(--weight-medium); }
         .x-big { font-size: 20px; }
@@ -227,6 +295,240 @@
               </div>
             </details>
           </div>
+        </section>
+
+        <section class="section" id="gongfa" data-nav="功法图谱" aria-label="功法图谱">
+          <div class="head">
+            <p class="head__eyebrow">功法图谱 · 初中到雅思 · 词根造词</p>
+            <h2>功法图谱</h2>
+            <p class="x-gmotto" id="g-motto"></p>
+          </div>
+          <div class="x-trainer">
+            <article class="x-card x-grealm" id="g-realmcard" aria-label="境界">
+              <p class="x-label">当前境界</p>
+              <div class="x-grealm__top">
+                <p class="x-grealm__name" id="g-realm">斗之气</p>
+                <p class="x-grealm__qi"><span id="g-qi">0</span><small>斗气</small></p>
+              </div>
+              <div class="x-track" aria-hidden="true"><span id="g-fill"></span></div>
+              <p class="x-progress" id="g-next" aria-live="polite"></p>
+              <ol class="x-gladder" id="g-ladder" aria-label="境界阶梯"></ol>
+              <p class="fineprint" id="g-rule"></p>
+              <p class="fineprint" id="g-savenote" hidden>预览中进度不保存，GitHub Pages 上会保存</p>
+            </article>
+
+            <div class="x-block">
+              <p class="x-label">十二卷 · 三重试炼</p>
+              <div class="x-gmap" id="g-map"></div>
+            </div>
+
+            <div class="x-trainer" id="g-vol">
+              <div class="x-card">
+                <p class="x-label">正在修炼</p>
+                <h2 id="g-volname"></h2>
+                <p class="x-para" id="g-intro"></p>
+              </div>
+              <div class="x-flow" aria-label="修炼七步">
+                <p class="x-label">修炼七步</p>
+                <ol id="g-steps"></ol>
+              </div>
+
+              <div class="x-block" id="g-cardbox">
+                <div class="x-bar">
+                  <p class="x-progress" aria-live="polite">主诀 <b id="g-pos">1</b> / <span id="g-total">10</span> · 已掌握 <b id="g-mcount">0</b></p>
+                </div>
+                <div class="x-gdots" id="g-dots" aria-label="选择主诀"></div>
+                <article class="x-card" id="g-card" aria-live="polite"></article>
+                <div class="x-actions x-actions--two">
+                  <button class="x-main x-main--quiet" type="button" id="g-prev">← 上一诀</button>
+                  <button class="x-main x-main--quiet" type="button" id="g-nextcard">下一诀 →</button>
+                </div>
+              </div>
+
+              <div class="x-block">
+                <p class="x-label">经脉图 · 八条词根</p>
+                <p class="x-sub">一条经脉通了，一串招式都活了。读完这条经脉上的每个词，就点「打通」。</p>
+                <div class="x-gmer" id="g-mer"></div>
+              </div>
+
+              <div class="x-card">
+                <p class="x-label">自创一招 · 用词根造词</p>
+                <div id="g-sc"></div>
+              </div>
+
+              <div class="x-card">
+                <p class="x-label">卷末小测 · 看中文写主诀</p>
+                <ol class="x-gquiz" id="g-quiz"></ol>
+                <button class="x-main" type="button" id="g-submit">交卷</button>
+                <div class="x-block" id="g-result" aria-live="polite" hidden></div>
+              </div>
+
+              <div class="x-card">
+                <p class="x-label">合卷</p>
+                <p class="x-para" id="g-after"></p>
+                <p class="x-sub" id="g-commit"></p>
+                <label class="x-gnext"><span>下次开卷：</span><input class="x-gin" id="g-nextopen" type="text" placeholder="例如：周六 早上 8 点" /></label>
+              </div>
+            </div>
+          </div>
+          <p class="x-toast" id="g-toast" role="status" hidden></p>
+          <script type="application/json" id="gongfa-data">
+{
+  "board": "功法图谱",
+  "motto": "先让概念在心里长出来，再用一个词把它叫出名字。",
+  "realms": ["斗之气", "斗者", "斗师", "大斗师", "斗灵", "斗王", "斗皇", "斗宗", "斗尊", "斗圣", "斗帝"],
+  "realm_rule": "每掌握 1 个主诀 +10 斗气，每打通 1 条经脉 +15，每学会 1 个招式 +3；每 60 斗气突破一个境界。卷末小测全对额外 +30。",
+  "volumes": [
+    {"no": 1, "name": "识人篇", "en": "Personality Types", "theme": "看透一个人的性格", "status": "open"},
+    {"no": 2, "name": "医道篇", "en": "Doctors", "theme": "各科医师", "status": "locked"},
+    {"no": 3, "name": "百工篇", "en": "Practitioners", "theme": "各行从业者", "status": "locked"},
+    {"no": 4, "name": "格物篇", "en": "Science & Scientists", "theme": "学科与学者", "status": "locked"},
+    {"no": 5, "name": "诡言篇", "en": "Liars & Lying", "theme": "说谎与骗子", "status": "locked"},
+    {"no": 6, "name": "身法篇", "en": "Actions", "theme": "动作与行为", "status": "locked"},
+    {"no": 7, "name": "口诀篇", "en": "Speech Habits", "theme": "说话方式", "status": "locked"},
+    {"no": 8, "name": "破敌篇", "en": "Insults", "theme": "形容对手（贬）", "status": "locked"},
+    {"no": 9, "name": "结友篇", "en": "Flattery", "theme": "赞美朋友（褒）", "status": "locked"},
+    {"no": 10, "name": "天象篇", "en": "Phenomena", "theme": "常见现象", "status": "locked"},
+    {"no": 11, "name": "世事篇", "en": "What Goes On", "theme": "事态与过程", "status": "locked"},
+    {"no": 12, "name": "百相篇", "en": "Personal Characteristics", "theme": "各种个性", "status": "locked"}
+  ],
+  "trials": ["第一重试炼（卷一至五后）", "第二重试炼（卷六至九后）", "第三重试炼（卷十至十二后）"],
+  "volume1": {
+    "name": "卷一 · 识人篇",
+    "intro": "炼药要识药性，修炼要先识人。这一卷你将学会十个看透人心的主诀，再从八条经脉里长出三十多个招式。",
+    "steps": ["读剧场，先在心里想出这种人", "看首字母提示，试着叫出它的名字", "揭晓主诀，读出声", "拆经脉（词根）", "边界判断：是不是？", "学招式（同族词）", "自创一招（用词根造词）"],
+    "cards": [
+      {
+        "id": "egoist", "word": "egoist", "ipa": "/ˈiːɡoʊɪst/", "hint": "e _ _ _ _ _ (6)",
+        "scene": "拍卖会上，有人开口第一句永远是：“这对我有什么好处？”同门遇险，他先算自己会不会吃亏；资源分配，他只盯着自己那一份。他不一定吹嘘，只是凡事以“我的利益”为第一。",
+        "concept": "凡事只顾自己利益的人",
+        "roots": [{"root": "ego", "lang": "拉丁", "meaning": "我"}, {"root": "-ist", "lang": "后缀", "meaning": "……的人"}],
+        "example_en": "The egoist offered help only when the reward was his.",
+        "example_zh": "那个利己者只在好处归他时才肯出手。",
+        "boundary": {"q": "egoist 一定很爱吹嘘自己吗？", "a": "不一定", "why": "egoist 重在“只顾自己利益”；整天把自己挂嘴边的是 egotist（多一个 t，记成 talk）。"},
+        "family": ["egoism 利己主义", "egoistic 利己的"]
+      },
+      {
+        "id": "egotist", "word": "egotist", "ipa": "/ˈiːɡətɪst/", "hint": "e _ _ _ _ _ _ (7)",
+        "scene": "酒楼里有个人，不管别人聊什么，他都能拐回自己：“我当年三星斗者时……”“我那炉丹药……”他的谈话只有一根弦，弹来弹去都是他自己。",
+        "concept": "总在谈论、夸耀自己的人",
+        "roots": [{"root": "ego", "lang": "拉丁", "meaning": "我"}, {"root": "t", "lang": "记忆钩", "meaning": "多的 t = talk 说"}],
+        "example_en": "Every story the egotist told ended with his own victory.",
+        "example_zh": "那个自吹自擂的人讲的每个故事，结局都是他自己赢。",
+        "boundary": {"q": "egotist 一定不肯帮别人吗？", "a": "不一定", "why": "egotist 的毛病是嘴上离不开自己，不一定自私；只顾利益的是 egoist。"},
+        "family": ["egotism 自我吹嘘", "egotistic(al) 自负的"]
+      },
+      {
+        "id": "altruist", "word": "altruist", "ipa": "/ˈæltruɪst/", "hint": "a _ _ _ _ _ _ _ (8)",
+        "scene": "你自己的斗气还没稳，却把唯一一枚聚气丹塞给了受伤的陌生少年。你没想过回报，只觉得“他更需要”。你总把别人的处境放在自己前面。",
+        "concept": "真心为他人着想、愿意付出的人",
+        "roots": [{"root": "alter", "lang": "拉丁", "meaning": "另一个、他人"}],
+        "example_en": "A true altruist gives without keeping score.",
+        "example_zh": "真正的利他者付出时从不记账。",
+        "boundary": {"q": "altruist 帮人时会先算回报吗？", "a": "不会", "why": "altruist 的核心是“为了他人”；先算账就回到 egoist 了。"},
+        "family": ["altruism 利他主义", "altruistic 无私的"]
+      },
+      {
+        "id": "introvert", "word": "introvert", "ipa": "/ˈɪntrəvɜːrt/", "hint": "i _ _ _ _ _ _ _ _ (9)",
+        "scene": "宗门大比后大家去庆功，你却回到后山石洞，一个人复盘每一招。你不是讨厌人，只是能量从内心来，独处让你充电，热闹让你耗电。",
+        "concept": "心思向内、从独处中获得能量的人",
+        "roots": [{"root": "intro-", "lang": "拉丁", "meaning": "向内"}, {"root": "verto", "lang": "拉丁", "meaning": "转"}],
+        "example_en": "The introvert recharged in silence after the tournament.",
+        "example_zh": "大比结束后，那个内向的人在安静中恢复元气。",
+        "boundary": {"q": "introvert 一定讨厌别人吗？", "a": "不一定", "why": "内向说的是注意力和能量朝内，不是厌恶人；厌恶人类的是 misanthrope。"},
+        "family": ["introverted 内向的", "introversion 内向性"]
+      },
+      {
+        "id": "extrovert", "word": "extrovert", "ipa": "/ˈekstrəvɜːrt/", "hint": "e _ _ _ _ _ _ _ _ (9)",
+        "scene": "你一进坊市，三分钟就和摊主称兄道弟，五分钟拉起一支探险小队。人越多你越精神，心思总朝外面的世界跑。",
+        "concept": "心思向外、在人群中获得能量的人",
+        "roots": [{"root": "extro-", "lang": "拉丁", "meaning": "向外"}, {"root": "verto", "lang": "拉丁", "meaning": "转"}],
+        "example_en": "Within minutes the extrovert had formed a new team.",
+        "example_zh": "没几分钟，那个外向的人就拉起了一支新队伍。",
+        "boundary": {"q": "extrovert 就一定肤浅吗？", "a": "不是", "why": "外向只描述能量方向，与深浅无关。"},
+        "family": ["extroverted 外向的", "extroversion 外向性"]
+      },
+      {
+        "id": "ambivert", "word": "ambivert", "ipa": "/ˈæmbivɜːrt/", "hint": "a _ _ _ _ _ _ _ (8)",
+        "scene": "该冲锋时你在人群里指挥若定，事后又需要一整天闭关恢复。你既不全朝内，也不全朝外——大多数修炼者，其实都是你这样。",
+        "concept": "内外兼有、两边都能转的人",
+        "roots": [{"root": "ambi-", "lang": "拉丁", "meaning": "两边、双"}, {"root": "verto", "lang": "拉丁", "meaning": "转"}],
+        "example_en": "Most of us are ambiverts, social one day and solitary the next.",
+        "example_zh": "我们大多是中间性格，今天爱热闹，明天想独处。",
+        "boundary": {"q": "ambivert 是“性格不稳定”的意思吗？", "a": "不是", "why": "它只说明两种倾向都有，是很常见、很正常的状态。"},
+        "family": ["ambidextrous 双手同样灵巧的（ambi- 双）", "ambiguous 模棱两可的（ambi- 两边）"]
+      },
+      {
+        "id": "misanthrope", "word": "misanthrope", "ipa": "/ˈmɪsənθroʊp/", "hint": "m _ _ _ _ _ _ _ _ _ _ (11)",
+        "scene": "那位隐居魔兽山脉深处的老者，被人背叛过太多次。他说：“人这种东西，没一个靠得住。”他不是怕人，是从心底厌恶整个人类。",
+        "concept": "厌恶、不信任整个人类的人",
+        "roots": [{"root": "misein", "lang": "希腊", "meaning": "憎恨"}, {"root": "anthropos", "lang": "希腊", "meaning": "人类"}],
+        "example_en": "Years of betrayal had turned the old master into a misanthrope.",
+        "example_zh": "多年的背叛让那位老宗师变成了厌世者。",
+        "boundary": {"q": "misanthrope 和 introvert 是一回事吗？", "a": "不是", "why": "introvert 只是爱独处，misanthrope 是讨厌人类。一个关于能量，一个关于态度。"},
+        "family": ["misanthropy 厌世", "misanthropic 厌恶人类的", "philanthropist 慈善家（爱人类的人）", "anthropology 人类学"]
+      },
+      {
+        "id": "misogynist", "word": "misogynist", "ipa": "/mɪˈsɒdʒɪnɪst/", "hint": "m _ _ _ _ _ _ _ _ _ (10)",
+        "scene": "有个长老一听说女弟子夺魁就冷笑：“女人修什么炼。”他看不起、也厌恶所有女性，不论她们多强。",
+        "concept": "厌恶或轻视女性的人",
+        "roots": [{"root": "misein", "lang": "希腊", "meaning": "憎恨"}, {"root": "gyne", "lang": "希腊", "meaning": "女人"}],
+        "example_en": "Her victory silenced the misogynist elder.",
+        "example_zh": "她的胜利让那个厌女的长老闭了嘴。",
+        "boundary": {"q": "单身汉一定是 misogynist 吗？", "a": "不是", "why": "不结婚和厌恶女性是两回事；不愿结婚的是 misogamist。"},
+        "family": ["misogyny 厌女症", "misogynous / misogynistic 厌女的", "gynecologist 妇科医生（gyne 女人）"]
+      },
+      {
+        "id": "misogamist", "word": "misogamist", "ipa": "/mɪˈsɒɡəmɪst/", "hint": "m _ _ _ _ _ _ _ _ _ (10)",
+        "scene": "家族三番五次给你安排联姻，你都一口回绝：“婚姻是个牢笼，谁想住进牢笼？”你不讨厌任何人，只是讨厌婚姻这件事本身。",
+        "concept": "厌恶婚姻制度的人",
+        "roots": [{"root": "misein", "lang": "希腊", "meaning": "憎恨"}, {"root": "gamos", "lang": "希腊", "meaning": "婚姻"}],
+        "example_en": "Three arranged marriages later, he was a confirmed misogamist.",
+        "example_zh": "推掉三次联姻之后，他成了铁杆的厌婚者。",
+        "boundary": {"q": "misogamist 一定厌恶女性吗？", "a": "不一定", "why": "他反感的是婚姻制度，不是某个性别。"},
+        "family": ["misogamy 厌婚", "monogamy 一夫一妻（monos 一）", "bigamy 重婚（bi- 二）", "polygamy 多配偶（polys 多）"]
+      },
+      {
+        "id": "ascetic", "word": "ascetic", "ipa": "/əˈsetɪk/", "hint": "a _ _ _ _ _ _ (7)",
+        "scene": "你住在山巅草庐，一日一餐，冬不生火，金币灵石全数散去。不是没钱，是你主动放弃一切享乐，只为心无杂念地修行。",
+        "concept": "主动放弃享乐、过清苦生活的人",
+        "roots": [{"root": "asketes", "lang": "希腊", "meaning": "僧侣、隐修者"}],
+        "example_en": "The ascetic slept on stone and ate one meal a day.",
+        "example_zh": "那位苦修者睡石板，一天只吃一顿饭。",
+        "boundary": {"q": "穷得吃不上饭的人就是 ascetic 吗？", "a": "不是", "why": "ascetic 的关键是“自愿”放弃享乐；被迫的贫穷不算。"},
+        "family": ["asceticism 禁欲主义", "ascetic（形容词）苦行的"]
+      }
+    ],
+    "meridians": [
+      {"root": "ego", "meaning": "我", "words": ["egoist", "egotist", "egocentric 自我中心的", "egomaniac 极度自恋者", "alter ego 另一个我、知己"]},
+      {"root": "alter", "meaning": "另一个", "words": ["altruist", "alternate 交替", "alternative 另一选择", "alter 改变", "altercation 激烈争吵（因为有“另一种”意见）"]},
+      {"root": "verto", "meaning": "转", "words": ["introvert", "extrovert", "ambivert"]},
+      {"root": "dexter / sinister", "meaning": "右手 / 左手", "words": ["dexterous 灵巧的", "ambidextrous 双手灵巧的", "sinister 险恶的（左手被古人视为不祥）"]},
+      {"root": "misein", "meaning": "憎恨", "words": ["misanthrope", "misogynist", "misogamist"]},
+      {"root": "anthropos", "meaning": "人类", "words": ["misanthrope", "philanthropist 慈善家", "anthropology 人类学"]},
+      {"root": "gyne", "meaning": "女人", "words": ["misogynist", "gynecologist 妇科医生"]},
+      {"root": "gamos", "meaning": "婚姻", "words": ["misogamist", "monogamy 一夫一妻", "bigamy 重婚", "polygamy 多配偶"]}
+    ],
+    "self_create": [
+      {"q": "anthropos = 人类，-centric = 以……为中心。“认为人类是宇宙中心的”怎么说？", "a": "anthropocentric"},
+      {"q": "gyne = 女人，-cracy = 统治。“女性掌权的统治”怎么说？", "a": "gynecocracy"},
+      {"q": "misein = 憎恨，logos = 道理、言辞。“厌恶讲道理和辩论的人”怎么说？", "a": "misologist"}
+    ],
+    "quiz": [
+      {"q": "只顾自己利益的人", "a": "egoist"},
+      {"q": "总把自己挂嘴边的人", "a": "egotist"},
+      {"q": "愿为他人付出的人", "a": "altruist"},
+      {"q": "从独处中获得能量的人", "a": "introvert"},
+      {"q": "内外两边都能转的人", "a": "ambivert"},
+      {"q": "厌恶整个人类的人", "a": "misanthrope"},
+      {"q": "厌恶婚姻的人", "a": "misogamist"},
+      {"q": "自愿过清苦生活的人", "a": "ascetic"}
+    ],
+    "after_class": "心笔：今天读英文时，遇到带 ego / alter / anthropos / gamos 的生词，停一秒，猜意思，读出声，然后继续读。猜错没关系，重逢就是复习。",
+    "commit": "合卷前写下：下次开卷是哪天、几点？"
+  }
+}
+          </script>
         </section>
 
         <section class="section" id="cards" data-nav="词卡库" aria-label="词卡库">
@@ -1660,6 +1962,8 @@
           S.armed = true;
           var target = S.level === 0 ? $("r-videoblock") : $("r-ws");
           target.scrollIntoView({ behavior: "smooth", block: "start" });
+          target.classList.remove("x-cue"); void target.offsetWidth; target.classList.add("x-cue");
+          toast(S.level === 0 ? "开始：先看带背视频" : "开始：" + $("r-start").textContent.replace(/^开始 · /, ""));
           if (S.level > 0) {
             var c = active(); if (c && c.start) c.start();
             var box = S.tab === "yday" ? $("r-ws-yday") : $("r-ws-today");
@@ -1683,7 +1987,7 @@
           if (S.level >= 1) items.push({ t: "今天的步骤 · " + sc.s + " " + sc.full, s: S.prog || parasLabel(sc.paras), ok: S.stepDone });
           if (S.level === 2 && yd) items.push({ t: "加练 · 昨天的" + SCHED[yd.d].s + " " + SCHED[yd.d].full, s: "在下面切到「加练」", ok: S.ydayDone });
           $("r-checks").innerHTML = items.map(function (it) {
-            return '<li class="' + (it.ok ? "is-done" : "") + '"><span class="x-tick" aria-hidden="true">✓</span><span>' + esc(it.t) + "<small>" + esc(it.s) + "</small></span>" + (it.ok ? '<span class="chip">完成</span>' : "") + "</li>";
+            return '<li class="' + (it.ok ? "is-done" : "") + '"><span class="x-tick" aria-hidden="true">' + (it.ok ? "✓" : "") + '</span><span>' + esc(it.t) + "<small>" + esc(it.s) + "</small></span>" + (it.ok ? '<span class="chip">完成</span>' : "") + "</li>";
           }).join("");
           var complete = (vs.ok || !vs.need) && (S.level === 0 || S.stepDone) && !(S.level === 2 && yd && !S.ydayDone);
           if (S.level >= 1 && !vs.need && !S.stepDone) complete = false;
@@ -2161,6 +2465,241 @@
         };
 
         renderAll();
+      })();
+    </script>
+    <script>
+      (function () {
+        function $(id) { return document.getElementById(id); }
+        function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+        var D = JSON.parse($("gongfa-data").textContent);
+        var V = D.volume1, R = D.realms, KEY = "fenjue_gongfa_v1", canSave = true;
+        var S = { m: {}, mer: {}, sc: {}, quiz: false, commit: "", card: 0 };
+        try {
+          localStorage.setItem(KEY + "_t", "1"); localStorage.removeItem(KEY + "_t");
+          var raw = localStorage.getItem(KEY);
+          if (raw) { var o = JSON.parse(raw); for (var k in S) if (o && o[k] !== undefined) S[k] = o[k]; }
+        } catch (e) { canSave = false; }
+        if (!canSave) $("g-savenote").hidden = false;
+        function save() {
+          if (!canSave) return;
+          try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { canSave = false; $("g-savenote").hidden = false; }
+        }
+        function n(o, v) { var c = 0; for (var k in o) if (o[k] === v) c++; return c; }
+        function points() { return 10 * n(S.m, true) + 15 * n(S.mer, true) + 3 * n(S.sc, 1) + (S.quiz ? 30 : 0); }
+        function realmOf(p) { return Math.min(Math.floor(p / 60), R.length - 1); }
+        function toast(msg) {
+          var t = $("g-toast"); t.textContent = msg; t.hidden = false;
+          clearTimeout(toast.tm); toast.tm = setTimeout(function () { t.hidden = true; }, 2600);
+        }
+        function award(msg, fn) {
+          var before = realmOf(points());
+          fn(); save(); renderRealm();
+          var after = realmOf(points());
+          if (after > before) {
+            toast("突破！晋入 " + R[after]);
+            var c = $("g-realmcard"); c.classList.remove("is-break"); void c.offsetWidth; c.classList.add("is-break");
+            return true;
+          }
+          toast(msg);
+          return false;
+        }
+
+        /* 境界 */
+        $("g-motto").textContent = "「" + D.motto + "」";
+        $("g-rule").textContent = D.realm_rule;
+        function renderRealm() {
+          var p = points(), r = realmOf(p);
+          $("g-realm").textContent = R[r];
+          $("g-qi").textContent = p;
+          if (r < R.length - 1) {
+            var need = (r + 1) * 60;
+            $("g-fill").style.width = ((p - r * 60) / 60) * 100 + "%";
+            $("g-next").innerHTML = "距 <b>" + esc(R[r + 1]) + "</b> 还差 <b>" + (need - p) + "</b> 斗气";
+          } else {
+            $("g-fill").style.width = "100%";
+            $("g-next").textContent = "已至巅峰";
+          }
+          $("g-ladder").innerHTML = R.map(function (name, i) {
+            return '<li class="' + (i < r ? "is-past" : i === r ? "is-cur" : "") + '"' + (i === r ? ' aria-current="step"' : "") + ">" + esc(name) + "</li>";
+          }).join("");
+        }
+
+        /* 图谱 */
+        var map = $("g-map"), html = "";
+        D.volumes.forEach(function (v, i) {
+          var open = v.status === "open";
+          html += '<button type="button" class="x-gvol' + (open ? " is-open" : "") + '"' + (open ? ' data-open="1" aria-controls="g-vol"' : " disabled") + ">" +
+            "<small>卷" + v.no + (open ? "" : " · 🔒") + "</small><b>" + esc(v.name) + '</b><small lang="en">' + esc(v.en) + "</small><i>" + esc(v.theme) + "</i>" +
+            (open ? "<i>已开放 · 点击修炼</i>" : "<i>即将开放</i>") + "</button>";
+          var t = i === 4 ? 0 : i === 8 ? 1 : i === 11 ? 2 : -1;
+          if (t >= 0) html += '<p class="x-gtrial">⚔ ' + esc(D.trials[t]) + "</p>";
+        });
+        map.innerHTML = html;
+        map.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-open]");
+          if (!b) return;
+          $("g-vol").hidden = false;
+          $("g-vol").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        /* 卷一 */
+        $("g-volname").textContent = V.name;
+        $("g-intro").textContent = V.intro;
+        $("g-steps").innerHTML = V.steps.map(function (s, i) { return '<li><span class="x-n">' + (i + 1) + "</span><span>" + esc(s) + "</span></li>"; }).join("");
+
+        var cards = V.cards, cur = Math.min(Math.max(+S.card || 0, 0), cards.length - 1);
+        var stage = cards.map(function (c) { return S.m[c.id] ? 2 : 0; });
+        var guess = cards.map(function () { return ""; });
+        var judged = cards.map(function () { return null; });
+        $("g-total").textContent = cards.length;
+
+        function opposite(a) { return a.charAt(0) === "不" ? a.slice(1) : "不" + a; }
+        function renderDots() {
+          $("g-dots").innerHTML = cards.map(function (c, i) {
+            var done = S.m[c.id];
+            return '<button type="button" data-i="' + i + '" class="' + (i === cur ? "is-cur " : "") + (done ? "is-done" : "") + '" aria-label="第 ' + (i + 1) + " 诀" + (done ? "，已掌握" : "") + '"' + (i === cur ? ' aria-current="true"' : "") + "><span>" + (done ? "✓" : i + 1) + "</span></button>";
+          }).join("");
+          $("g-pos").textContent = cur + 1;
+          $("g-mcount").textContent = n(S.m, true);
+          $("g-prev").disabled = cur === 0;
+          $("g-nextcard").disabled = cur === cards.length - 1;
+        }
+        function renderCard() {
+          var c = cards[cur], st = stage[cur], h = "";
+          h += '<div class="x-block"><p class="x-label">第 ' + (cur + 1) + ' 诀 · 剧场</p><p class="x-story">' + esc(c.scene) + '</p><p class="x-gprompt">先在心里想：这是一种什么样的人？</p></div>';
+          if (st === 0) h += '<button class="x-main" type="button" data-g="hint">看提示</button>';
+          if (st >= 1) {
+            h += '<div class="x-block"><p class="x-label">提示</p><p class="x-ghint" lang="en">' + esc(c.hint) + "</p>";
+            if (st === 1) h += '<label class="x-label" for="g-guess">试着叫出它的名字（可不填）</label><input class="x-gin" id="g-guess" type="text" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(guess[cur]) + '" />';
+            h += "</div>";
+            if (st === 1) h += '<button class="x-main" type="button" data-g="reveal">揭晓主诀</button>';
+          }
+          if (st === 2) {
+            var g = guess[cur].trim();
+            h += '<hr class="x-divider" />';
+            h += '<div class="x-block"><p class="x-label">主诀</p><p class="x-gword" lang="en">' + esc(c.word) + '<span class="x-gipa">' + esc(c.ipa) + '</span></p><p class="x-zh">' + esc(c.concept) + "</p>";
+            if (g) h += '<p class="x-gok ' + (g.toLowerCase() === c.word.toLowerCase() ? 'is-yes">你叫对了：' : 'is-no">你猜的是：') + '<span lang="en">' + esc(g) + "</span></p>";
+            h += '<div class="x-row"><button class="x-word" type="button" data-g="speak">🔊 读主诀和例句</button><span class="fineprint">读出声，跟着念一遍</span></div></div>';
+            h += '<div class="x-block"><p class="x-label">经脉</p><div class="x-groots">' + c.roots.map(function (r) {
+              return '<span class="x-groot"><b lang="en">' + esc(r.root) + "</b><small>" + esc(r.lang) + "</small>" + esc(r.meaning) + "</span>";
+            }).join("") + "</div></div>";
+            var b = c.boundary, opts = [opposite(b.a), b.a], j = judged[cur];
+            h += '<div class="x-ans"><p class="x-label">边界判断</p><h3>' + esc(b.q) + '</h3><div class="x-row">' + opts.map(function (o) {
+              return '<button class="x-word' + (j === o ? " is-on" : "") + '" type="button" data-judge="' + esc(o) + '" aria-pressed="' + (j === o) + '">' + esc(o) + "</button>";
+            }).join("") + "</div>";
+            if (j !== null) h += '<p class="x-gok ' + (j === b.a ? 'is-yes">判断正确：' : 'is-no">再想想，答案是「' + esc(b.a) + "」：") + "</p><p class=\"x-sub\">" + esc(b.why) + "</p>";
+            h += "</div>";
+            h += '<div class="x-block"><p class="x-label">招式 · 同族词</p><ul class="x-list">' + c.family.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul></div>";
+            h += '<div class="x-block"><p class="x-label">例句</p><p class="x-para" lang="en"><b>' + esc(c.example_en) + '</b></p><p class="x-sub">' + esc(c.example_zh) + "</p></div>";
+            h += S.m[c.id] ? '<button class="x-main x-main--quiet" type="button" disabled>已掌握此诀 ✓</button>' : '<button class="x-main" type="button" data-g="master">掌握此诀 · +10 斗气</button>';
+          }
+          $("g-card").innerHTML = h;
+        }
+        function go(i, focus) {
+          cur = Math.min(Math.max(i, 0), cards.length - 1);
+          S.card = cur; save(); renderDots(); renderCard();
+          if (focus) $("g-cardbox").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        function speak(list) {
+          if (!("speechSynthesis" in window)) { toast("这个浏览器不支持朗读，请自己读出声"); return; }
+          var ss = window.speechSynthesis; ss.cancel();
+          var voices = ss.getVoices(), v = null;
+          for (var i = 0; i < voices.length; i++) if (/en[-_]US/i.test(voices[i].lang)) { v = voices[i]; break; }
+          list.forEach(function (t) {
+            var u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 0.9; if (v) u.voice = v; ss.speak(u);
+          });
+        }
+        $("g-card").addEventListener("click", function (e) {
+          var c = cards[cur], b = e.target.closest("[data-g], [data-judge]");
+          if (!b) return;
+          if (b.hasAttribute("data-judge")) { judged[cur] = b.getAttribute("data-judge"); renderCard(); return; }
+          var a = b.getAttribute("data-g");
+          if (a === "hint") { stage[cur] = 1; renderCard(); var gi = $("g-guess"); if (gi) gi.focus({ preventScroll: true }); }
+          else if (a === "reveal") { stage[cur] = 2; renderCard(); speak([c.word]); }
+          else if (a === "speak") speak([c.word, c.example_en]);
+          else if (a === "master" && !S.m[c.id]) {
+            award("+10 斗气 · 掌握 " + c.word, function () { S.m[c.id] = true; });
+            renderDots(); renderCard();
+          }
+        });
+        $("g-card").addEventListener("input", function (e) { if (e.target.id === "g-guess") guess[cur] = e.target.value; });
+        $("g-card").addEventListener("keydown", function (e) {
+          if (e.target.id === "g-guess" && e.key === "Enter" && !e.isComposing) { e.preventDefault(); stage[cur] = 2; renderCard(); speak([cards[cur].word]); }
+        });
+        $("g-dots").addEventListener("click", function (e) { var b = e.target.closest("[data-i]"); if (b) go(+b.getAttribute("data-i")); });
+        $("g-prev").addEventListener("click", function () { go(cur - 1, true); });
+        $("g-nextcard").addEventListener("click", function () { go(cur + 1, true); });
+
+        /* 经脉图 */
+        function renderMer() {
+          $("g-mer").innerHTML = V.meridians.map(function (m, i) {
+            var done = S.mer[i] === true;
+            return '<div><h3 lang="en">' + esc(m.root) + "<small>" + esc(m.meaning) + '</small></h3><div class="x-gchips">' + m.words.map(function (w) { return "<span>" + esc(w) + "</span>"; }).join("") + "</div>" +
+              (done ? '<button class="x-word" type="button" disabled>已打通 ✓</button>' : '<button class="x-word" type="button" data-mer="' + i + '">打通 · +15 斗气</button>') + "</div>";
+          }).join("");
+        }
+        $("g-mer").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-mer]"); if (!b) return;
+          var i = b.getAttribute("data-mer"); if (S.mer[i] === true) return;
+          award("+15 斗气 · 打通 " + V.meridians[i].root + " 经脉", function () { S.mer[i] = true; });
+          renderMer();
+        });
+
+        /* 自创一招 */
+        var tries = V.self_create.map(function () { return 0; });
+        function renderSc() {
+          $("g-sc").innerHTML = V.self_create.map(function (q, i) {
+            var st = S.sc[i], done = st === 1;
+            var fb = done ? '<p class="x-gok is-yes">学会了：<span lang="en">' + esc(q.a) + "</span></p>" : st === 2 ? '<p class="x-sub">答案：<b lang="en">' + esc(q.a) + "</b>。记住它，下次就是你的招式。</p>" : "";
+            return '<div class="x-gq"><p class="x-para">' + esc(q.q) + '</p><div class="x-gq__in"><input class="x-gin" type="text" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="第 ' + (i + 1) + ' 招的答案" data-sc-in="' + i + '"' + (done ? ' value="' + esc(q.a) + '" disabled' : "") + ' /><button class="x-word" type="button" data-sc="' + i + '"' + (done ? " disabled" : "") + '>验证</button></div><div data-sc-fb="' + i + '" aria-live="polite">' + fb + "</div></div>";
+          }).join("");
+        }
+        function checkSc(i) {
+          var q = V.self_create[i], inp = document.querySelector('[data-sc-in="' + i + '"]'), fb = document.querySelector('[data-sc-fb="' + i + '"]');
+          var v = inp.value.trim().toLowerCase();
+          if (!v || S.sc[i] === 1) return;
+          if (v === q.a.toLowerCase()) {
+            if (S.sc[i] === 2) { fb.innerHTML = '<p class="x-gok is-yes">写对了。看过答案，这招不计斗气。</p>'; return; }
+            award("+3 斗气 · 自创 " + q.a, function () { S.sc[i] = 1; });
+            renderSc();
+          } else {
+            tries[i]++;
+            if (tries[i] >= 2 || S.sc[i] === 2) { S.sc[i] = 2; save(); renderSc(); var again = document.querySelector('[data-sc-in="' + i + '"]'); again.value = inp.value; }
+            else fb.innerHTML = '<p class="x-gok is-no">不对，再拆一次词根试试。</p>';
+          }
+        }
+        $("g-sc").addEventListener("click", function (e) { var b = e.target.closest("[data-sc]"); if (b) checkSc(+b.getAttribute("data-sc")); });
+        $("g-sc").addEventListener("keydown", function (e) {
+          if (e.key === "Enter" && !e.isComposing && e.target.hasAttribute("data-sc-in")) { e.preventDefault(); checkSc(+e.target.getAttribute("data-sc-in")); }
+        });
+
+        /* 卷末小测 */
+        $("g-quiz").innerHTML = V.quiz.map(function (q, i) {
+          return '<li><label for="g-q' + i + '">' + (i + 1) + ". " + esc(q.q) + '</label><input class="x-gin" id="g-q' + i + '" type="text" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" /><span class="x-gok" data-qfb="' + i + '"></span></li>';
+        }).join("");
+        $("g-submit").addEventListener("click", function () {
+          var right = 0;
+          V.quiz.forEach(function (q, i) {
+            var v = $("g-q" + i).value.trim().toLowerCase(), ok = v === q.a.toLowerCase(), fb = document.querySelector('[data-qfb="' + i + '"]');
+            if (ok) right++;
+            fb.className = "x-gok " + (ok ? "is-yes" : "is-no");
+            fb.innerHTML = ok ? "对" : '答案：<span lang="en">' + esc(q.a) + "</span>";
+          });
+          var all = right === V.quiz.length, res = $("g-result"), h = '<p class="x-score">' + right + " / " + V.quiz.length + "<small>" + (all ? "全对！" : "再读一遍错的那几诀，然后重交") + "</small></p>";
+          if (all && !S.quiz) {
+            var rose = award("卷末小测全对 · +30 斗气", function () { S.quiz = true; });
+            h += '<p class="x-big">🎉 全对，+30 斗气' + (rose ? "。突破！晋入 " + esc(R[realmOf(points())]) : "") + "</p>";
+          } else if (all) h += '<p class="x-sub">全对奖励已经领过了。</p>';
+          res.innerHTML = h; res.hidden = false;
+        });
+
+        /* 合卷 */
+        $("g-after").textContent = V.after_class;
+        $("g-commit").textContent = V.commit;
+        var nx = $("g-nextopen"); nx.value = S.commit || "";
+        nx.addEventListener("input", function () { S.commit = nx.value; save(); });
+
+        renderRealm(); renderDots(); renderCard(); renderMer(); renderSc();
       })();
     </script>
   </body>

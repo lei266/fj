@@ -1,0 +1,155 @@
+{
+  "board": "功法图谱",
+  "motto": "先让概念在心里长出来，再用一个词把它叫出名字。",
+  "realms": ["斗之气", "斗者", "斗师", "大斗师", "斗灵", "斗王", "斗皇", "斗宗", "斗尊", "斗圣", "斗帝"],
+  "realm_rule": "每掌握 1 个主诀 +10 斗气，每打通 1 条经脉 +15，每学会 1 个招式 +3；每 60 斗气突破一个境界。卷末小测全对额外 +30。",
+  "volumes": [
+    {"no": 1, "name": "识人篇", "en": "Personality Types", "theme": "看透一个人的性格", "status": "open"},
+    {"no": 2, "name": "医道篇", "en": "Doctors", "theme": "各科医师", "status": "locked"},
+    {"no": 3, "name": "百工篇", "en": "Practitioners", "theme": "各行从业者", "status": "locked"},
+    {"no": 4, "name": "格物篇", "en": "Science & Scientists", "theme": "学科与学者", "status": "locked"},
+    {"no": 5, "name": "诡言篇", "en": "Liars & Lying", "theme": "说谎与骗子", "status": "locked"},
+    {"no": 6, "name": "身法篇", "en": "Actions", "theme": "动作与行为", "status": "locked"},
+    {"no": 7, "name": "口诀篇", "en": "Speech Habits", "theme": "说话方式", "status": "locked"},
+    {"no": 8, "name": "破敌篇", "en": "Insults", "theme": "形容对手（贬）", "status": "locked"},
+    {"no": 9, "name": "结友篇", "en": "Flattery", "theme": "赞美朋友（褒）", "status": "locked"},
+    {"no": 10, "name": "天象篇", "en": "Phenomena", "theme": "常见现象", "status": "locked"},
+    {"no": 11, "name": "世事篇", "en": "What Goes On", "theme": "事态与过程", "status": "locked"},
+    {"no": 12, "name": "百相篇", "en": "Personal Characteristics", "theme": "各种个性", "status": "locked"}
+  ],
+  "trials": ["第一重试炼（卷一至五后）", "第二重试炼（卷六至九后）", "第三重试炼（卷十至十二后）"],
+  "volume1": {
+    "name": "卷一 · 识人篇",
+    "intro": "炼药要识药性，修炼要先识人。这一卷你将学会十个看透人心的主诀，再从八条经脉里长出三十多个招式。",
+    "steps": ["读剧场，先在心里想出这种人", "看首字母提示，试着叫出它的名字", "揭晓主诀，读出声", "拆经脉（词根）", "边界判断：是不是？", "学招式（同族词）", "自创一招（用词根造词）"],
+    "cards": [
+      {
+        "id": "egoist", "word": "egoist", "ipa": "/ˈiːɡoʊɪst/", "hint": "e _ _ _ _ _ (6)",
+        "scene": "拍卖会上，有人开口第一句永远是：“这对我有什么好处？”同门遇险，他先算自己会不会吃亏；资源分配，他只盯着自己那一份。他不一定吹嘘，只是凡事以“我的利益”为第一。",
+        "concept": "凡事只顾自己利益的人",
+        "roots": [{"root": "ego", "lang": "拉丁", "meaning": "我"}, {"root": "-ist", "lang": "后缀", "meaning": "……的人"}],
+        "example_en": "The egoist offered help only when the reward was his.",
+        "example_zh": "那个利己者只在好处归他时才肯出手。",
+        "boundary": {"q": "egoist 一定很爱吹嘘自己吗？", "a": "不一定", "why": "egoist 重在“只顾自己利益”；整天把自己挂嘴边的是 egotist（多一个 t，记成 talk）。"},
+        "family": ["egoism 利己主义", "egoistic 利己的"]
+      },
+      {
+        "id": "egotist", "word": "egotist", "ipa": "/ˈiːɡətɪst/", "hint": "e _ _ _ _ _ _ (7)",
+        "scene": "酒楼里有个人，不管别人聊什么，他都能拐回自己：“我当年三星斗者时……”“我那炉丹药……”他的谈话只有一根弦，弹来弹去都是他自己。",
+        "concept": "总在谈论、夸耀自己的人",
+        "roots": [{"root": "ego", "lang": "拉丁", "meaning": "我"}, {"root": "t", "lang": "记忆钩", "meaning": "多的 t = talk 说"}],
+        "example_en": "Every story the egotist told ended with his own victory.",
+        "example_zh": "那个自吹自擂的人讲的每个故事，结局都是他自己赢。",
+        "boundary": {"q": "egotist 一定不肯帮别人吗？", "a": "不一定", "why": "egotist 的毛病是嘴上离不开自己，不一定自私；只顾利益的是 egoist。"},
+        "family": ["egotism 自我吹嘘", "egotistic(al) 自负的"]
+      },
+      {
+        "id": "altruist", "word": "altruist", "ipa": "/ˈæltruɪst/", "hint": "a _ _ _ _ _ _ _ (8)",
+        "scene": "你自己的斗气还没稳，却把唯一一枚聚气丹塞给了受伤的陌生少年。你没想过回报，只觉得“他更需要”。你总把别人的处境放在自己前面。",
+        "concept": "真心为他人着想、愿意付出的人",
+        "roots": [{"root": "alter", "lang": "拉丁", "meaning": "另一个、他人"}],
+        "example_en": "A true altruist gives without keeping score.",
+        "example_zh": "真正的利他者付出时从不记账。",
+        "boundary": {"q": "altruist 帮人时会先算回报吗？", "a": "不会", "why": "altruist 的核心是“为了他人”；先算账就回到 egoist 了。"},
+        "family": ["altruism 利他主义", "altruistic 无私的"]
+      },
+      {
+        "id": "introvert", "word": "introvert", "ipa": "/ˈɪntrəvɜːrt/", "hint": "i _ _ _ _ _ _ _ _ (9)",
+        "scene": "宗门大比后大家去庆功，你却回到后山石洞，一个人复盘每一招。你不是讨厌人，只是能量从内心来，独处让你充电，热闹让你耗电。",
+        "concept": "心思向内、从独处中获得能量的人",
+        "roots": [{"root": "intro-", "lang": "拉丁", "meaning": "向内"}, {"root": "verto", "lang": "拉丁", "meaning": "转"}],
+        "example_en": "The introvert recharged in silence after the tournament.",
+        "example_zh": "大比结束后，那个内向的人在安静中恢复元气。",
+        "boundary": {"q": "introvert 一定讨厌别人吗？", "a": "不一定", "why": "内向说的是注意力和能量朝内，不是厌恶人；厌恶人类的是 misanthrope。"},
+        "family": ["introverted 内向的", "introversion 内向性"]
+      },
+      {
+        "id": "extrovert", "word": "extrovert", "ipa": "/ˈekstrəvɜːrt/", "hint": "e _ _ _ _ _ _ _ _ (9)",
+        "scene": "你一进坊市，三分钟就和摊主称兄道弟，五分钟拉起一支探险小队。人越多你越精神，心思总朝外面的世界跑。",
+        "concept": "心思向外、在人群中获得能量的人",
+        "roots": [{"root": "extro-", "lang": "拉丁", "meaning": "向外"}, {"root": "verto", "lang": "拉丁", "meaning": "转"}],
+        "example_en": "Within minutes the extrovert had formed a new team.",
+        "example_zh": "没几分钟，那个外向的人就拉起了一支新队伍。",
+        "boundary": {"q": "extrovert 就一定肤浅吗？", "a": "不是", "why": "外向只描述能量方向，与深浅无关。"},
+        "family": ["extroverted 外向的", "extroversion 外向性"]
+      },
+      {
+        "id": "ambivert", "word": "ambivert", "ipa": "/ˈæmbivɜːrt/", "hint": "a _ _ _ _ _ _ _ (8)",
+        "scene": "该冲锋时你在人群里指挥若定，事后又需要一整天闭关恢复。你既不全朝内，也不全朝外——大多数修炼者，其实都是你这样。",
+        "concept": "内外兼有、两边都能转的人",
+        "roots": [{"root": "ambi-", "lang": "拉丁", "meaning": "两边、双"}, {"root": "verto", "lang": "拉丁", "meaning": "转"}],
+        "example_en": "Most of us are ambiverts, social one day and solitary the next.",
+        "example_zh": "我们大多是中间性格，今天爱热闹，明天想独处。",
+        "boundary": {"q": "ambivert 是“性格不稳定”的意思吗？", "a": "不是", "why": "它只说明两种倾向都有，是很常见、很正常的状态。"},
+        "family": ["ambidextrous 双手同样灵巧的（ambi- 双）", "ambiguous 模棱两可的（ambi- 两边）"]
+      },
+      {
+        "id": "misanthrope", "word": "misanthrope", "ipa": "/ˈmɪsənθroʊp/", "hint": "m _ _ _ _ _ _ _ _ _ _ (11)",
+        "scene": "那位隐居魔兽山脉深处的老者，被人背叛过太多次。他说：“人这种东西，没一个靠得住。”他不是怕人，是从心底厌恶整个人类。",
+        "concept": "厌恶、不信任整个人类的人",
+        "roots": [{"root": "misein", "lang": "希腊", "meaning": "憎恨"}, {"root": "anthropos", "lang": "希腊", "meaning": "人类"}],
+        "example_en": "Years of betrayal had turned the old master into a misanthrope.",
+        "example_zh": "多年的背叛让那位老宗师变成了厌世者。",
+        "boundary": {"q": "misanthrope 和 introvert 是一回事吗？", "a": "不是", "why": "introvert 只是爱独处，misanthrope 是讨厌人类。一个关于能量，一个关于态度。"},
+        "family": ["misanthropy 厌世", "misanthropic 厌恶人类的", "philanthropist 慈善家（爱人类的人）", "anthropology 人类学"]
+      },
+      {
+        "id": "misogynist", "word": "misogynist", "ipa": "/mɪˈsɒdʒɪnɪst/", "hint": "m _ _ _ _ _ _ _ _ _ (10)",
+        "scene": "有个长老一听说女弟子夺魁就冷笑：“女人修什么炼。”他看不起、也厌恶所有女性，不论她们多强。",
+        "concept": "厌恶或轻视女性的人",
+        "roots": [{"root": "misein", "lang": "希腊", "meaning": "憎恨"}, {"root": "gyne", "lang": "希腊", "meaning": "女人"}],
+        "example_en": "Her victory silenced the misogynist elder.",
+        "example_zh": "她的胜利让那个厌女的长老闭了嘴。",
+        "boundary": {"q": "单身汉一定是 misogynist 吗？", "a": "不是", "why": "不结婚和厌恶女性是两回事；不愿结婚的是 misogamist。"},
+        "family": ["misogyny 厌女症", "misogynous / misogynistic 厌女的", "gynecologist 妇科医生（gyne 女人）"]
+      },
+      {
+        "id": "misogamist", "word": "misogamist", "ipa": "/mɪˈsɒɡəmɪst/", "hint": "m _ _ _ _ _ _ _ _ _ (10)",
+        "scene": "家族三番五次给你安排联姻，你都一口回绝：“婚姻是个牢笼，谁想住进牢笼？”你不讨厌任何人，只是讨厌婚姻这件事本身。",
+        "concept": "厌恶婚姻制度的人",
+        "roots": [{"root": "misein", "lang": "希腊", "meaning": "憎恨"}, {"root": "gamos", "lang": "希腊", "meaning": "婚姻"}],
+        "example_en": "Three arranged marriages later, he was a confirmed misogamist.",
+        "example_zh": "推掉三次联姻之后，他成了铁杆的厌婚者。",
+        "boundary": {"q": "misogamist 一定厌恶女性吗？", "a": "不一定", "why": "他反感的是婚姻制度，不是某个性别。"},
+        "family": ["misogamy 厌婚", "monogamy 一夫一妻（monos 一）", "bigamy 重婚（bi- 二）", "polygamy 多配偶（polys 多）"]
+      },
+      {
+        "id": "ascetic", "word": "ascetic", "ipa": "/əˈsetɪk/", "hint": "a _ _ _ _ _ _ (7)",
+        "scene": "你住在山巅草庐，一日一餐，冬不生火，金币灵石全数散去。不是没钱，是你主动放弃一切享乐，只为心无杂念地修行。",
+        "concept": "主动放弃享乐、过清苦生活的人",
+        "roots": [{"root": "asketes", "lang": "希腊", "meaning": "僧侣、隐修者"}],
+        "example_en": "The ascetic slept on stone and ate one meal a day.",
+        "example_zh": "那位苦修者睡石板，一天只吃一顿饭。",
+        "boundary": {"q": "穷得吃不上饭的人就是 ascetic 吗？", "a": "不是", "why": "ascetic 的关键是“自愿”放弃享乐；被迫的贫穷不算。"},
+        "family": ["asceticism 禁欲主义", "ascetic（形容词）苦行的"]
+      }
+    ],
+    "meridians": [
+      {"root": "ego", "meaning": "我", "words": ["egoist", "egotist", "egocentric 自我中心的", "egomaniac 极度自恋者", "alter ego 另一个我、知己"]},
+      {"root": "alter", "meaning": "另一个", "words": ["altruist", "alternate 交替", "alternative 另一选择", "alter 改变", "altercation 激烈争吵（因为有“另一种”意见）"]},
+      {"root": "verto", "meaning": "转", "words": ["introvert", "extrovert", "ambivert"]},
+      {"root": "dexter / sinister", "meaning": "右手 / 左手", "words": ["dexterous 灵巧的", "ambidextrous 双手灵巧的", "sinister 险恶的（左手被古人视为不祥）"]},
+      {"root": "misein", "meaning": "憎恨", "words": ["misanthrope", "misogynist", "misogamist"]},
+      {"root": "anthropos", "meaning": "人类", "words": ["misanthrope", "philanthropist 慈善家", "anthropology 人类学"]},
+      {"root": "gyne", "meaning": "女人", "words": ["misogynist", "gynecologist 妇科医生"]},
+      {"root": "gamos", "meaning": "婚姻", "words": ["misogamist", "monogamy 一夫一妻", "bigamy 重婚", "polygamy 多配偶"]}
+    ],
+    "self_create": [
+      {"q": "anthropos = 人类，-centric = 以……为中心。“认为人类是宇宙中心的”怎么说？", "a": "anthropocentric"},
+      {"q": "gyne = 女人，-cracy = 统治。“女性掌权的统治”怎么说？", "a": "gynecocracy"},
+      {"q": "misein = 憎恨，logos = 道理、言辞。“厌恶讲道理和辩论的人”怎么说？", "a": "misologist"}
+    ],
+    "quiz": [
+      {"q": "只顾自己利益的人", "a": "egoist"},
+      {"q": "总把自己挂嘴边的人", "a": "egotist"},
+      {"q": "愿为他人付出的人", "a": "altruist"},
+      {"q": "从独处中获得能量的人", "a": "introvert"},
+      {"q": "内外两边都能转的人", "a": "ambivert"},
+      {"q": "厌恶整个人类的人", "a": "misanthrope"},
+      {"q": "厌恶婚姻的人", "a": "misogamist"},
+      {"q": "自愿过清苦生活的人", "a": "ascetic"}
+    ],
+    "after_class": "心笔：今天读英文时，遇到带 ego / alter / anthropos / gamos 的生词，停一秒，猜意思，读出声，然后继续读。猜错没关系，重逢就是复习。",
+    "commit": "合卷前写下：下次开卷是哪天、几点？"
+  }
+}

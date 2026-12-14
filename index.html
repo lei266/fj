@@ -1,0 +1,2167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>焚决刷卡 · 杠铃与黑色笔记本</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      .x-trainer { max-width: 720px; margin: 0 auto; width: 100%; display: grid; gap: 16px; }
+      .x-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .x-progress { font: var(--type-label); color: var(--text-secondary); }
+      .x-progress b { color: var(--text-primary); font-weight: var(--weight-bold); }
+      .x-track { height: 4px; border-radius: var(--r-pill); background: var(--fill-tertiary); overflow: hidden; }
+      .x-track span { display: block; height: 100%; width: 0; background: var(--fill-primary); transition: width var(--dur-draw) var(--ease-out); }
+      .x-card { padding: 28px; border-radius: var(--r-l); background: var(--fill-tertiary); display: grid; gap: 22px; }
+      .x-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-deck { display: grid; gap: 16px; }
+      .x-tabs .x-word:disabled { cursor: default; opacity: 1; }
+      .x-deck[hidden], .x-card[hidden], .x-back[hidden], .x-done[hidden], .x-actions[hidden] { display: none; }
+      .x-card h2 { font: var(--type-title); }
+      .x-block { display: grid; gap: 10px; }
+      .x-label { font: var(--type-label); color: var(--text-secondary); }
+      .x-story { font: var(--type-body); font-size: 18px; line-height: 1.6; }
+      .x-hl, .x-word { font: inherit; color: inherit; border: 0; cursor: pointer; }
+      .x-hl { font-weight: var(--weight-bold); background: color-mix(in srgb, var(--fill-system-orange) 18%, transparent); border-radius: 6px; padding: 0 4px; margin: 0 -1px; }
+      .x-hl:hover, .x-hl.is-playing { background: color-mix(in srgb, var(--fill-system-orange) 32%, transparent); }
+      .x-audio { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .x-word { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0 14px; border-radius: var(--r-pill); background: var(--fill-primary-on); border: 1px solid var(--stroke-primary); font: var(--type-small); }
+      .x-word:hover, .x-word.is-playing { box-shadow: inset 0 0 0 100px var(--hover-wash); }
+      .x-word.is-on { background: var(--fill-primary); color: var(--text-primary-on); border-color: transparent; }
+      .x-main { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 0; border-radius: var(--r-pill); background: var(--fill-primary); color: var(--text-primary-on); font: var(--type-body); font-weight: var(--weight-medium); cursor: pointer; transition: transform var(--dur-quick) var(--ease-out); }
+      .x-main:hover { box-shadow: inset 0 0 0 100px var(--hover-wash-primary-on); }
+      .x-main:active { transform: scale(0.97); }
+      .x-main--quiet { background: var(--fill-primary-on); color: var(--text-primary); border: 1px solid var(--stroke-primary); }
+      .x-main--quiet:hover { box-shadow: inset 0 0 0 100px var(--hover-wash); }
+      .x-main kbd { font: var(--type-caption); opacity: 0.7; font-family: inherit; }
+      .x-list { margin: 0; padding-left: 20px; display: grid; gap: 6px; font: var(--type-body); }
+      .x-divider { border: 0; border-top: 1px solid var(--stroke-primary); margin: 0; }
+      .x-back { display: grid; gap: 18px; }
+      .x-ans { display: grid; gap: 6px; padding: 16px 18px; border-radius: var(--r-m); background: var(--fill-primary-on); }
+      .x-ans h3 { font: var(--type-heading); }
+      .x-ans h3 small { font: var(--type-small); color: var(--text-secondary); margin-left: 6px; }
+      .x-ans ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font: var(--type-small); color: var(--text-secondary); }
+      .x-ans ul em { color: var(--text-primary); font-style: normal; }
+      .x-teaser { font: var(--type-body); font-style: italic; color: var(--text-secondary); }
+      .x-actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
+      .x-actions--two { grid-template-columns: 1fr 1fr; }
+      .x-flow { max-width: 720px; margin: 0 auto; width: 100%; padding: 18px 22px; border-radius: var(--r-l); border: 1px solid var(--stroke-primary); display: grid; gap: 12px; }
+      .x-flow ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 20px; }
+      .x-flow li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font: var(--type-small); color: var(--text-secondary); }
+      .x-flow li b { color: var(--text-primary); font-weight: var(--weight-medium); }
+      .x-n { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: var(--r-pill); background: var(--fill-tertiary); color: var(--text-primary); font: var(--type-caption); }
+      .x-shadow { display: grid; gap: 8px; }
+      .x-say { display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--tap); padding: 10px 16px; text-align: left; border-radius: var(--r-m); background: var(--fill-primary-on); border: 1px solid var(--stroke-primary); color: var(--text-primary); font: var(--type-body); cursor: pointer; }
+      .x-say:hover, .x-say.is-playing { box-shadow: inset 0 0 0 100px var(--hover-wash); }
+      .x-say i { font-style: normal; }
+      .x-say span { flex: none; font: var(--type-caption); color: var(--text-secondary); }
+      .x-done { padding: 48px 28px; border-radius: var(--r-l); background: var(--fill-tertiary); text-align: center; display: grid; gap: 18px; justify-items: center; }
+      .x-done h2 { font: var(--type-title); }
+      .x-video { margin: 0; display: grid; gap: 8px; }
+      .x-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-l); background: var(--fill-tertiary); object-fit: cover; }
+      .x-video__box { position: relative; }
+      .x-video__poster { position: absolute; inset: 0; padding: 0; border: 0; border-radius: var(--r-l); overflow: hidden; cursor: pointer; background: var(--fill-tertiary); display: grid; place-items: center; }
+      .x-video__poster[hidden] { display: none; }
+      .x-video__poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .x-video__poster span { position: relative; display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--r-pill); background: var(--fill-primary); color: var(--text-primary-on); font: var(--type-heading); }
+      .x-video figcaption { font: var(--type-caption); color: var(--text-secondary); }
+      .x-pic { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-m); background: var(--fill-primary-on); }
+      /* 今日背诵 */
+      .x-banner { margin: 0; padding: 12px 16px; border-radius: var(--r-m); background: color-mix(in srgb, var(--fill-system-orange) 14%, transparent); font: var(--type-small); }
+      .x-banner[hidden], .x-hide[hidden], #r-done[hidden] { display: none; }
+      .x-today { gap: 18px; }
+      .x-task { font: var(--type-display); letter-spacing: -0.01em; text-wrap: balance; }
+      .x-sub { font: var(--type-body); color: var(--text-secondary); }
+      .x-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: var(--r-l); background: var(--fill-primary-on); border: 1px solid var(--stroke-primary); }
+      .x-seg button { display: grid; gap: 0; justify-items: center; align-content: center; min-height: 52px; padding: 4px 6px; border: 0; border-radius: var(--r-m); background: transparent; color: var(--text-primary); font: var(--type-label); cursor: pointer; }
+      .x-seg button small { font: var(--type-caption); color: var(--text-secondary); }
+      .x-seg button.is-on { background: var(--fill-primary); color: var(--text-primary-on); }
+      .x-seg button.is-on small { color: inherit; opacity: 0.75; }
+      .x-start { width: 100%; min-height: 56px; font: var(--type-body-strong); }
+      .x-week { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+      .x-week li { display: grid; justify-items: center; gap: 4px; font: var(--type-caption); color: var(--text-secondary); text-align: center; }
+      .x-week i { display: block; width: 16px; height: 16px; border-radius: var(--r-pill); border: 1.5px solid var(--stroke-primary); background: var(--fill-primary-on); }
+      .x-week li.is-past i { background: var(--stroke-primary); }
+      .x-week li.is-sel { color: var(--text-primary); font-weight: var(--weight-medium); }
+      .x-week li.is-sel i { width: 20px; height: 20px; margin-top: -2px; border: 2px solid var(--fill-primary); }
+      .x-week li.is-done i { background: var(--fill-system-green); border-color: var(--fill-system-green); }
+      .x-week b { font: var(--type-label); color: var(--text-primary); }
+      .x-pick { border-top: 1px solid var(--stroke-secondary); padding-top: 10px; }
+      .x-pick summary { display: inline-flex; align-items: center; min-height: var(--tap); font: var(--type-label); color: var(--text-secondary); cursor: pointer; }
+      .x-pick[open] summary { margin-bottom: 8px; }
+      .x-pick .x-tabs + .x-tabs { margin-top: 8px; }
+      .x-pick .x-word small { font: var(--type-caption); color: var(--text-secondary); }
+      .x-pick .x-word.is-on small { color: inherit; opacity: 0.75; }
+      .x-pick .x-word.is-today { border-color: var(--fill-primary); border-width: 2px; }
+      .x-line { margin: 0; text-align: center; font: var(--type-small); color: var(--text-secondary); text-wrap: balance; }
+      .x-checks { list-style: none; margin: 0; padding: 0; display: grid; }
+      .x-checks li { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 0; border-top: 1px solid var(--stroke-secondary); font: var(--type-body); }
+      .x-checks li:first-child { border-top: 0; }
+      .x-checks li > span:nth-child(2) { flex: 1; min-width: 0; }
+      .x-checks small { display: block; font: var(--type-caption); color: var(--text-secondary); }
+      .x-tick { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-pill); border: 1.5px solid var(--stroke-primary); font: var(--type-caption); color: transparent; }
+      .x-checks li.is-done .x-tick { background: var(--fill-system-green); border-color: var(--fill-system-green); color: var(--text-primary-on); }
+      .x-checks li.is-done > span:nth-child(2) { color: var(--text-secondary); }
+      .x-vslot { display: grid; gap: 16px; }
+      .x-vslot .x-video { gap: 10px; }
+      .x-vslot .x-video > .x-word { justify-self: start; }
+      .x-zh { font: var(--type-heading); line-height: 1.5; }
+      .x-big { font: var(--type-heading); font-size: 22px; line-height: 1.55; }
+      .x-para { font: var(--type-body); font-size: 17px; line-height: 1.75; }
+      .x-para--hint { letter-spacing: 0.04em; }
+      .x-col { color: inherit; font-weight: var(--weight-bold); background: color-mix(in srgb, var(--fill-system-orange) 18%, transparent); border-radius: 6px; padding: 0 3px; }
+      .x-input { display: block; width: 100%; min-height: 104px; padding: 14px 16px; border: 1px solid var(--stroke-primary); border-radius: var(--r-m); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-body); font-size: 16px; line-height: 1.6; resize: vertical; }
+      .x-input:focus { outline: 2px solid var(--fill-primary); outline-offset: 1px; }
+      .x-input--big { min-height: 300px; }
+      .x-diff { font: var(--type-body); font-size: 17px; line-height: 1.85; padding: 14px 16px; border-radius: var(--r-m); background: var(--fill-primary-on); }
+      .x-miss { text-decoration: underline 2px; text-decoration-color: var(--fill-system-orange); text-underline-offset: 3px; background: color-mix(in srgb, var(--fill-system-orange) 14%, transparent); border-radius: 4px; padding: 0 2px; }
+      .x-extra { color: var(--text-secondary); text-decoration: line-through 1.5px; }
+      .x-score { font: var(--type-figure); }
+      .x-score small { font: var(--type-small); color: var(--text-secondary); margin-left: 8px; }
+      .x-dcards { display: grid; gap: 8px; }
+      .x-dcard { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 12px; padding: 10px 14px; border-radius: var(--r-m); background: var(--fill-primary-on); font: var(--type-body); }
+      .x-dcard s { color: var(--text-secondary); }
+      .x-select { min-height: var(--tap); padding: 0 10px; border: 1px solid var(--stroke-primary); border-radius: var(--r-s); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-small); }
+      .x-wrong { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+      .x-wrong li { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; padding: 10px 14px; border-radius: var(--r-m); background: var(--fill-primary-on); }
+      .x-wrong li small { grid-column: 2; font: var(--type-small); color: var(--text-secondary); }
+      .x-wrong .x-word { grid-row: span 2; }
+      .x-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .x-toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 50; max-width: calc(100% - 32px); padding: 12px 20px; border-radius: var(--r-pill); background: var(--fill-primary); color: var(--text-primary-on); font: var(--type-label); box-shadow: var(--hark-shadow); }
+      .x-toast[hidden] { display: none; }
+      .x-wsbody { display: grid; gap: 16px; }
+      .x-wsbody[hidden] { display: none; }
+      #r-ws, #r-videoblock, #r-done, #r-checkcard { scroll-margin-top: 84px; }
+      #r-ws[hidden], #r-videoblock[hidden], #r-checkcard[hidden], #r-wstabs[hidden], #r-vpick[hidden] { display: none; }
+      .x-method { max-width: 720px; margin: 0 auto; width: 100%; padding: 6px 22px; border-radius: var(--r-l); border: 1px solid var(--stroke-primary); }
+      .x-method summary { display: flex; align-items: center; min-height: 52px; font: var(--type-label); cursor: pointer; }
+      .x-method > div { display: grid; gap: 14px; padding-bottom: 18px; }
+      .x-method ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; font: var(--type-small); color: var(--text-secondary); }
+      .x-method ol b { color: var(--text-primary); font-weight: var(--weight-medium); }
+      @media (max-width: 599px) {
+        .x-task { font: var(--type-title); font-weight: var(--weight-medium); }
+        .x-big { font-size: 20px; }
+        .x-card { padding: 20px 18px; gap: 18px; }
+        .x-story { font-size: 17px; }
+        .x-hl { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); justify-content: center; margin: -9px -1px; vertical-align: middle; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <section class="section" id="recite" data-nav="今日背诵" aria-label="今日背诵">
+          <div class="x-trainer">
+            <p class="x-banner" id="r-banner" role="status" hidden></p>
+
+            <article class="x-card x-today" id="r-today">
+              <p class="x-label" id="r-meta">今日背诵</p>
+              <h1 class="x-task" id="r-task">今天只做一件事</h1>
+              <p class="x-sub" id="r-scope"></p>
+              <div class="x-seg" role="radiogroup" aria-label="选择今天的档位">
+                <button type="button" role="radio" aria-checked="false" data-level="0"><b>保底</b><small>5 分钟</small></button>
+                <button type="button" role="radio" aria-checked="true" data-level="1" class="is-on"><b>标准</b><small>15 分钟</small></button>
+                <button type="button" role="radio" aria-checked="false" data-level="2"><b>加练</b><small>+ 昨天的步骤</small></button>
+              </div>
+              <p class="fineprint" id="r-levelnote"></p>
+              <div class="x-audio" id="r-words" aria-label="本段目标词"></div>
+              <button class="x-main x-start" type="button" id="r-start">开始</button>
+              <ol class="x-week" id="r-week" aria-label="本周七天"></ol>
+              <details class="x-pick">
+                <summary>换一天</summary>
+                <div class="x-tabs" id="r-weekpick" aria-label="选择第几篇"></div>
+                <div class="x-tabs" id="r-daypick" aria-label="选择星期几"></div>
+              </details>
+            </article>
+            <p class="x-line">背一篇、懂一篇、会用一篇，胜过十篇囫囵吞枣。每周只深耕 1 篇。</p>
+
+            <div class="x-card" id="r-checkcard">
+              <p class="x-label">今日清单</p>
+              <ul class="x-checks" id="r-checks"></ul>
+            </div>
+
+            <div class="x-block" id="r-videoblock">
+              <p class="x-label" id="r-videolabel">带背视频</p>
+              <div class="x-tabs" id="r-vpick" hidden></div>
+              <div class="x-vslot" id="r-videos"></div>
+            </div>
+
+            <div class="x-tabs" id="r-wstabs" role="tablist" aria-label="今天的步骤" hidden></div>
+            <article class="x-card" id="r-ws" aria-live="polite">
+              <div id="r-ws-today"></div>
+              <div id="r-ws-yday" hidden></div>
+            </article>
+
+            <div class="x-done" id="r-done" hidden>
+              <h2>今天完成了 ✓</h2>
+              <p class="x-sub" id="r-nums"></p>
+              <ol class="x-week" id="r-week2" aria-label="本周七天" style="width: 100%; max-width: 420px"></ol>
+              <p class="x-teaser" id="r-tease"></p>
+              <button class="x-main" type="button" id="r-copy">复制打卡</button>
+              <p class="fineprint" id="r-copytext" hidden></p>
+            </div>
+
+            <details class="x-method">
+              <summary>方法说明</summary>
+              <div>
+                <p class="x-label">背诵的 4 个层级</p>
+                <p class="x-sub">单词 → 句子 → 段落 → 整篇，越往后越接近能力质变。</p>
+                <p class="x-label">六步法</p>
+                <ol>
+                  <li><b>译</b>：遮住原文按中文译，暴露表达漏洞。</li>
+                  <li><b>听</b>：一句或两句一停听写。</li>
+                  <li><b>比</b>：逐句对照、标出错因。</li>
+                  <li><b>跟</b>：像配音一样模仿语调、连读、弱读、重音。</li>
+                  <li><b>背</b>：分段记忆，早读 + 睡前闭眼回忆。</li>
+                  <li><b>写</b>：全文默写再仿写，输入变输出。</li>
+                </ol>
+                <p class="fineprint">方法整理自 X @lanniefafa《大量背诵，直到英语成为你的天赋》。</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section" id="cards" data-nav="词卡库" aria-label="词卡库">
+          <div class="head">
+            <p class="head__eyebrow">焚决刷卡 · 第一课至第四课 · 雅思 6 分词汇</p>
+            <h2>词卡库</h2>
+            <p class="head__sub">杠铃与黑色笔记本。先听，再读，再想，最后开口说。一次一张卡。</p>
+            <p class="fineprint">空格 = 显示答案 · 1 = 再来一次 · 2 = 记住了</p>
+          </div>
+          <div class="x-trainer">
+            <div class="x-flow" aria-label="每日流程">
+              <p class="x-label">每日流程 · 约 15 分钟</p>
+              <ol>
+                <li><span class="x-n">1</span><span><b>盲听</b>：不看文字，先听整节一遍。</span></li>
+                <li><span class="x-n">2</span><span><b>读+想</b>：看文本，回答「想」。</span></li>
+                <li><span class="x-n">3</span><span><b>翻卡</b>：对答案，看发音要点。</span></li>
+                <li><span class="x-n">4</span><span><b>跟读</b>：逐句点播放，先 0.8x 跟读 3 遍，再 1x 跟读 3 遍，模仿重音和停顿。</span></li>
+                <li><span class="x-n">5</span><span><b>录一遍</b>：用手机录自己读整节，和原音对比，听哪里不像。</span></li>
+                <li><span class="x-n">6</span><span><b>开口说</b>：用「说」的句型说 2 句自己的事。</span></li>
+              </ol>
+            </div>
+            <div class="x-tabs" role="tablist" aria-label="选择卡组">
+              <button class="x-word is-on" type="button" role="tab" id="tab-fenjue" data-deck-tab="fenjue" aria-selected="true" aria-controls="deck-fenjue" disabled>焚决 · 雅思词</button>
+              <button class="x-word" type="button" role="tab" id="tab-emu" data-deck-tab="emu" aria-selected="false" aria-controls="deck-emu">番外 · 鸸鹋大战 · 初三 10 词</button>
+            </div>
+            <div class="x-bar">
+              <p class="x-progress" aria-live="polite"><b id="x-pos">1</b> / <span id="x-total">8</span></p>
+              <button class="x-word" id="x-speed" type="button" aria-pressed="false">0.8x 慢速</button>
+            </div>
+            <div class="x-track" aria-hidden="true"><span id="x-fill"></span></div>
+
+            <div class="x-deck" id="deck-fenjue" data-deck="fenjue" role="tabpanel" aria-labelledby="tab-fenjue">
+            <!-- Card 1 -->
+            <article class="x-card" data-card="1">
+              <div class="x-block"><p><span class="pill">第一课</span></p><h2>第一节 · 断掉的膝盖</h2></div>
+              <div class="x-block">
+                <p class="x-label">读（先听再读）</p>
+                <div class="x-audio">
+                  <button class="x-main" type="button" data-play="a-story1">▶ 听全段</button>
+                  <button class="x-word" type="button" data-play="a-reluctant">🔊 reluctant</button>
+                  <button class="x-word" type="button" data-play="a-glimpse">🔊 glimpse</button>
+                </div>
+                <p class="x-story" lang="en">
+                  The last time I touched a barbell, my knee snapped like a dry branch. Three months later, I'm back
+                  in the same gym, standing in front of the same bar,
+                  <button class="x-hl" type="button" data-play="a-reluctant">reluctant</button> to touch it.
+                  My hands are shaking. Someone laughs behind me. Then I catch a
+                  <button class="x-hl" type="button" data-play="a-glimpse">glimpse</button> of myself in the mirror,
+                  and I freeze. The person staring back doesn't look broken. They look dangerous.
+                </p>
+              </div>
+              <div class="x-block">
+                <p class="x-label">想（不查词典）</p>
+                <ol class="x-list">
+                  <li>reluctant 是什么意思？后面接什么？</li>
+                  <li>catch a glimpse of 是「盯着看」还是「一眼瞥到」？</li>
+                </ol>
+              </div>
+              <div class="x-block">
+                <p class="x-label">说（产出）</p>
+                <p class="x-story" style="font-size: inherit">用 <b lang="en">"I was reluctant to …"</b> 说一句你自己的事。</p>
+              </div>
+              <div class="x-back" hidden>
+                <hr class="x-divider" />
+                <p class="x-label">参考答案</p>
+                <div class="x-ans">
+                  <h3>1. reluctant <small>/rɪˈlʌktənt/ 不情愿的</small></h3>
+                  <ul>
+                    <li>词块：<em>be reluctant to do sth</em></li>
+                    <li><em lang="en">standing in front of the same bar, reluctant to touch it.</em> 站在同一根杠铃前，不敢碰它。</li>
+                  </ul>
+                </div>
+                <div class="x-ans">
+                  <h3>2. glimpse <small>/ɡlɪmps/ 一瞥</small></h3>
+                  <ul>
+                    <li>词块：<em>catch a glimpse of</em>（无意中瞥到，不是盯着看）</li>
+                    <li><em lang="en">I catch a glimpse of myself in the mirror.</em> 我在镜子里瞥见了自己。</li>
+                  </ul>
+                </div>
+                <div class="x-ans">
+                  <h3>说的参考</h3>
+                  <ul><li><em lang="en">I was reluctant to speak English in class, but now I practise every day.</em></li></ul>
+                </div>
+                <p class="x-label">跟读</p>
+                <div class="x-shadow">
+                  <button class="x-say" type="button" data-play="s-reluctant"><span aria-hidden="true">▶</span><i lang="en">Standing in front of the same bar, reluctant to touch it.</i></button>
+                  <button class="x-say" type="button" data-play="s-glimpse"><span aria-hidden="true">▶</span><i lang="en">Then I catch a glimpse of myself in the mirror, and I freeze.</i></button>
+                </div>
+                <div class="x-ans">
+                  <h3>发音要点</h3>
+                  <ul>
+                    <li><em>reluctant</em> 重音在第二音节 re-LUC-tant，中间 /ʌ/ 短促像「啊」。</li>
+                    <li><em>glimpse</em> 只有一个音节，-mps 连着收，别读成「格林普斯」。</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="x-card" data-card="2" hidden>
+              <div class="x-block"><p><span class="pill">第一课</span></p><h2>第二节 · 黑色笔记本</h2></div>
+              <div class="x-block">
+                <p class="x-label">读（先听再读）</p>
+                <div class="x-audio">
+                  <button class="x-main" type="button" data-play="a-story2">▶ 听全段</button>
+                  <button class="x-word" type="button" data-play="a-thorough">🔊 thorough</button>
+                  <button class="x-word" type="button" data-play="a-grumble">🔊 grumble</button>
+                </div>
+                <p class="x-story" lang="en">
+                  My coach, Leo, is <button class="x-hl" type="button" data-play="a-thorough">thorough</button>.
+                  Too thorough. He checks every single rep, every angle of my knee, and writes everything in a small
+                  black notebook he never lets me see. I
+                  <button class="x-hl" type="button" data-play="a-grumble">grumble</button> about leg day every week.
+                  Last night, he left the notebook on the bench. I opened it. Page one: 'Day 1. Can't squat the empty
+                  bar.' The last page: 'Day 90. Ready to face Marcus.' Marcus. The man who broke my knee.
+                </p>
+              </div>
+              <div class="x-block">
+                <p class="x-label">想（不查词典）</p>
+                <ol class="x-list">
+                  <li>教练 thorough，从哪句能看出来？</li>
+                  <li>grumble about 和 complain about 有什么不同的感觉？</li>
+                </ol>
+              </div>
+              <div class="x-block">
+                <p class="x-label">说（产出）</p>
+                <p class="x-story" style="font-size: inherit">用 <b lang="en">"I always grumble about …, but …"</b> 说一句。</p>
+              </div>
+              <div class="x-back" hidden>
+                <hr class="x-divider" />
+                <p class="x-label">参考答案</p>
+                <div class="x-ans">
+                  <h3>1. thorough <small>/ˈθʌrə/ 细致周到的、一丝不苟的</small></h3>
+                  <ul>
+                    <li>线索：<em lang="en">He checks every single rep, every angle of my knee</em></li>
+                    <li>别和 <em>though</em> / <em>through</em> 混。</li>
+                    <li>原文是 <em>coach</em>（教练），不是 <em>coat</em>（外套）。</li>
+                  </ul>
+                </div>
+                <div class="x-ans">
+                  <h3>2. grumble <small>/ˈɡrʌmbəl/ 嘀嘀咕咕地抱怨，发牢骚</small></h3>
+                  <ul>
+                    <li>词块：<em>grumble about sth</em></li>
+                    <li><em lang="en">I grumble about leg day every week.</em></li>
+                    <li><em>complain</em> 可以是正式投诉；<em>grumble</em> 只是小声牢骚。</li>
+                  </ul>
+                </div>
+                <div class="x-ans">
+                  <h3>说的参考</h3>
+                  <ul><li><em lang="en">I always grumble about early classes, but I never miss them.</em></li></ul>
+                </div>
+                <p class="x-label">跟读</p>
+                <div class="x-shadow">
+                  <button class="x-say" type="button" data-play="s-thorough"><span aria-hidden="true">▶</span><i lang="en">My coach, Leo, is thorough. Too thorough.</i></button>
+                  <button class="x-say" type="button" data-play="s-grumble"><span aria-hidden="true">▶</span><i lang="en">I grumble about leg day every week.</i></button>
+                </div>
+                <div class="x-ans">
+                  <h3>发音要点</h3>
+                  <ul>
+                    <li><em>thorough</em> 开头 th 要咬舌；录音是美音 /ˈθɜːroʊ/，英音 /ˈθʌrə/，两种都对。</li>
+                    <li><em>grumble</em> 重音 GRUM-ble，结尾 -ble 舌尖抵上齿龈收住。</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="x-card" data-card="3" hidden>
+              <div class="x-block"><p><span class="pill">第二课</span></p><h2>第三节 · 雨里的台阶</h2></div>
+              <div class="x-block">
+                <p class="x-label">读（先听再读）</p>
+                <div class="x-audio">
+                  <button class="x-main" type="button" data-play="a-story3">▶ 听全段</button>
+                  <button class="x-word" type="button" data-play="a-stumble">🔊 stumble</button>
+                  <button class="x-word" type="button" data-play="a-overwhelmed">🔊 overwhelmed</button>
+                </div>
+                <p class="x-story" lang="en">
+                  I <button class="x-hl" type="button" data-play="a-stumble">stumble</button> out of the gym into
+                  the rain, the notebook still in my hand. Marcus. I haven't said his name in three months. Suddenly
+                  I'm <button class="x-hl" type="button" data-play="a-overwhelmed">overwhelmed</button>: by anger, by
+                  fear, by the memory of his hand pushing the bar down on me. I sit on the wet steps and I can't
+                  breathe. Then my phone buzzes. A text from Leo: 'You read it, didn't you?'
+                </p>
+              </div>
+              <div class="x-block">
+                <p class="x-label">想（不查词典）</p>
+                <ol class="x-list">
+                  <li>stumble out of the gym 是稳稳走出去，还是跌跌撞撞？</li>
+                  <li>overwhelmed 后面用什么介词？被什么压垮了？</li>
+                </ol>
+              </div>
+              <div class="x-block">
+                <p class="x-label">说（产出）</p>
+                <p class="x-story" style="font-size: inherit">用 <b lang="en">"I felt overwhelmed when …"</b> 说一句。</p>
+              </div>
+              <div class="x-back" hidden>
+                <hr class="x-divider" />
+                <p class="x-label">参考答案</p>
+                <div class="x-ans">
+                  <h3>1. stumble <small>/ˈstʌmbəl/ 踉跄，跌跌撞撞地走</small></h3>
+                  <ul>
+                    <li>词块：<em>stumble out of</em> / <em>stumble over sth</em></li>
+                    <li>口语加分：<em lang="en">I sometimes stumble over my words.</em> 我有时说话磕巴（雅思口语可用）。</li>
+                  </ul>
+                </div>
+                <div class="x-ans">
+                  <h3>2. overwhelmed <small>/ˌəʊvəˈwelmd/ 被（情绪、事情）压垮，不知所措</small></h3>
+                  <ul>
+                    <li>词块：<em>be overwhelmed by sth</em> — <em lang="en">overwhelmed by anger, by fear</em></li>
+                    <li>比 <em>stressed</em> 重得多，像被浪淹没。</li>
+                  </ul>
+                </div>
+                <div class="x-ans">
+                  <h3>说的参考</h3>
+                  <ul><li><em lang="en">I felt overwhelmed when I had three exams in one week.</em></li></ul>
+                </div>
+                <p class="x-label">跟读</p>
+                <div class="x-shadow">
+                  <button class="x-say" type="button" data-play="s-stumble"><span aria-hidden="true">▶</span><i lang="en">I stumble out of the gym into the rain.</i></button>
+                  <button class="x-say" type="button" data-play="s-overwhelmed"><span aria-hidden="true">▶</span><i lang="en">Suddenly I'm overwhelmed: by anger, by fear.</i></button>
+                </div>
+                <div class="x-ans">
+                  <h3>发音要点</h3>
+                  <ul>
+                    <li><em>stumble</em> 和 <em>grumble</em> 押韵，STUM-ble。<em>stumble out of</em> 连读成 stum-bl-ou-tof。</li>
+                    <li><em>overwhelmed</em> 重音在 WHELMED，结尾 -lmd 一口气收，不加「的」。</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="x-card" data-card="4" hidden>
+              <div class="x-block"><p><span class="pill">第二课</span></p><h2>第四节 · Day 90</h2></div>
+              <div class="x-block">
+                <p class="x-label">读（先听再读）</p>
+                <div class="x-audio">
+                  <button class="x-main" type="button" data-play="a-story4">▶ 听全段</button>
+                  <button class="x-word" type="button" data-play="a-confront">🔊 confront</button>
+                  <button class="x-word" type="button" data-play="a-relentless">🔊 relentless</button>
+                </div>
+                <p class="x-story" lang="en">
+                  The next morning, Leo is waiting at the door. 'You don't have to fight him,' he says. 'But one day,
+                  you'll have to <button class="x-hl" type="button" data-play="a-confront">confront</button> him. Or
+                  you'll run forever.' For the next month, he is
+                  <button class="x-hl" type="button" data-play="a-relentless">relentless</button>. Five a.m.
+                  training. No excuses. No days off. On Day 90, the gym door opens. Marcus walks in. He smiles.
+                  'Long time no see.'
+                </p>
+              </div>
+              <div class="x-block">
+                <p class="x-label">想（不查词典）</p>
+                <ol class="x-list">
+                  <li>confront 和 face 有什么不同的感觉？</li>
+                  <li>Leo relentless，从哪几句能看出来？</li>
+                </ol>
+              </div>
+              <div class="x-block">
+                <p class="x-label">说（产出）</p>
+                <p class="x-story" style="font-size: inherit">用 <b lang="en">"… is relentless about …"</b> 说一句你身边的人。</p>
+              </div>
+              <div class="x-back" hidden>
+                <hr class="x-divider" />
+                <p class="x-label">参考答案</p>
+                <div class="x-ans">
+                  <h3>1. confront <small>/kənˈfrʌnt/ 正面对峙，直面</small></h3>
+                  <ul>
+                    <li>词块：<em>confront sb</em> / <em>confront a problem</em></li>
+                    <li><em>face</em> 更中性；<em>confront</em> 带冲突感，是主动迎上去。</li>
+                  </ul>
+                </div>
+                <div class="x-ans">
+                  <h3>2. relentless <small>/rɪˈlentləs/ 不停歇的、毫不放松的</small></h3>
+                  <ul>
+                    <li>线索：<em lang="en">Five a.m. training. No excuses. No days off.</em></li>
+                    <li>也可形容雨、压力：<em>relentless rain</em></li>
+                  </ul>
+                </div>
+                <div class="x-ans">
+                  <h3>说的参考</h3>
+                  <ul><li><em lang="en">My mum is relentless about my sleep schedule.</em></li></ul>
+                </div>
+                <p class="x-label">跟读</p>
+                <div class="x-shadow">
+                  <button class="x-say" type="button" data-play="s-confront"><span aria-hidden="true">▶</span><i lang="en">But one day, you'll have to confront him.</i></button>
+                  <button class="x-say" type="button" data-play="s-relentless"><span aria-hidden="true">▶</span><i lang="en">For the next month, he is relentless.</i></button>
+                </div>
+                <div class="x-ans">
+                  <h3>发音要点</h3>
+                  <ul>
+                    <li><em>confront</em> 重音在后 con-FRONT，front 的 o 读 /ʌ/。</li>
+                    <li><em>relentless</em> 重音 re-LENT-less，-less 轻读。</li>
+                    <li><em>have to</em> 口语常读成 hafta。</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article class="x-card" data-card="5" hidden>
+              <div class="x-block"><p><span class="pill">第三课</span></p><h2>第五节 · 两块杠铃片</h2></div>
+              <div class="x-block">
+                <p class="x-label">读（先听再读）</p>
+                <div class="x-audio">
+                  <button class="x-main" type="button" data-play="a-story5">▶ 听全段</button>
+                  <button class="x-word" type="button" data-play="a-provoke">🔊 provoke</button>
+                  <button class="x-word" type="button" data-play="a-hesitate">🔊 hesitate</button>
+                </div>
+                <p class="x-story" lang="en">
+                  Marcus walks straight to my bar and loads two heavy plates on it. 'Still scared?' he says loudly, so
+                  everyone can hear. He's trying to <button class="x-hl" type="button" data-play="a-provoke">provoke</button>
+                  me. Leo grabs my arm, but I pull away. I step under the bar. For one second, I
+                  <button class="x-hl" type="button" data-play="a-hesitate">hesitate</button>. My knee remembers
+                  everything. Then I hear Marcus laugh. The same laugh from three months ago.
+                </p>
+              </div>
+              <div class="x-block">
+                <p class="x-label">想（不查词典）</p>
+                <ol class="x-list">
+                  <li>provoke 是安慰还是挑衅？从哪句看出来？</li>
+                  <li>hesitate 持续了多久？</li>
+                </ol>
+              </div>
+              <div class="x-block">
+                <p class="x-label">说（产出）</p>
+                <p class="x-story" style="font-size: inherit">用 <b lang="en">"I hesitated before …"</b> 说一句。</p>
+              </div>
+              <div class="x-back" hidden>
+                <hr class="x-divider" />
+                <p class="x-label">参考答案</p>
+                <div class="x-ans">
+                  <h3>1. provoke <small>/prəˈvoʊk/ 挑衅、激怒</small></h3>
+                  <ul>
+                    <li>词块：<em>provoke sb</em>；也可表示「引发」：<em>provoke a reaction</em></li>
+                    <li>线索：<em lang="en">'Still scared?' he says loudly, so everyone can hear.</em></li>
+                  </ul>
+                </div>
+                <div class="x-ans">
+                  <h3>2. hesitate <small>/ˈhezɪteɪt/ 犹豫</small></h3>
+                  <ul>
+                    <li>词块：<em>hesitate to do</em> / <em>hesitate before sth</em></li>
+                    <li>口语常用：<em lang="en">Don't hesitate to ask.</em></li>
+                    <li>线索：<em lang="en">For one second.</em></li>
+                  </ul>
+                </div>
+                <div class="x-ans">
+                  <h3>说的参考</h3>
+                  <ul><li><em lang="en">I hesitated before I raised my hand in class.</em></li></ul>
+                </div>
+                <p class="x-label">跟读</p>
+                <div class="x-shadow">
+                  <button class="x-say" type="button" data-play="s-provoke"><span aria-hidden="true">▶</span><i lang="en">He's trying to provoke me.</i></button>
+                  <button class="x-say" type="button" data-play="s-hesitate"><span aria-hidden="true">▶</span><i lang="en">For one second, I hesitate.</i></button>
+                </div>
+                <div class="x-ans">
+                  <h3>发音要点</h3>
+                  <ul>
+                    <li><em>provoke</em> 重音在后 pro-VOKE，-voke 是双元音 /oʊ/，嘴要从「欧」滑开。</li>
+                    <li><em>hesitate</em> 重音在第一音节 HE-si-tate，s 读 /z/。</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 6 -->
+            <article class="x-card" data-card="6" hidden>
+              <div class="x-block"><p><span class="pill">第三课</span></p><h2>第六节 · 十次深蹲</h2></div>
+              <div class="x-block">
+                <p class="x-label">读（先听再读）</p>
+                <div class="x-audio">
+                  <button class="x-main" type="button" data-play="a-story6">▶ 听全段</button>
+                  <button class="x-word" type="button" data-play="a-composure">🔊 composure</button>
+                  <button class="x-word" type="button" data-play="a-triumph">🔊 triumph</button>
+                </div>
+                <p class="x-story" lang="en">
+                  I don't shout. I don't run. I keep my
+                  <button class="x-hl" type="button" data-play="a-composure">composure</button>, breathe in, and squat.
+                  Down. Up. Once. Twice. Ten times. The gym goes silent. When I rack the bar, Marcus isn't smiling
+                  anymore. It's not a loud <button class="x-hl" type="button" data-play="a-triumph">triumph</button>.
+                  Just one quiet sentence: 'Your turn.' And then Leo whispers something I don't expect: 'He's not the
+                  reason I trained you.'
+                </p>
+              </div>
+              <div class="x-block">
+                <p class="x-label">想（不查词典）</p>
+                <ol class="x-list">
+                  <li>keep my composure 是失控还是保持冷静？</li>
+                  <li>为什么说 not a loud triumph？</li>
+                </ol>
+              </div>
+              <div class="x-block">
+                <p class="x-label">说（产出）</p>
+                <p class="x-story" style="font-size: inherit">用 <b lang="en">"I kept my composure when …"</b> 说一句。</p>
+              </div>
+              <div class="x-back" hidden>
+                <hr class="x-divider" />
+                <p class="x-label">参考答案</p>
+                <div class="x-ans">
+                  <h3>1. composure <small>/kəmˈpoʊʒər/ 镇定、沉着</small></h3>
+                  <ul>
+                    <li>词块：<em>keep / lose one's composure</em></li>
+                    <li>线索：<em lang="en">I don't shout. I don't run.</em></li>
+                  </ul>
+                </div>
+                <div class="x-ans">
+                  <h3>2. triumph <small>/ˈtraɪʌmf/ （带喜悦的）胜利</small></h3>
+                  <ul>
+                    <li><em>a quiet triumph</em> 安静的胜利</li>
+                    <li>动词：<em>triumph over sth</em> 战胜</li>
+                  </ul>
+                </div>
+                <div class="x-ans">
+                  <h3>说的参考</h3>
+                  <ul><li><em lang="en">I kept my composure when the examiner asked a really hard question.</em></li></ul>
+                </div>
+                <p class="x-label">跟读</p>
+                <div class="x-shadow">
+                  <button class="x-say" type="button" data-play="s-composure"><span aria-hidden="true">▶</span><i lang="en">I keep my composure, breathe in, and squat.</i></button>
+                  <button class="x-say" type="button" data-play="s-triumph"><span aria-hidden="true">▶</span><i lang="en">It's not a loud triumph.</i></button>
+                </div>
+                <div class="x-ans">
+                  <h3>发音要点</h3>
+                  <ul>
+                    <li><em>composure</em> 重音 com-PO-sure，-sure 读 /ʒər/（像 measure 的结尾），不是「秀」。</li>
+                    <li><em>triumph</em> 重音 TRI-umph，/aɪ/ 张大嘴，ph 读 /f/。</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 7 -->
+            <article class="x-card" data-card="7" hidden>
+              <div class="x-block"><p><span class="pill">第四课</span></p><h2>第七节 · 旧照片</h2></div>
+              <div class="x-block">
+                <p class="x-label">读（先听再读）</p>
+                <div class="x-audio">
+                  <button class="x-main" type="button" data-play="a-story7">▶ 听全段</button>
+                  <button class="x-word" type="button" data-play="a-deliberately">🔊 deliberately</button>
+                  <button class="x-word" type="button" data-play="a-vulnerable">🔊 vulnerable</button>
+                </div>
+                <p class="x-story" lang="en">
+                  Marcus leaves without a word. Slowly, the gym fills with noise again. I follow Leo into the locker
+                  room. "What did you mean?" He doesn't answer. He just opens the black notebook to the last page. A
+                  faded photo: a young man in a knee brace. It's Leo. "Twenty years ago, someone did this to me
+                  <button class="x-hl" type="button" data-play="a-deliberately">deliberately</button>," he says. "I was
+                  young and <button class="x-hl" type="button" data-play="a-vulnerable">vulnerable</button>, and I never
+                  fought back." He taps a name under the photo. My blood goes cold. I know that name.
+                </p>
+              </div>
+              <div class="x-block">
+                <p class="x-label">想（不查词典）</p>
+                <ol class="x-list">
+                  <li>照片里的年轻人是谁？他的膝盖怎么了？</li>
+                  <li>为什么主角看到那个名字会 <em lang="en">"blood goes cold"</em>？</li>
+                </ol>
+              </div>
+              <div class="x-block">
+                <p class="x-label">说（产出）</p>
+                <p class="x-story" style="font-size: inherit">用 <b lang="en">"I think someone did this deliberately, because ___."</b> 说一句。</p>
+              </div>
+              <div class="x-back" hidden>
+                <hr class="x-divider" />
+                <p class="x-label">参考答案</p>
+                <div class="x-ans">
+                  <h3>1. deliberately <small>/dɪˈlɪbərətli/ adv. 故意地，蓄意地</small></h3>
+                  <ul>
+                    <li>词块：<em>do sth deliberately</em>；<em>deliberately ignore sb</em>；<em lang="en">It wasn't an accident — it was deliberate.</em></li>
+                    <li>线索：二十年前，有人故意弄伤了 Leo 的膝盖。</li>
+                  </ul>
+                </div>
+                <div class="x-ans">
+                  <h3>2. vulnerable <small>/ˈvʌlnərəbl/ adj. 脆弱的，易受伤害的</small></h3>
+                  <ul>
+                    <li>词块：<em>feel vulnerable</em>；<em>be vulnerable to sth</em>；<em>a vulnerable moment</em></li>
+                    <li>线索：Leo 年轻时很脆弱，从没还手。</li>
+                  </ul>
+                </div>
+                <div class="x-ans">
+                  <h3>说的参考</h3>
+                  <ul>
+                    <li><em lang="en">I think someone did this deliberately, because the bar was set up wrong on purpose.</em></li>
+                    <li><em lang="en">When I moved to a new city, I felt quite vulnerable because I didn't know anyone.</em></li>
+                  </ul>
+                </div>
+                <p class="x-label">跟读</p>
+                <div class="x-shadow">
+                  <button class="x-say" type="button" data-play="s-deliberately"><span aria-hidden="true">▶</span><i lang="en">Twenty years ago, someone did this to me deliberately.</i></button>
+                  <button class="x-say" type="button" data-play="s-vulnerable"><span aria-hidden="true">▶</span><i lang="en">I was young and vulnerable, and I never fought back.</i></button>
+                </div>
+                <div class="x-ans">
+                  <h3>发音要点</h3>
+                  <ul>
+                    <li><em>deliberately</em> 重音在第二音节 de-LI-be-rate-ly；词尾 -rate 弱读成 /rət/，不读 "rate" /reɪt/；整体 5 个音节，别吞掉中间的 /bə/。</li>
+                    <li><em>vulnerable</em> 重音在第一音节 VUL-ne-ra-ble；第一个音是 /v/（上齿咬下唇），不是 /w/；-rable 弱读成 /rəbl/，结尾 /bl/ 不要加 "o"。</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 8 -->
+            <article class="x-card" data-card="8" hidden>
+              <div class="x-block"><p><span class="pill">第四课</span></p><h2>第八节 · 午夜短信</h2></div>
+              <div class="x-block">
+                <p class="x-label">读（先听再读）</p>
+                <div class="x-audio">
+                  <button class="x-main" type="button" data-play="a-story8">▶ 听全段</button>
+                  <button class="x-word" type="button" data-play="a-retaliate">🔊 retaliate</button>
+                  <button class="x-word" type="button" data-play="a-resilient">🔊 resilient</button>
+                </div>
+                <p class="x-story" lang="en">
+                  The name is Daniel Reyes, Marcus's father. Leo watches my face. "He broke my knee, and twenty years
+                  later his son broke yours," he says quietly. I clench my fists. I want to
+                  <button class="x-hl" type="button" data-play="a-retaliate">retaliate</button>, right now, tonight. Leo
+                  shakes his head. "Anger is easy. Being
+                  <button class="x-hl" type="button" data-play="a-resilient">resilient</button> is the hard part." He
+                  closes the notebook and hands it to me. Then my phone buzzes. A message from an unknown number: "Your
+                  knee was no accident. Meet me at the gym at midnight."
+                </p>
+              </div>
+              <div class="x-block">
+                <p class="x-label">想（不查词典）</p>
+                <ol class="x-list">
+                  <li lang="en">Why does Leo say anger is easy?</li>
+                  <li lang="en">Who might have sent the message, and why at midnight?</li>
+                </ol>
+              </div>
+              <div class="x-block">
+                <p class="x-label">说（产出）</p>
+                <p class="x-story" style="font-size: inherit">用 <b lang="en">"When someone upsets me, I try to ___ instead of ___."</b> 说一句。</p>
+              </div>
+              <div class="x-back" hidden>
+                <hr class="x-divider" />
+                <p class="x-label">参考答案</p>
+                <div class="x-ans">
+                  <h3>1. retaliate <small>/rɪˈtæliˌeɪt/ v. 报复，反击</small></h3>
+                  <ul>
+                    <li>词块：<em>retaliate against sb</em>；<em>retaliate by doing</em></li>
+                    <li>线索：主角得知 Marcus 的父亲当年也伤了 Leo，怒火中烧想报复。</li>
+                  </ul>
+                </div>
+                <div class="x-ans">
+                  <h3>2. resilient <small>/rɪˈzɪliənt/ adj. 有韧性的，能迅速恢复的</small></h3>
+                  <ul>
+                    <li>词块：<em>a resilient person</em>；<em>remarkably resilient</em>；<em>resilient to stress</em></li>
+                    <li>线索：Leo 说愤怒容易，保持韧性才难。</li>
+                  </ul>
+                </div>
+                <div class="x-ans">
+                  <h3>说的参考</h3>
+                  <ul>
+                    <li><em lang="en">I never retaliate when people criticize me; I just stay calm and reply politely.</em></li>
+                    <li><em lang="en">I think I'm quite resilient; after a bad day I can bounce back quickly.</em></li>
+                  </ul>
+                </div>
+                <p class="x-label">跟读</p>
+                <div class="x-shadow">
+                  <button class="x-say" type="button" data-play="s-retaliate"><span aria-hidden="true">▶</span><i lang="en">I want to retaliate, right now, tonight.</i></button>
+                  <button class="x-say" type="button" data-play="s-resilient"><span aria-hidden="true">▶</span><i lang="en">Anger is easy. Being resilient is the hard part.</i></button>
+                </div>
+                <div class="x-ans">
+                  <h3>发音要点</h3>
+                  <ul>
+                    <li><em>retaliate</em> 重音在第二音节 re-TAL-i-ate；ta 读 /tæ/；结尾 -ate 读 /eɪt/（动词读清晰的 eɪt）；re- 轻读 /rɪ/。</li>
+                    <li><em>resilient</em> 重音在第二音节 re-ZIL-ient；s 读浊音 /z/，不是 /s/；-lient 读 /liənt/，结尾 t 轻读。</li>
+                  </ul>
+                </div>
+                <p class="x-teaser">下一课预告：深夜健身房，神秘发信人到底是谁？</p>
+              </div>
+            </article>
+            </div>
+
+            <div class="x-deck" id="deck-emu" data-deck="emu" role="tabpanel" aria-labelledby="tab-emu" hidden>
+            <p class="fineprint x-intro">真事：1932 年，澳大利亚军队向鸸鹋宣战——然后输了。</p>
+            <figure class="x-video">
+              <div class="x-video__box">
+                <video id="x-emu-video" controls playsinline preload="metadata" aria-label="鸸鹋大战 15 秒片头">
+                  <source src="emu_war_15s.mp4" type="video/mp4" />
+                </video>
+                <button class="x-video__poster" id="x-emu-poster" type="button" aria-label="播放 15 秒片头"><img src="emu_img1.jpg" alt="" /><span aria-hidden="true">▶</span></button>
+              </div>
+              <figcaption>15 秒片头：先看，再刷卡</figcaption>
+            </figure>
+
+            <!-- Emu card 1 -->
+            <article class="x-card" data-card="e1">
+              <div class="x-block"><p><span class="pill">番外</span></p><h2>第一节 · 鸟群来了</h2></div>
+              <img class="x-pic" src="emu_img1.jpg" alt="鸸鹋群冲进麦田、撞倒篱笆" loading="lazy" width="1376" height="768" />
+              <div class="x-block">
+                <p class="x-label">读（先听再读）</p>
+                <div class="x-audio">
+                  <button class="x-main" type="button" data-play="a-story-e1">▶ 听全段</button>
+                  <button class="x-word" type="button" data-play="a-crowd">🔊 crowd</button>
+                  <button class="x-word" type="button" data-play="a-destroy">🔊 destroy</button>
+                </div>
+                <p class="x-story" lang="en">
+                  In 1932, farmers in Western Australia had a big problem. A huge
+                  <button class="x-hl" type="button" data-play="a-crowd">crowd</button> of emus, about 20,000 tall
+                  birds that can't fly, ran onto their farms. The birds ate the wheat and
+                  <button class="x-hl" type="button" data-play="a-destroy">destroyed</button> the fences. The farmers
+                  were angry. 'We need help!' they shouted.
+                </p>
+              </div>
+              <div class="x-block">
+                <p class="x-label">想（不查词典）</p>
+                <ol class="x-list">
+                  <li>a crowd of emus 是一只还是一大群？</li>
+                  <li>destroyed the fences，篱笆怎么了？</li>
+                </ol>
+              </div>
+              <div class="x-block">
+                <p class="x-label">说（产出）</p>
+                <p class="x-story" style="font-size: inherit">用 <b lang="en">"There was a huge crowd of … at …"</b> 说一句。</p>
+              </div>
+              <div class="x-back" hidden>
+                <hr class="x-divider" />
+                <p class="x-label">参考答案</p>
+                <div class="x-ans">
+                  <h3>1. crowd <small>/kraʊd/ n. 人群、一大群</small></h3>
+                  <ul><li>词块：<em>a crowd of …</em></li></ul>
+                </div>
+                <div class="x-ans">
+                  <h3>2. destroy <small>/dɪˈstrɔɪ/ v. 毁坏、摧毁</small></h3>
+                  <ul><li>词块：<em>destroy the fences</em></li></ul>
+                </div>
+                <div class="x-ans">
+                  <h3>说的参考</h3>
+                  <ul><li><em lang="en">There was a huge crowd of people at the station.</em></li></ul>
+                </div>
+                <p class="x-label">跟读</p>
+                <div class="x-shadow">
+                  <button class="x-say" type="button" data-play="s-crowd"><span aria-hidden="true">▶</span><i lang="en">A huge crowd of emus ran onto their farms.</i></button>
+                  <button class="x-say" type="button" data-play="s-destroy"><span aria-hidden="true">▶</span><i lang="en">The birds ate the wheat and destroyed the fences.</i></button>
+                </div>
+                <div class="x-ans">
+                  <h3>发音要点</h3>
+                  <ul>
+                    <li><em>crowd</em> 的 ow 读 /aʊ/，嘴从「啊」滑到「乌」，结尾 d 轻收。</li>
+                    <li><em>destroy</em> 重音在后 de-STROY，st 后的 t 不送气，像「斯德」。</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- Emu card 2 -->
+            <article class="x-card" data-card="e2" hidden>
+              <div class="x-block"><p><span class="pill">番外</span></p><h2>第二节 · 派军队！</h2></div>
+              <img class="x-pic" src="emu_img2.jpg" alt="少校带着两名士兵和机枪到场" loading="lazy" width="1376" height="768" />
+              <div class="x-block">
+                <p class="x-label">读（先听再读）</p>
+                <div class="x-audio">
+                  <button class="x-main" type="button" data-play="a-story-e2">▶ 听全段</button>
+                  <button class="x-word" type="button" data-play="a-government">🔊 government</button>
+                  <button class="x-word" type="button" data-play="a-attack">🔊 attack</button>
+                </div>
+                <p class="x-story" lang="en">
+                  So the <button class="x-hl" type="button" data-play="a-government">government</button> sent the
+                  army. Yes, the army. Major Meredith arrived with two soldiers, two machine guns and 10,000 bullets.
+                  He was sure it would be easy. 'We will
+                  <button class="x-hl" type="button" data-play="a-attack">attack</button> tomorrow morning,' he said.
+                  The emus did not know about the plan. Or did they?
+                </p>
+              </div>
+              <div class="x-block">
+                <p class="x-label">想（不查词典）</p>
+                <ol class="x-list">
+                  <li>谁派来了军队？</li>
+                  <li>attack 是防守还是进攻？</li>
+                </ol>
+              </div>
+              <div class="x-block">
+                <p class="x-label">说（产出）</p>
+                <p class="x-story" style="font-size: inherit">用 <b lang="en">"The government should …"</b> 说一句。</p>
+              </div>
+              <div class="x-back" hidden>
+                <hr class="x-divider" />
+                <p class="x-label">参考答案</p>
+                <div class="x-ans">
+                  <h3>1. government <small>/ˈɡʌvənmənt/ n. 政府</small></h3>
+                </div>
+                <div class="x-ans">
+                  <h3>2. attack <small>/əˈtæk/ v./n. 进攻、攻击</small></h3>
+                  <ul><li>词块：<em>attack sb</em> / <em>an attack</em></li></ul>
+                </div>
+                <div class="x-ans">
+                  <h3>说的参考</h3>
+                  <ul><li><em lang="en">The government should build more parks.</em></li></ul>
+                </div>
+                <p class="x-label">跟读</p>
+                <div class="x-shadow">
+                  <button class="x-say" type="button" data-play="s-government"><span aria-hidden="true">▶</span><i lang="en">So the government sent the army.</i></button>
+                  <button class="x-say" type="button" data-play="s-attack"><span aria-hidden="true">▶</span><i lang="en">We will attack tomorrow morning.</i></button>
+                </div>
+                <div class="x-ans">
+                  <h3>发音要点</h3>
+                  <ul>
+                    <li><em>government</em> 重音第一音节 GOV-ern-ment，中间的 n 美式口语常弱读成 GUV-er-ment。</li>
+                    <li><em>attack</em> 重音在后 a-TTACK，ck 后面不加「克」音。</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- Emu card 3 -->
+            <article class="x-card" data-card="e3" hidden>
+              <div class="x-block"><p><span class="pill">番外</span></p><h2>第三节 · 枪卡住了</h2></div>
+              <img class="x-pic" src="emu_img3.jpg" alt="机枪卡壳，鸸鹋四散逃跑" loading="lazy" width="1376" height="768" />
+              <div class="x-block">
+                <p class="x-label">读（先听再读）</p>
+                <div class="x-audio">
+                  <button class="x-main" type="button" data-play="a-story-e3">▶ 听全段</button>
+                  <button class="x-word" type="button" data-play="a-fail">🔊 fail</button>
+                  <button class="x-word" type="button" data-play="a-disappear">🔊 disappear</button>
+                </div>
+                <p class="x-story" lang="en">
+                  The first attack was a disaster. The soldiers fired, but most bullets missed. Then one gun stopped
+                  working. The plan began to <button class="x-hl" type="button" data-play="a-fail">fail</button>.
+                  Within seconds, the emus split into small groups and
+                  <button class="x-hl" type="button" data-play="a-disappear">disappeared</button> into the bush,
+                  running at 50 kilometres an hour.
+                </p>
+              </div>
+              <div class="x-block">
+                <p class="x-label">想（不查词典）</p>
+                <ol class="x-list">
+                  <li>计划 fail 了，是成功还是失败？</li>
+                  <li>disappear 是 appear 前面加了什么？什么意思？</li>
+                </ol>
+              </div>
+              <div class="x-block">
+                <p class="x-label">说（产出）</p>
+                <p class="x-story" style="font-size: inherit">用 <b lang="en">"I failed my … because …"</b> 说一句。</p>
+              </div>
+              <div class="x-back" hidden>
+                <hr class="x-divider" />
+                <p class="x-label">参考答案</p>
+                <div class="x-ans">
+                  <h3>1. fail <small>/feɪl/ v. 失败</small></h3>
+                  <ul>
+                    <li>词块：<em>fail an exam</em> 考试不及格</li>
+                    <li>名词：<em>failure</em></li>
+                  </ul>
+                </div>
+                <div class="x-ans">
+                  <h3>2. disappear <small>/ˌdɪsəˈpɪə/ v. 消失</small></h3>
+                  <ul><li>构词：<em>dis-</em>（相反）+ <em>appear</em>（出现）</li></ul>
+                </div>
+                <div class="x-ans">
+                  <h3>说的参考</h3>
+                  <ul><li><em lang="en">I failed my first driving test because I was too nervous.</em></li></ul>
+                </div>
+                <p class="x-label">跟读</p>
+                <div class="x-shadow">
+                  <button class="x-say" type="button" data-play="s-fail"><span aria-hidden="true">▶</span><i lang="en">The plan began to fail.</i></button>
+                  <button class="x-say" type="button" data-play="s-disappear"><span aria-hidden="true">▶</span><i lang="en">The emus disappeared into the bush.</i></button>
+                </div>
+                <div class="x-ans">
+                  <h3>发音要点</h3>
+                  <ul>
+                    <li><em>fail</em> 是双元音 /eɪ/，别读成 <em>fell</em>；结尾 l 舌尖抵上齿龈。</li>
+                    <li><em>disappear</em> 重音在最后 dis-a-PPEAR。</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- Emu card 4 -->
+            <article class="x-card" data-card="e4" hidden>
+              <div class="x-block"><p><span class="pill">番外</span></p><h2>第四节 · 鸸鹋有哨兵</h2></div>
+              <img class="x-pic" src="emu_img4.jpg" alt="一只高个鸸鹋站岗放哨" loading="lazy" width="1376" height="768" />
+              <div class="x-block">
+                <p class="x-label">读（先听再读）</p>
+                <div class="x-audio">
+                  <button class="x-main" type="button" data-play="a-story-e4">▶ 听全段</button>
+                  <button class="x-word" type="button" data-play="a-realize">🔊 realize</button>
+                  <button class="x-word" type="button" data-play="a-escape">🔊 escape</button>
+                </div>
+                <p class="x-story" lang="en">
+                  Day after day, it was the same. The soldiers slowly began to
+                  <button class="x-hl" type="button" data-play="a-realize">realize</button> something: the emus were
+                  smarter than they looked. One tall bird always stood guard and warned the others. Every time the
+                  army came close, the whole group would
+                  <button class="x-hl" type="button" data-play="a-escape">escape</button>.
+                </p>
+              </div>
+              <div class="x-block">
+                <p class="x-label">想（不查词典）</p>
+                <ol class="x-list">
+                  <li>士兵们 realize 了什么？</li>
+                  <li>escape 是冲上去还是逃走？</li>
+                </ol>
+              </div>
+              <div class="x-block">
+                <p class="x-label">说（产出）</p>
+                <p class="x-story" style="font-size: inherit">用 <b lang="en">"I didn't realize that …"</b> 说一句。</p>
+              </div>
+              <div class="x-back" hidden>
+                <hr class="x-divider" />
+                <p class="x-label">参考答案</p>
+                <div class="x-ans">
+                  <h3>1. realize <small>/ˈrɪəlaɪz/ v. 意识到、明白</small></h3>
+                  <ul><li>词块：<em>realize that …</em></li></ul>
+                </div>
+                <div class="x-ans">
+                  <h3>2. escape <small>/ɪˈskeɪp/ v. 逃跑、逃脱</small></h3>
+                  <ul><li>词块：<em>escape from …</em></li></ul>
+                </div>
+                <div class="x-ans">
+                  <h3>说的参考</h3>
+                  <ul><li><em lang="en">I didn't realize that English songs could help my listening.</em></li></ul>
+                </div>
+                <p class="x-label">跟读</p>
+                <div class="x-shadow">
+                  <button class="x-say" type="button" data-play="s-realize"><span aria-hidden="true">▶</span><i lang="en">The soldiers slowly began to realize something.</i></button>
+                  <button class="x-say" type="button" data-play="s-escape"><span aria-hidden="true">▶</span><i lang="en">Every time the army came close, the whole group would escape.</i></button>
+                </div>
+                <div class="x-ans">
+                  <h3>发音要点</h3>
+                  <ul>
+                    <li><em>realize</em> 重音第一音节 RE-a-lize，结尾 -ize 读 /aɪz/，z 要震动。</li>
+                    <li><em>escape</em> 重音在后 e-SCAPE，sc 后的 c 不送气，像「斯给」。</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- Emu card 5 -->
+            <article class="x-card" data-card="e5" hidden>
+              <div class="x-block"><p><span class="pill">番外</span></p><h2>第五节 · 军队认输</h2></div>
+              <img class="x-pic" src="emu_img5.jpg" alt="少校在帐篷里写报告，鸸鹋在外面围观" loading="lazy" width="1376" height="768" />
+              <div class="x-block">
+                <p class="x-label">读（先听再读）</p>
+                <div class="x-audio">
+                  <button class="x-main" type="button" data-play="a-story-e5">▶ 听全段</button>
+                  <button class="x-word" type="button" data-play="a-report">🔊 report</button>
+                  <button class="x-word" type="button" data-play="a-admit">🔊 admit</button>
+                </div>
+                <p class="x-story" lang="en">
+                  After about a month, the army went home. In his
+                  <button class="x-hl" type="button" data-play="a-report">report</button>, Major Meredith wrote that
+                  the emus could face machine guns 'with the invulnerability of tanks.' Australia had to
+                  <button class="x-hl" type="button" data-play="a-admit">admit</button> it: the army had lost the
+                  war. To the birds. It's still called the Great Emu War.
+                </p>
+              </div>
+              <div class="x-block">
+                <p class="x-label">想（不查词典）</p>
+                <ol class="x-list">
+                  <li>report 是谁写的？写了什么？</li>
+                  <li>admit 是承认还是否认？</li>
+                </ol>
+              </div>
+              <div class="x-block">
+                <p class="x-label">说（产出）</p>
+                <p class="x-story" style="font-size: inherit">用 <b lang="en">"I have to admit that …"</b> 说一句。</p>
+              </div>
+              <div class="x-back" hidden>
+                <hr class="x-divider" />
+                <p class="x-label">参考答案</p>
+                <div class="x-ans">
+                  <h3>1. report <small>/rɪˈpɔːt/ n./v. 报告、报道</small></h3>
+                  <ul><li>词块：<em>write a report</em></li></ul>
+                </div>
+                <div class="x-ans">
+                  <h3>2. admit <small>/ədˈmɪt/ v. 承认（不情愿地）</small></h3>
+                  <ul>
+                    <li>词块：<em>admit that …</em> / <em>admit it</em></li>
+                    <li>补充：<em>invulnerability</em> 刀枪不入（超纲，认识即可）</li>
+                  </ul>
+                </div>
+                <div class="x-ans">
+                  <h3>说的参考</h3>
+                  <ul><li><em lang="en">I have to admit that I sometimes play games instead of studying.</em></li></ul>
+                </div>
+                <p class="x-label">跟读</p>
+                <div class="x-shadow">
+                  <button class="x-say" type="button" data-play="s-report"><span aria-hidden="true">▶</span><i lang="en">In his report, Major Meredith wrote about the emus.</i></button>
+                  <button class="x-say" type="button" data-play="s-admit"><span aria-hidden="true">▶</span><i lang="en">Australia had to admit it: the army had lost the war.</i></button>
+                </div>
+                <div class="x-ans">
+                  <h3>发音要点</h3>
+                  <ul>
+                    <li><em>report</em> 重音在后 re-PORT。</li>
+                    <li><em>admit</em> 重音在后 ad-MIT；<em>admit it</em> 连读成 ad-mi-tit。</li>
+                  </ul>
+                </div>
+                <p class="x-teaser">这场「鸸鹋战争」是 1932 年 11 月到 12 月的真实历史。</p>
+              </div>
+            </article>
+            </div>
+
+            <div class="x-done" id="x-done" hidden>
+              <h2>今天这课刷完了 🎉</h2>
+              <button class="x-main" type="button" id="x-restart">从头再刷</button>
+            </div>
+
+            <div class="x-actions" id="x-front-actions">
+              <button class="x-main" type="button" id="x-show">显示答案 <kbd>空格</kbd></button>
+            </div>
+            <div class="x-actions x-actions--two" id="x-back-actions" hidden>
+              <button class="x-main x-main--quiet" type="button" id="x-again">再来一次 <kbd>1</kbd></button>
+              <button class="x-main" type="button" id="x-good">记住了 <kbd>2</kbd></button>
+            </div>
+            <p class="fineprint">进度只在本次打开时有效，刷新页面会从头开始。</p>
+          </div>
+        </section>
+
+        <audio id="a-story1" src="story1.mp3" preload="auto"></audio>
+        <audio id="a-story2" src="story2.mp3" preload="auto"></audio>
+        <audio id="a-reluctant" src="fenjue_reluctant_word.mp3" preload="auto"></audio>
+        <audio id="a-glimpse" src="fenjue_glimpse_word.mp3" preload="auto"></audio>
+        <audio id="a-thorough" src="fenjue_thorough_word.mp3" preload="auto"></audio>
+        <audio id="a-grumble" src="fenjue_grumble_word.mp3" preload="auto"></audio>
+        <audio id="a-story3" src="story3.mp3" preload="auto"></audio>
+        <audio id="a-story4" src="story4.mp3" preload="auto"></audio>
+        <audio id="a-stumble" src="fenjue_stumble_word.mp3" preload="auto"></audio>
+        <audio id="a-overwhelmed" src="fenjue_overwhelmed_word.mp3" preload="auto"></audio>
+        <audio id="a-confront" src="fenjue_confront_word.mp3" preload="auto"></audio>
+        <audio id="a-relentless" src="fenjue_relentless_word.mp3" preload="auto"></audio>
+        <audio id="a-story5" src="story5.mp3" preload="auto"></audio>
+        <audio id="a-story6" src="story6.mp3" preload="auto"></audio>
+        <audio id="a-provoke" src="fenjue_provoke_word.mp3" preload="auto"></audio>
+        <audio id="a-hesitate" src="fenjue_hesitate_word.mp3" preload="auto"></audio>
+        <audio id="a-composure" src="fenjue_composure_word.mp3" preload="auto"></audio>
+        <audio id="a-triumph" src="fenjue_triumph_word.mp3" preload="auto"></audio>
+        <audio id="s-reluctant" src="shadow_reluctant.mp3" preload="auto"></audio>
+        <audio id="s-glimpse" src="shadow_glimpse.mp3" preload="auto"></audio>
+        <audio id="s-thorough" src="shadow_thorough.mp3" preload="auto"></audio>
+        <audio id="s-grumble" src="shadow_grumble.mp3" preload="auto"></audio>
+        <audio id="s-stumble" src="shadow_stumble.mp3" preload="auto"></audio>
+        <audio id="s-overwhelmed" src="shadow_overwhelmed.mp3" preload="auto"></audio>
+        <audio id="s-confront" src="shadow_confront.mp3" preload="auto"></audio>
+        <audio id="s-relentless" src="shadow_relentless.mp3" preload="auto"></audio>
+        <audio id="s-provoke" src="shadow_provoke.mp3" preload="auto"></audio>
+        <audio id="s-hesitate" src="shadow_hesitate.mp3" preload="auto"></audio>
+        <audio id="s-composure" src="shadow_composure.mp3" preload="auto"></audio>
+        <audio id="s-triumph" src="shadow_triumph.mp3" preload="auto"></audio>
+        <audio id="a-story7" src="story7.mp3" preload="auto"></audio>
+        <audio id="a-deliberately" src="fenjue_deliberately_word.mp3" preload="auto"></audio>
+        <audio id="a-vulnerable" src="fenjue_vulnerable_word.mp3" preload="auto"></audio>
+        <audio id="s-deliberately" src="shadow_deliberately.mp3" preload="auto"></audio>
+        <audio id="s-vulnerable" src="shadow_vulnerable.mp3" preload="auto"></audio>
+        <audio id="a-story8" src="story8.mp3" preload="auto"></audio>
+        <audio id="a-retaliate" src="fenjue_retaliate_word.mp3" preload="auto"></audio>
+        <audio id="a-resilient" src="fenjue_resilient_word.mp3" preload="auto"></audio>
+        <audio id="s-retaliate" src="shadow_retaliate.mp3" preload="auto"></audio>
+        <audio id="s-resilient" src="shadow_resilient.mp3" preload="auto"></audio>
+        <audio id="a-story-e1" src="emu1.mp3" preload="none"></audio>
+        <audio id="a-story-e2" src="emu2.mp3" preload="none"></audio>
+        <audio id="a-story-e3" src="emu3.mp3" preload="none"></audio>
+        <audio id="a-story-e4" src="emu4.mp3" preload="none"></audio>
+        <audio id="a-story-e5" src="emu5.mp3" preload="none"></audio>
+        <audio id="a-crowd" src="emu_crowd_word.mp3" preload="auto"></audio>
+        <audio id="a-destroy" src="emu_destroy_word.mp3" preload="auto"></audio>
+        <audio id="a-government" src="emu_government_word.mp3" preload="auto"></audio>
+        <audio id="a-attack" src="emu_attack_word.mp3" preload="auto"></audio>
+        <audio id="a-fail" src="emu_fail_word.mp3" preload="auto"></audio>
+        <audio id="a-disappear" src="emu_disappear_word.mp3" preload="auto"></audio>
+        <audio id="a-realize" src="emu_realize_word.mp3" preload="auto"></audio>
+        <audio id="a-escape" src="emu_escape_word.mp3" preload="auto"></audio>
+        <audio id="a-report" src="emu_report_word.mp3" preload="auto"></audio>
+        <audio id="a-admit" src="emu_admit_word.mp3" preload="auto"></audio>
+        <audio id="s-crowd" src="emu_shadow_crowd.mp3" preload="auto"></audio>
+        <audio id="s-destroy" src="emu_shadow_destroy.mp3" preload="auto"></audio>
+        <audio id="s-government" src="emu_shadow_government.mp3" preload="auto"></audio>
+        <audio id="s-attack" src="emu_shadow_attack.mp3" preload="auto"></audio>
+        <audio id="s-fail" src="emu_shadow_fail.mp3" preload="auto"></audio>
+        <audio id="s-disappear" src="emu_shadow_disappear.mp3" preload="auto"></audio>
+        <audio id="s-realize" src="emu_shadow_realize.mp3" preload="auto"></audio>
+        <audio id="s-escape" src="emu_shadow_escape.mp3" preload="auto"></audio>
+        <audio id="s-report" src="emu_shadow_report.mp3" preload="auto"></audio>
+        <audio id="s-admit" src="emu_shadow_admit.mp3" preload="auto"></audio>
+
+        <div id="r-vholder" hidden>
+          <figure class="x-video" data-v="w1p1"><div class="x-video__box"><video id="v-w1p1" controls playsinline preload="none" aria-label="带背视频 第一篇 第一段"><source src="w1p1.mp4" type="video/mp4" /></video><button class="x-video__poster" type="button" data-vposter="w1p1" aria-label="播放带背视频 第一段"><img src="w1p1_poster.jpg" alt="" loading="lazy" /><span aria-hidden="true">▶</span></button></div><figcaption>第一段 · ① 听读 ② 慢速跟读 ③ 看提示背 ④ 盲背</figcaption><button class="x-word" type="button" data-vdone="w1p1">✓ 看完了，打卡</button></figure>
+          <figure class="x-video" data-v="w1p2"><div class="x-video__box"><video id="v-w1p2" controls playsinline preload="none" aria-label="带背视频 第一篇 第二段"><source src="w1p2.mp4" type="video/mp4" /></video><button class="x-video__poster" type="button" data-vposter="w1p2" aria-label="播放带背视频 第二段"><img src="w1p2_poster.jpg" alt="" loading="lazy" /><span aria-hidden="true">▶</span></button></div><figcaption>第二段 · ① 听读 ② 慢速跟读 ③ 看提示背 ④ 盲背</figcaption><button class="x-word" type="button" data-vdone="w1p2">✓ 看完了，打卡</button></figure>
+          <figure class="x-video" data-v="w1p3"><div class="x-video__box"><video id="v-w1p3" controls playsinline preload="none" aria-label="带背视频 第一篇 第三段"><source src="w1p3.mp4" type="video/mp4" /></video><button class="x-video__poster" type="button" data-vposter="w1p3" aria-label="播放带背视频 第三段"><img src="w1p3_poster.jpg" alt="" loading="lazy" /><span aria-hidden="true">▶</span></button></div><figcaption>第三段 · ① 听读 ② 慢速跟读 ③ 看提示背 ④ 盲背</figcaption><button class="x-word" type="button" data-vdone="w1p3">✓ 看完了，打卡</button></figure>
+          <figure class="x-video" data-v="w1p4"><div class="x-video__box"><video id="v-w1p4" controls playsinline preload="none" aria-label="带背视频 第一篇 第四段"><source src="w1p4.mp4" type="video/mp4" /></video><button class="x-video__poster" type="button" data-vposter="w1p4" aria-label="播放带背视频 第四段"><img src="w1p4_poster.jpg" alt="" loading="lazy" /><span aria-hidden="true">▶</span></button></div><figcaption>第四段 · ① 听读 ② 慢速跟读 ③ 看提示背 ④ 盲背</figcaption><button class="x-word" type="button" data-vdone="w1p4">✓ 看完了，打卡</button></figure>
+          <figure class="x-video" data-v="w2p1"><div class="x-video__box"><video id="v-w2p1" controls playsinline preload="none" aria-label="带背视频 第二篇 第一段"><source src="w2p1.mp4" type="video/mp4" /></video><button class="x-video__poster" type="button" data-vposter="w2p1" aria-label="播放带背视频 第一段"><img src="w2p1_poster.jpg" alt="" loading="lazy" /><span aria-hidden="true">▶</span></button></div><figcaption>第一段 · ① 听读 ② 慢速跟读 ③ 看提示背 ④ 盲背</figcaption><button class="x-word" type="button" data-vdone="w2p1">✓ 看完了，打卡</button></figure>
+          <figure class="x-video" data-v="w2p2"><div class="x-video__box"><video id="v-w2p2" controls playsinline preload="none" aria-label="带背视频 第二篇 第二段"><source src="w2p2.mp4" type="video/mp4" /></video><button class="x-video__poster" type="button" data-vposter="w2p2" aria-label="播放带背视频 第二段"><img src="w2p2_poster.jpg" alt="" loading="lazy" /><span aria-hidden="true">▶</span></button></div><figcaption>第二段 · ① 听读 ② 慢速跟读 ③ 看提示背 ④ 盲背</figcaption><button class="x-word" type="button" data-vdone="w2p2">✓ 看完了，打卡</button></figure>
+          <figure class="x-video" data-v="w2p3"><div class="x-video__box"><video id="v-w2p3" controls playsinline preload="none" aria-label="带背视频 第二篇 第三段"><source src="w2p3.mp4" type="video/mp4" /></video><button class="x-video__poster" type="button" data-vposter="w2p3" aria-label="播放带背视频 第三段"><img src="w2p3_poster.jpg" alt="" loading="lazy" /><span aria-hidden="true">▶</span></button></div><figcaption>第三段 · ① 听读 ② 慢速跟读 ③ 看提示背 ④ 盲背</figcaption><button class="x-word" type="button" data-vdone="w2p3">✓ 看完了，打卡</button></figure>
+          <figure class="x-video" data-v="w2p4"><div class="x-video__box"><video id="v-w2p4" controls playsinline preload="none" aria-label="带背视频 第二篇 第四段"><source src="w2p4.mp4" type="video/mp4" /></video><button class="x-video__poster" type="button" data-vposter="w2p4" aria-label="播放带背视频 第四段"><img src="w2p4_poster.jpg" alt="" loading="lazy" /><span aria-hidden="true">▶</span></button></div><figcaption>第四段 · ① 听读 ② 慢速跟读 ③ 看提示背 ④ 盲背</figcaption><button class="x-word" type="button" data-vdone="w2p4">✓ 看完了，打卡</button></figure>
+        </div>
+
+        <div id="r-audio" hidden>
+<audio id="r-w1p1" src="w1p1.mp3" preload="none"></audio><audio id="r-w1p1s1" src="w1p1s1.mp3" preload="none"></audio><audio id="r-w1p1s1_slow" src="w1p1s1_slow.mp3" preload="none"></audio><audio id="r-w1p1s2" src="w1p1s2.mp3" preload="none"></audio><audio id="r-w1p1s2_slow" src="w1p1s2_slow.mp3" preload="none"></audio><audio id="r-w1p1s3" src="w1p1s3.mp3" preload="none"></audio><audio id="r-w1p1s3_slow" src="w1p1s3_slow.mp3" preload="none"></audio><audio id="r-w1p1s4" src="w1p1s4.mp3" preload="none"></audio><audio id="r-w1p1s4_slow" src="w1p1s4_slow.mp3" preload="none"></audio><audio id="r-w1p1s5" src="w1p1s5.mp3" preload="none"></audio><audio id="r-w1p1s5_slow" src="w1p1s5_slow.mp3" preload="none"></audio><audio id="r-w1p1s6" src="w1p1s6.mp3" preload="none"></audio><audio id="r-w1p1s6_slow" src="w1p1s6_slow.mp3" preload="none"></audio><audio id="r-w1p1s7" src="w1p1s7.mp3" preload="none"></audio><audio id="r-w1p1s7_slow" src="w1p1s7_slow.mp3" preload="none"></audio>
+<audio id="r-w1p2" src="w1p2.mp3" preload="none"></audio><audio id="r-w1p2s1" src="w1p2s1.mp3" preload="none"></audio><audio id="r-w1p2s1_slow" src="w1p2s1_slow.mp3" preload="none"></audio><audio id="r-w1p2s2" src="w1p2s2.mp3" preload="none"></audio><audio id="r-w1p2s2_slow" src="w1p2s2_slow.mp3" preload="none"></audio><audio id="r-w1p2s3" src="w1p2s3.mp3" preload="none"></audio><audio id="r-w1p2s3_slow" src="w1p2s3_slow.mp3" preload="none"></audio><audio id="r-w1p2s4" src="w1p2s4.mp3" preload="none"></audio><audio id="r-w1p2s4_slow" src="w1p2s4_slow.mp3" preload="none"></audio><audio id="r-w1p2s5" src="w1p2s5.mp3" preload="none"></audio><audio id="r-w1p2s5_slow" src="w1p2s5_slow.mp3" preload="none"></audio><audio id="r-w1p2s6" src="w1p2s6.mp3" preload="none"></audio><audio id="r-w1p2s6_slow" src="w1p2s6_slow.mp3" preload="none"></audio><audio id="r-w1p2s7" src="w1p2s7.mp3" preload="none"></audio><audio id="r-w1p2s7_slow" src="w1p2s7_slow.mp3" preload="none"></audio><audio id="r-w1p2s8" src="w1p2s8.mp3" preload="none"></audio><audio id="r-w1p2s8_slow" src="w1p2s8_slow.mp3" preload="none"></audio><audio id="r-w1p2s9" src="w1p2s9.mp3" preload="none"></audio><audio id="r-w1p2s9_slow" src="w1p2s9_slow.mp3" preload="none"></audio><audio id="r-w1p2s10" src="w1p2s10.mp3" preload="none"></audio><audio id="r-w1p2s10_slow" src="w1p2s10_slow.mp3" preload="none"></audio>
+<audio id="r-w1p3" src="w1p3.mp3" preload="none"></audio><audio id="r-w1p3s1" src="w1p3s1.mp3" preload="none"></audio><audio id="r-w1p3s1_slow" src="w1p3s1_slow.mp3" preload="none"></audio><audio id="r-w1p3s2" src="w1p3s2.mp3" preload="none"></audio><audio id="r-w1p3s2_slow" src="w1p3s2_slow.mp3" preload="none"></audio><audio id="r-w1p3s3" src="w1p3s3.mp3" preload="none"></audio><audio id="r-w1p3s3_slow" src="w1p3s3_slow.mp3" preload="none"></audio><audio id="r-w1p3s4" src="w1p3s4.mp3" preload="none"></audio><audio id="r-w1p3s4_slow" src="w1p3s4_slow.mp3" preload="none"></audio><audio id="r-w1p3s5" src="w1p3s5.mp3" preload="none"></audio><audio id="r-w1p3s5_slow" src="w1p3s5_slow.mp3" preload="none"></audio><audio id="r-w1p3s6" src="w1p3s6.mp3" preload="none"></audio><audio id="r-w1p3s6_slow" src="w1p3s6_slow.mp3" preload="none"></audio><audio id="r-w1p3s7" src="w1p3s7.mp3" preload="none"></audio><audio id="r-w1p3s7_slow" src="w1p3s7_slow.mp3" preload="none"></audio>
+<audio id="r-w1p4" src="w1p4.mp3" preload="none"></audio><audio id="r-w1p4s1" src="w1p4s1.mp3" preload="none"></audio><audio id="r-w1p4s1_slow" src="w1p4s1_slow.mp3" preload="none"></audio><audio id="r-w1p4s2" src="w1p4s2.mp3" preload="none"></audio><audio id="r-w1p4s2_slow" src="w1p4s2_slow.mp3" preload="none"></audio><audio id="r-w1p4s3" src="w1p4s3.mp3" preload="none"></audio><audio id="r-w1p4s3_slow" src="w1p4s3_slow.mp3" preload="none"></audio><audio id="r-w1p4s4" src="w1p4s4.mp3" preload="none"></audio><audio id="r-w1p4s4_slow" src="w1p4s4_slow.mp3" preload="none"></audio><audio id="r-w1p4s5" src="w1p4s5.mp3" preload="none"></audio><audio id="r-w1p4s5_slow" src="w1p4s5_slow.mp3" preload="none"></audio><audio id="r-w1p4s6" src="w1p4s6.mp3" preload="none"></audio><audio id="r-w1p4s6_slow" src="w1p4s6_slow.mp3" preload="none"></audio><audio id="r-w1p4s7" src="w1p4s7.mp3" preload="none"></audio><audio id="r-w1p4s7_slow" src="w1p4s7_slow.mp3" preload="none"></audio><audio id="r-w1p4s8" src="w1p4s8.mp3" preload="none"></audio><audio id="r-w1p4s8_slow" src="w1p4s8_slow.mp3" preload="none"></audio><audio id="r-w1p4s9" src="w1p4s9.mp3" preload="none"></audio><audio id="r-w1p4s9_slow" src="w1p4s9_slow.mp3" preload="none"></audio><audio id="r-w1p4s10" src="w1p4s10.mp3" preload="none"></audio><audio id="r-w1p4s10_slow" src="w1p4s10_slow.mp3" preload="none"></audio><audio id="r-w1p4s11" src="w1p4s11.mp3" preload="none"></audio><audio id="r-w1p4s11_slow" src="w1p4s11_slow.mp3" preload="none"></audio><audio id="r-w1p4s12" src="w1p4s12.mp3" preload="none"></audio><audio id="r-w1p4s12_slow" src="w1p4s12_slow.mp3" preload="none"></audio>
+<audio id="r-w2p1" src="w2p1.mp3" preload="none"></audio><audio id="r-w2p1s1" src="w2p1s1.mp3" preload="none"></audio><audio id="r-w2p1s1_slow" src="w2p1s1_slow.mp3" preload="none"></audio><audio id="r-w2p1s2" src="w2p1s2.mp3" preload="none"></audio><audio id="r-w2p1s2_slow" src="w2p1s2_slow.mp3" preload="none"></audio><audio id="r-w2p1s3" src="w2p1s3.mp3" preload="none"></audio><audio id="r-w2p1s3_slow" src="w2p1s3_slow.mp3" preload="none"></audio><audio id="r-w2p1s4" src="w2p1s4.mp3" preload="none"></audio><audio id="r-w2p1s4_slow" src="w2p1s4_slow.mp3" preload="none"></audio><audio id="r-w2p1s5" src="w2p1s5.mp3" preload="none"></audio><audio id="r-w2p1s5_slow" src="w2p1s5_slow.mp3" preload="none"></audio><audio id="r-w2p1s6" src="w2p1s6.mp3" preload="none"></audio><audio id="r-w2p1s6_slow" src="w2p1s6_slow.mp3" preload="none"></audio><audio id="r-w2p1s7" src="w2p1s7.mp3" preload="none"></audio><audio id="r-w2p1s7_slow" src="w2p1s7_slow.mp3" preload="none"></audio><audio id="r-w2p1s8" src="w2p1s8.mp3" preload="none"></audio><audio id="r-w2p1s8_slow" src="w2p1s8_slow.mp3" preload="none"></audio><audio id="r-w2p1s9" src="w2p1s9.mp3" preload="none"></audio><audio id="r-w2p1s9_slow" src="w2p1s9_slow.mp3" preload="none"></audio>
+<audio id="r-w2p2" src="w2p2.mp3" preload="none"></audio><audio id="r-w2p2s1" src="w2p2s1.mp3" preload="none"></audio><audio id="r-w2p2s1_slow" src="w2p2s1_slow.mp3" preload="none"></audio><audio id="r-w2p2s2" src="w2p2s2.mp3" preload="none"></audio><audio id="r-w2p2s2_slow" src="w2p2s2_slow.mp3" preload="none"></audio><audio id="r-w2p2s3" src="w2p2s3.mp3" preload="none"></audio><audio id="r-w2p2s3_slow" src="w2p2s3_slow.mp3" preload="none"></audio><audio id="r-w2p2s4" src="w2p2s4.mp3" preload="none"></audio><audio id="r-w2p2s4_slow" src="w2p2s4_slow.mp3" preload="none"></audio><audio id="r-w2p2s5" src="w2p2s5.mp3" preload="none"></audio><audio id="r-w2p2s5_slow" src="w2p2s5_slow.mp3" preload="none"></audio><audio id="r-w2p2s6" src="w2p2s6.mp3" preload="none"></audio><audio id="r-w2p2s6_slow" src="w2p2s6_slow.mp3" preload="none"></audio><audio id="r-w2p2s7" src="w2p2s7.mp3" preload="none"></audio><audio id="r-w2p2s7_slow" src="w2p2s7_slow.mp3" preload="none"></audio><audio id="r-w2p2s8" src="w2p2s8.mp3" preload="none"></audio><audio id="r-w2p2s8_slow" src="w2p2s8_slow.mp3" preload="none"></audio><audio id="r-w2p2s9" src="w2p2s9.mp3" preload="none"></audio><audio id="r-w2p2s9_slow" src="w2p2s9_slow.mp3" preload="none"></audio>
+<audio id="r-w2p3" src="w2p3.mp3" preload="none"></audio><audio id="r-w2p3s1" src="w2p3s1.mp3" preload="none"></audio><audio id="r-w2p3s1_slow" src="w2p3s1_slow.mp3" preload="none"></audio><audio id="r-w2p3s2" src="w2p3s2.mp3" preload="none"></audio><audio id="r-w2p3s2_slow" src="w2p3s2_slow.mp3" preload="none"></audio><audio id="r-w2p3s3" src="w2p3s3.mp3" preload="none"></audio><audio id="r-w2p3s3_slow" src="w2p3s3_slow.mp3" preload="none"></audio><audio id="r-w2p3s4" src="w2p3s4.mp3" preload="none"></audio><audio id="r-w2p3s4_slow" src="w2p3s4_slow.mp3" preload="none"></audio><audio id="r-w2p3s5" src="w2p3s5.mp3" preload="none"></audio><audio id="r-w2p3s5_slow" src="w2p3s5_slow.mp3" preload="none"></audio><audio id="r-w2p3s6" src="w2p3s6.mp3" preload="none"></audio><audio id="r-w2p3s6_slow" src="w2p3s6_slow.mp3" preload="none"></audio><audio id="r-w2p3s7" src="w2p3s7.mp3" preload="none"></audio><audio id="r-w2p3s7_slow" src="w2p3s7_slow.mp3" preload="none"></audio><audio id="r-w2p3s8" src="w2p3s8.mp3" preload="none"></audio><audio id="r-w2p3s8_slow" src="w2p3s8_slow.mp3" preload="none"></audio><audio id="r-w2p3s9" src="w2p3s9.mp3" preload="none"></audio><audio id="r-w2p3s9_slow" src="w2p3s9_slow.mp3" preload="none"></audio><audio id="r-w2p3s10" src="w2p3s10.mp3" preload="none"></audio><audio id="r-w2p3s10_slow" src="w2p3s10_slow.mp3" preload="none"></audio><audio id="r-w2p3s11" src="w2p3s11.mp3" preload="none"></audio><audio id="r-w2p3s11_slow" src="w2p3s11_slow.mp3" preload="none"></audio><audio id="r-w2p3s12" src="w2p3s12.mp3" preload="none"></audio><audio id="r-w2p3s12_slow" src="w2p3s12_slow.mp3" preload="none"></audio><audio id="r-w2p3s13" src="w2p3s13.mp3" preload="none"></audio><audio id="r-w2p3s13_slow" src="w2p3s13_slow.mp3" preload="none"></audio>
+<audio id="r-w2p4" src="w2p4.mp3" preload="none"></audio><audio id="r-w2p4s1" src="w2p4s1.mp3" preload="none"></audio><audio id="r-w2p4s1_slow" src="w2p4s1_slow.mp3" preload="none"></audio><audio id="r-w2p4s2" src="w2p4s2.mp3" preload="none"></audio><audio id="r-w2p4s2_slow" src="w2p4s2_slow.mp3" preload="none"></audio><audio id="r-w2p4s3" src="w2p4s3.mp3" preload="none"></audio><audio id="r-w2p4s3_slow" src="w2p4s3_slow.mp3" preload="none"></audio><audio id="r-w2p4s4" src="w2p4s4.mp3" preload="none"></audio><audio id="r-w2p4s4_slow" src="w2p4s4_slow.mp3" preload="none"></audio><audio id="r-w2p4s5" src="w2p4s5.mp3" preload="none"></audio><audio id="r-w2p4s5_slow" src="w2p4s5_slow.mp3" preload="none"></audio><audio id="r-w2p4s6" src="w2p4s6.mp3" preload="none"></audio><audio id="r-w2p4s6_slow" src="w2p4s6_slow.mp3" preload="none"></audio><audio id="r-w2p4s7" src="w2p4s7.mp3" preload="none"></audio><audio id="r-w2p4s7_slow" src="w2p4s7_slow.mp3" preload="none"></audio><audio id="r-w2p4s8" src="w2p4s8.mp3" preload="none"></audio><audio id="r-w2p4s8_slow" src="w2p4s8_slow.mp3" preload="none"></audio><audio id="r-w2p4s9" src="w2p4s9.mp3" preload="none"></audio><audio id="r-w2p4s9_slow" src="w2p4s9_slow.mp3" preload="none"></audio><audio id="r-w2p4s10" src="w2p4s10.mp3" preload="none"></audio><audio id="r-w2p4s10_slow" src="w2p4s10_slow.mp3" preload="none"></audio>
+        </div>
+        <p class="x-toast" id="r-toast" role="status" hidden></p>
+      </main>
+      <footer class="foot">
+        <p>焚决刷卡 · 第一课 · 第二课 · 第三课 · 第四课 · 番外：鸸鹋大战</p>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"
+          ><span class="hark-mark"></span><span>built by hark</span></a
+        >
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var decks = {};
+        Array.prototype.slice.call(document.querySelectorAll(".x-deck")).forEach(function (el) {
+          decks[el.getAttribute("data-deck")] = {
+            el: el,
+            cards: Array.prototype.slice.call(el.querySelectorAll(".x-card")),
+            queue: [],
+            cleared: 0
+          };
+        });
+        var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-deck-tab]"));
+        var deck = decks.fenjue;
+        var cards = deck.cards;
+        var audios = Array.prototype.slice.call(document.querySelectorAll("audio"));
+        var showBtn = document.getElementById("x-show");
+        var frontActions = document.getElementById("x-front-actions");
+        var backActions = document.getElementById("x-back-actions");
+        var done = document.getElementById("x-done");
+        var pos = document.getElementById("x-pos");
+        var totalEl = document.getElementById("x-total");
+        var fill = document.getElementById("x-fill");
+        var speedBtn = document.getElementById("x-speed");
+        var total = cards.length;
+        var queue = deck.queue;
+        var cleared = 0;
+        var flipped = false;
+
+        function save() { deck.queue = queue; deck.cleared = cleared; }
+
+        function switchDeck(name) {
+          if (!decks[name] || decks[name] === deck) return;
+          save();
+          var emuVideo = document.getElementById("x-emu-video");
+          if (emuVideo && !emuVideo.paused) emuVideo.pause();
+          deck = decks[name];
+          cards = deck.cards;
+          total = cards.length;
+          queue = deck.queue;
+          cleared = deck.cleared;
+          Object.keys(decks).forEach(function (k) { decks[k].el.hidden = decks[k] !== deck; });
+          tabs.forEach(function (t) {
+            var on = t.getAttribute("data-deck-tab") === name;
+            t.classList.toggle("is-on", on);
+            t.setAttribute("aria-selected", on ? "true" : "false");
+            t.disabled = on;
+          });
+          totalEl.textContent = total;
+          render();
+        }
+
+        (function () {
+          var v = document.getElementById("x-emu-video");
+          var p = document.getElementById("x-emu-poster");
+          if (!v || !p) return;
+          p.addEventListener("click", function () { p.hidden = true; var r = v.play(); if (r && r.catch) r.catch(function () {}); });
+          v.addEventListener("play", function () { p.hidden = true; });
+        })();
+
+        tabs.forEach(function (t) {
+          t.addEventListener("click", function () { switchDeck(t.getAttribute("data-deck-tab")); });
+        });
+        var rate = 1;
+
+        function stopAll() {
+          audios.forEach(function (a) { a.pause(); try { a.currentTime = 0; } catch (e) {} });
+          document.querySelectorAll(".is-playing").forEach(function (b) { b.classList.remove("is-playing"); });
+        }
+
+        function play(id, btn) {
+          var a = document.getElementById(id);
+          if (!a) return;
+          var wasPlaying = !a.paused;
+          stopAll();
+          if (wasPlaying && id.indexOf("a-story") === 0) return; // tap again to stop
+          a.playbackRate = rate;
+          var p = a.play();
+          if (p && p.catch) p.catch(function () {});
+          document.querySelectorAll('[data-play="' + id + '"]').forEach(function (b) { b.classList.add("is-playing"); });
+        }
+
+        audios.forEach(function (a) {
+          a.addEventListener("ended", function () {
+            document.querySelectorAll('[data-play="' + a.id + '"]').forEach(function (b) { b.classList.remove("is-playing"); });
+          });
+        });
+
+        document.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-play]");
+          if (b) play(b.getAttribute("data-play"), b);
+        });
+
+        speedBtn.addEventListener("click", function () {
+          rate = rate === 1 ? 0.8 : 1;
+          var on = rate !== 1;
+          speedBtn.classList.toggle("is-on", on);
+          speedBtn.setAttribute("aria-pressed", on ? "true" : "false");
+          audios.forEach(function (a) { a.playbackRate = rate; });
+        });
+
+        function render() {
+          stopAll();
+          flipped = false;
+          cards.forEach(function (c) {
+            c.hidden = true;
+            c.querySelector(".x-back").hidden = true;
+          });
+          fill.style.width = (cleared / total) * 100 + "%";
+          if (!queue.length) {
+            done.hidden = false;
+            frontActions.hidden = true;
+            backActions.hidden = true;
+            pos.textContent = total;
+            return;
+          }
+          done.hidden = true;
+          var card = cards[queue[0]];
+          card.hidden = false;
+          frontActions.hidden = false;
+          backActions.hidden = true;
+          pos.textContent = Math.min(cleared + 1, total);
+        }
+
+        function reveal() {
+          if (flipped || !queue.length) return;
+          flipped = true;
+          var back = cards[queue[0]].querySelector(".x-back");
+          back.hidden = false;
+          frontActions.hidden = true;
+          backActions.hidden = false;
+          back.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function again() {
+          if (!flipped) return;
+          queue.push(queue.shift());
+          render();
+          scrollTop();
+        }
+
+        function good() {
+          if (!flipped) return;
+          queue.shift();
+          cleared++;
+          save();
+          render();
+          scrollTop();
+        }
+
+        function scrollTop() {
+          var t = document.getElementById("cards");
+          t.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function restart() {
+          queue = cards.map(function (_, i) { return i; });
+          cleared = 0;
+          save();
+          render();
+        }
+
+        showBtn.addEventListener("click", reveal);
+        document.getElementById("x-again").addEventListener("click", function () { flipped = true; again(); });
+        document.getElementById("x-good").addEventListener("click", function () { flipped = true; good(); });
+        document.getElementById("x-restart").addEventListener("click", restart);
+
+        document.addEventListener("keydown", function (e) {
+          if (e.metaKey || e.ctrlKey || e.altKey) return;
+          if (e.target && e.target.closest && e.target.closest("video, input, textarea, select, [contenteditable], #recite, details")) return;
+          var cardsSec = document.getElementById("cards");
+          if (cardsSec && cardsSec.getBoundingClientRect().top > window.innerHeight * 0.6) return;
+          if (e.code === "Space" || e.key === " ") {
+            if (!queue.length) return;
+            e.preventDefault();
+            reveal();
+          } else if (e.key === "1") {
+            again();
+          } else if (e.key === "2") {
+            good();
+          }
+        });
+
+        totalEl.textContent = total;
+        Object.keys(decks).forEach(function (k) {
+          decks[k].queue = decks[k].cards.map(function (_, i) { return i; });
+          decks[k].cleared = 0;
+        });
+        restart();
+      })();
+    </script>
+    <script>
+      (function () {
+        var RECITE = {"weeks":[{"week":1,"title":"第一篇 · 断掉的膝盖","start":"2026-12-14","paras":[{"title":"第一段 · 断掉的膝盖","words":["reluctant","glimpse"],"audio":"w1p1.mp3","video":"w1p1.mp4","sents":[{"en":"The last time I touched a barbell, my knee snapped like a dry branch.","zh":"上一次我碰杠铃的时候，膝盖像一根干树枝一样啪地断了。","audio":"w1p1s1.mp3","slow":"w1p1s1_slow.mp3"},{"en":"Three months later, I'm back in the same gym, standing in front of the same bar, reluctant to touch it.","zh":"三个月后，我回到同一家健身房，站在同一根杠前，不太想碰它。","audio":"w1p1s2.mp3","slow":"w1p1s2_slow.mp3"},{"en":"My hands are shaking.","zh":"我的手在发抖。","audio":"w1p1s3.mp3","slow":"w1p1s3_slow.mp3"},{"en":"Someone laughs behind me.","zh":"身后有人笑了。","audio":"w1p1s4.mp3","slow":"w1p1s4_slow.mp3"},{"en":"Then I catch a glimpse of myself in the mirror, and I freeze.","zh":"然后我在镜子里瞥见了自己，一下子僵住了。","audio":"w1p1s5.mp3","slow":"w1p1s5_slow.mp3"},{"en":"The person staring back doesn't look broken.","zh":"镜子里盯着我的那个人，看起来并没有被打垮。","audio":"w1p1s6.mp3","slow":"w1p1s6_slow.mp3"},{"en":"They look dangerous.","zh":"反而看起来很危险。","audio":"w1p1s7.mp3","slow":"w1p1s7_slow.mp3"}]},{"title":"第二段 · 黑色笔记本","words":["thorough","grumble"],"audio":"w1p2.mp3","video":"w1p2.mp4","sents":[{"en":"My coach, Leo, is thorough.","zh":"我的教练 Leo 很细致。","audio":"w1p2s1.mp3","slow":"w1p2s1_slow.mp3"},{"en":"Too thorough.","zh":"细致过头了。","audio":"w1p2s2.mp3","slow":"w1p2s2_slow.mp3"},{"en":"He checks every single rep, every angle of my knee, and writes everything in a small black notebook he never lets me see.","zh":"他检查每一次动作、我膝盖的每个角度，全都记在一个从不让我看的黑色小本子里。","audio":"w1p2s3.mp3","slow":"w1p2s3_slow.mp3"},{"en":"I grumble about leg day every week.","zh":"我每周都在嘀咕练腿日。","audio":"w1p2s4.mp3","slow":"w1p2s4_slow.mp3"},{"en":"Last night, he left the notebook on the bench.","zh":"昨晚，他把本子落在了长凳上。","audio":"w1p2s5.mp3","slow":"w1p2s5_slow.mp3"},{"en":"I opened it.","zh":"我打开了它。","audio":"w1p2s6.mp3","slow":"w1p2s6_slow.mp3"},{"en":"Page one: 'Day 1. Can't squat the empty bar.'","zh":"第一页：「第 1 天。空杠都蹲不起来。」","audio":"w1p2s7.mp3","slow":"w1p2s7_slow.mp3"},{"en":"The last page: 'Day 90. Ready to face Marcus.'","zh":"最后一页：「第 90 天。准备好面对 Marcus。」","audio":"w1p2s8.mp3","slow":"w1p2s8_slow.mp3"},{"en":"Marcus.","zh":"Marcus。","audio":"w1p2s9.mp3","slow":"w1p2s9_slow.mp3"},{"en":"The man who broke my knee.","zh":"就是弄断我膝盖的那个人。","audio":"w1p2s10.mp3","slow":"w1p2s10_slow.mp3"}]},{"title":"第三段 · 雨里的台阶","words":["stumble","overwhelmed"],"audio":"w1p3.mp3","video":"w1p3.mp4","sents":[{"en":"I stumble out of the gym into the rain, the notebook still in my hand.","zh":"我跌跌撞撞冲出健身房，走进雨里，本子还攥在手里。","audio":"w1p3s1.mp3","slow":"w1p3s1_slow.mp3"},{"en":"Marcus.","zh":"Marcus。","audio":"w1p3s2.mp3","slow":"w1p3s2_slow.mp3"},{"en":"I haven't said his name in three months.","zh":"这个名字我已经三个月没说出口了。","audio":"w1p3s3.mp3","slow":"w1p3s3_slow.mp3"},{"en":"Suddenly I'm overwhelmed: by anger, by fear, by the memory of his hand pushing the bar down on me.","zh":"突然间我被淹没了：愤怒、恐惧，还有他的手把杠铃往我身上压的那段记忆。","audio":"w1p3s4.mp3","slow":"w1p3s4_slow.mp3"},{"en":"I sit on the wet steps and I can't breathe.","zh":"我坐在湿漉漉的台阶上，喘不过气。","audio":"w1p3s5.mp3","slow":"w1p3s5_slow.mp3"},{"en":"Then my phone buzzes.","zh":"这时手机震了一下。","audio":"w1p3s6.mp3","slow":"w1p3s6_slow.mp3"},{"en":"A text from Leo: 'You read it, didn't you?'","zh":"是 Leo 发来的短信：「你看了，对吧？」","audio":"w1p3s7.mp3","slow":"w1p3s7_slow.mp3"}]},{"title":"第四段 · Day 90","words":["confront","relentless"],"audio":"w1p4.mp3","video":"w1p4.mp4","sents":[{"en":"The next morning, Leo is waiting at the door.","zh":"第二天早上，Leo 在门口等我。","audio":"w1p4s1.mp3","slow":"w1p4s1_slow.mp3"},{"en":"'You don't have to fight him,' he says.","zh":"「你不必跟他打，」他说。","audio":"w1p4s2.mp3","slow":"w1p4s2_slow.mp3"},{"en":"'But one day, you'll have to confront him.","zh":"「但总有一天，你得正面面对他。","audio":"w1p4s3.mp3","slow":"w1p4s3_slow.mp3"},{"en":"Or you'll run forever.'","zh":"不然你会逃一辈子。」","audio":"w1p4s4.mp3","slow":"w1p4s4_slow.mp3"},{"en":"For the next month, he is relentless.","zh":"接下来的一个月，他毫不松懈。","audio":"w1p4s5.mp3","slow":"w1p4s5_slow.mp3"},{"en":"Five a.m. training.","zh":"早上五点训练。","audio":"w1p4s6.mp3","slow":"w1p4s6_slow.mp3"},{"en":"No excuses.","zh":"没有借口。","audio":"w1p4s7.mp3","slow":"w1p4s7_slow.mp3"},{"en":"No days off.","zh":"没有休息日。","audio":"w1p4s8.mp3","slow":"w1p4s8_slow.mp3"},{"en":"On Day 90, the gym door opens.","zh":"第 90 天，健身房的门开了。","audio":"w1p4s9.mp3","slow":"w1p4s9_slow.mp3"},{"en":"Marcus walks in.","zh":"Marcus 走了进来。","audio":"w1p4s10.mp3","slow":"w1p4s10_slow.mp3"},{"en":"He smiles.","zh":"他笑了。","audio":"w1p4s11.mp3","slow":"w1p4s11_slow.mp3"},{"en":"'Long time no see.'","zh":"「好久不见。」","audio":"w1p4s12.mp3","slow":"w1p4s12_slow.mp3"}]}]},{"week":2,"title":"第二篇 · 名字","start":"2026-12-21","paras":[{"title":"第一段 · 两块杠铃片","words":["provoke","hesitate"],"audio":"w2p1.mp3","video":"w2p1.mp4","sents":[{"en":"Marcus walks straight to my bar and loads two heavy plates on it.","zh":"Marcus 径直走到我的杠前，装上两块很重的杠铃片。","audio":"w2p1s1.mp3","slow":"w2p1s1_slow.mp3"},{"en":"'Still scared?' he says loudly, so everyone can hear.","zh":"「还怕吗？」他大声说，故意让所有人都听见。","audio":"w2p1s2.mp3","slow":"w2p1s2_slow.mp3"},{"en":"He's trying to provoke me.","zh":"他在故意激我。","audio":"w2p1s3.mp3","slow":"w2p1s3_slow.mp3"},{"en":"Leo grabs my arm, but I pull away.","zh":"Leo 抓住我的胳膊，但我挣开了。","audio":"w2p1s4.mp3","slow":"w2p1s4_slow.mp3"},{"en":"I step under the bar.","zh":"我钻到杠下。","audio":"w2p1s5.mp3","slow":"w2p1s5_slow.mp3"},{"en":"For one second, I hesitate.","zh":"有那么一秒，我犹豫了。","audio":"w2p1s6.mp3","slow":"w2p1s6_slow.mp3"},{"en":"My knee remembers everything.","zh":"我的膝盖记得一切。","audio":"w2p1s7.mp3","slow":"w2p1s7_slow.mp3"},{"en":"Then I hear Marcus laugh.","zh":"然后我听见 Marcus 笑了。","audio":"w2p1s8.mp3","slow":"w2p1s8_slow.mp3"},{"en":"The same laugh from three months ago.","zh":"和三个月前一模一样的笑声。","audio":"w2p1s9.mp3","slow":"w2p1s9_slow.mp3"}]},{"title":"第二段 · 十次深蹲","words":["composure","triumph"],"audio":"w2p2.mp3","video":"w2p2.mp4","sents":[{"en":"I don't shout.","zh":"我没有喊。","audio":"w2p2s1.mp3","slow":"w2p2s1_slow.mp3"},{"en":"I don't run.","zh":"我没有跑。","audio":"w2p2s2.mp3","slow":"w2p2s2_slow.mp3"},{"en":"I keep my composure, breathe in, and squat.","zh":"我保持镇定，吸一口气，蹲了下去。","audio":"w2p2s3.mp3","slow":"w2p2s3_slow.mp3"},{"en":"Down. Up. Once. Twice. Ten times.","zh":"下，起。一次，两次，十次。","audio":"w2p2s4.mp3","slow":"w2p2s4_slow.mp3"},{"en":"The gym goes silent.","zh":"整个健身房安静了。","audio":"w2p2s5.mp3","slow":"w2p2s5_slow.mp3"},{"en":"When I rack the bar, Marcus isn't smiling anymore.","zh":"我把杠放回架上时，Marcus 已经笑不出来了。","audio":"w2p2s6.mp3","slow":"w2p2s6_slow.mp3"},{"en":"It's not a loud triumph.","zh":"这不是一场张扬的胜利。","audio":"w2p2s7.mp3","slow":"w2p2s7_slow.mp3"},{"en":"Just one quiet sentence: 'Your turn.'","zh":"只有一句平静的话：「该你了。」","audio":"w2p2s8.mp3","slow":"w2p2s8_slow.mp3"},{"en":"And then Leo whispers something I don't expect: 'He's not the reason I trained you.'","zh":"接着 Leo 低声说了一句我没想到的话：「我训练你，不是因为他。」","audio":"w2p2s9.mp3","slow":"w2p2s9_slow.mp3"}]},{"title":"第三段 · 旧照片","words":["deliberately","vulnerable"],"audio":"w2p3.mp3","video":"w2p3.mp4","sents":[{"en":"Marcus leaves without a word.","zh":"Marcus 一言不发地走了。","audio":"w2p3s1.mp3","slow":"w2p3s1_slow.mp3"},{"en":"Slowly, the gym fills with noise again.","zh":"健身房慢慢又热闹起来。","audio":"w2p3s2.mp3","slow":"w2p3s2_slow.mp3"},{"en":"I follow Leo into the locker room.","zh":"我跟着 Leo 走进更衣室。","audio":"w2p3s3.mp3","slow":"w2p3s3_slow.mp3"},{"en":"\"What did you mean?\"","zh":"「你刚才是什么意思？」","audio":"w2p3s4.mp3","slow":"w2p3s4_slow.mp3"},{"en":"He doesn't answer.","zh":"他没回答。","audio":"w2p3s5.mp3","slow":"w2p3s5_slow.mp3"},{"en":"He just opens the black notebook to the last page.","zh":"只是把黑色笔记本翻到最后一页。","audio":"w2p3s6.mp3","slow":"w2p3s6_slow.mp3"},{"en":"A faded photo: a young man in a knee brace.","zh":"一张褪色的照片：一个戴着护膝的年轻人。","audio":"w2p3s7.mp3","slow":"w2p3s7_slow.mp3"},{"en":"It's Leo.","zh":"是 Leo。","audio":"w2p3s8.mp3","slow":"w2p3s8_slow.mp3"},{"en":"\"Twenty years ago, someone did this to me deliberately,\" he says.","zh":"「二十年前，有人故意把我弄成这样，」他说。","audio":"w2p3s9.mp3","slow":"w2p3s9_slow.mp3"},{"en":"\"I was young and vulnerable, and I never fought back.\"","zh":"「那时我年轻、脆弱，一次都没还手。」","audio":"w2p3s10.mp3","slow":"w2p3s10_slow.mp3"},{"en":"He taps a name under the photo.","zh":"他点了点照片下面的一个名字。","audio":"w2p3s11.mp3","slow":"w2p3s11_slow.mp3"},{"en":"My blood goes cold.","zh":"我浑身发冷。","audio":"w2p3s12.mp3","slow":"w2p3s12_slow.mp3"},{"en":"I know that name.","zh":"我认识这个名字。","audio":"w2p3s13.mp3","slow":"w2p3s13_slow.mp3"}]},{"title":"第四段 · 午夜短信","words":["retaliate","resilient"],"audio":"w2p4.mp3","video":"w2p4.mp4","sents":[{"en":"The name is Daniel Reyes, Marcus's father.","zh":"那个名字是 Daniel Reyes，Marcus 的父亲。","audio":"w2p4s1.mp3","slow":"w2p4s1_slow.mp3"},{"en":"Leo watches my face.","zh":"Leo 看着我的脸。","audio":"w2p4s2.mp3","slow":"w2p4s2_slow.mp3"},{"en":"\"He broke my knee, and twenty years later his son broke yours,\" he says quietly.","zh":"「他弄断了我的膝盖，二十年后他儿子弄断了你的，」他轻声说。","audio":"w2p4s3.mp3","slow":"w2p4s3_slow.mp3"},{"en":"I clench my fists.","zh":"我攥紧拳头。","audio":"w2p4s4.mp3","slow":"w2p4s4_slow.mp3"},{"en":"I want to retaliate, right now, tonight.","zh":"我想报复，就现在，就今晚。","audio":"w2p4s5.mp3","slow":"w2p4s5_slow.mp3"},{"en":"Leo shakes his head.","zh":"Leo 摇摇头。","audio":"w2p4s6.mp3","slow":"w2p4s6_slow.mp3"},{"en":"\"Anger is easy. Being resilient is the hard part.\"","zh":"「生气很容易。扛得住、站起来，才是难的。」","audio":"w2p4s7.mp3","slow":"w2p4s7_slow.mp3"},{"en":"He closes the notebook and hands it to me.","zh":"他合上本子，递给我。","audio":"w2p4s8.mp3","slow":"w2p4s8_slow.mp3"},{"en":"Then my phone buzzes.","zh":"这时我的手机震了。","audio":"w2p4s9.mp3","slow":"w2p4s9_slow.mp3"},{"en":"A message from an unknown number: \"Your knee was no accident. Meet me at the gym at midnight.\"","zh":"一条陌生号码发来的消息：「你的膝盖不是意外。午夜健身房见。」","audio":"w2p4s10.mp3","slow":"w2p4s10_slow.mp3"}]}]}]};
+        var WEEKS = RECITE.weeks;
+        var DAYN = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
+        var CN = ["一", "二", "三", "四"];
+        var ALLP = [0, 1, 2, 3];
+        var SCHED = [
+          { k: "yi", s: "译", full: "中译英", paras: ALLP, videos: [0] },
+          { k: "ting", s: "听", full: "听写", paras: ALLP, videos: [1] },
+          { k: "bi", s: "比", full: "精细对比", paras: ALLP, videos: [2] },
+          { k: "gen", s: "跟", full: "跟读模仿", paras: ALLP, videos: [3] },
+          { k: "bei", s: "背", full: "深度背诵", paras: [0, 1], videos: [0, 1] },
+          { k: "bei", s: "背", full: "深度背诵", paras: [2, 3], videos: [2, 3] },
+          { k: "xie", s: "写", full: "默写 + 仿写", paras: ALLP, videos: [] }
+        ];
+        var HOW = {
+          yi: "看中文，用英文写出这句。对答案后：下划线 = 漏掉的词，删除线 = 多写的词。",
+          ting: "先听，再把听到的写下来。听不清就点慢速，或再听一遍。",
+          bi: "把你写过的这一段和原文逐句对照，给每处不同标出错因。",
+          gen: "一句一句跟读：先慢速，再正常速度。",
+          bei: "先读全文，再看首字母提示背，最后只看中文背，然后自测。",
+          xie: "先凭记忆默写全文，再用本篇的句型写一段你自己的事。"
+        };
+        var TEASE = ["明天：听写，看看你耳朵能抓住几成。", "明天：对比，把错误一个个揪出来。", "明天：跟读，像给电影配音。", "明天开始背，前两段。", "明天背后两段。", "明天默写全文，看看这周练成了几成。"];
+        var TEASE_SUN = ["下周新一篇：Marcus 走进来之后，发生了什么？", "下一篇：午夜，健身房里等着的是谁？"];
+        var LEVELN = ["保底", "标准", "加练"];
+        var DAY = 86400000;
+
+        function $(id) { return document.getElementById(id); }
+        function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+        function ymd(s) { var p = s.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+        function fmt(ms) { return new Date(ms).toISOString().slice(0, 10); }
+        function vkey(wi, pi) { return "w" + (wi + 1) + "p" + (pi + 1); }
+
+        // ---- today (Asia/Shanghai, UTC+8, no DST) ----
+        var T = ymd(new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10));
+        var MODE = "in", realW = 0, realD = 0;
+        if (T < ymd(WEEKS[0].start)) { MODE = "pre"; realW = 0; realD = 0; }
+        else {
+          var found = false;
+          WEEKS.forEach(function (w, i) { var s = ymd(w.start); if (T >= s && T < s + 7 * DAY) { found = true; realW = i; realD = Math.round((T - s) / DAY); } });
+          if (!found) { MODE = "post"; realW = WEEKS.length - 1; realD = 6; }
+        }
+        function isPast(wi, d) { if (MODE === "post") return true; if (MODE === "pre") return false; return wi < realW || (wi === realW && d < realD); }
+        function isToday(wi, d) { return MODE === "in" && wi === realW && d === realD; }
+
+        var S = { wi: realW, day: realD, level: 1, watched: {}, stepDone: false, ydayDone: false, stats: null, ystats: null, prog: "", tab: "today", shown: false, armed: false, sunVideo: 0, ctl: {} };
+
+        function yday() {
+          if (S.day > 0) return { wi: S.wi, d: S.day - 1 };
+          if (S.wi > 0) return { wi: S.wi - 1, d: 6 };
+          return null;
+        }
+
+        // ---- media ----
+        var curA = null;
+        function allVideos() { return Array.prototype.slice.call(document.querySelectorAll("video")); }
+        function pauseVideos(except) { allVideos().forEach(function (v) { if (v !== except && !v.paused) v.pause(); }); }
+        function stopAudio() {
+          curA = null;
+          Array.prototype.slice.call(document.querySelectorAll("audio")).forEach(function (a) { if (!a.paused) a.pause(); });
+          document.querySelectorAll(".is-playing").forEach(function (b) { b.classList.remove("is-playing"); });
+        }
+        function stopAllMedia() { stopAudio(); pauseVideos(); }
+        function aid(f) { return "r-" + f.replace(/\.mp3$/, ""); }
+        function playFiles(files, loopFn) {
+          stopAllMedia();
+          var i = 0;
+          function nx() {
+            if (i >= files.length) { if (loopFn && loopFn()) i = 0; else { curA = null; return; } }
+            var a = $(aid(files[i++]));
+            if (!a) return nx();
+            curA = a;
+            try { a.currentTime = 0; } catch (e) {}
+            a.playbackRate = 1;
+            a.onended = function () { if (curA === a) nx(); };
+            var p = a.play(); if (p && p.catch) p.catch(function () {});
+          }
+          nx();
+        }
+        allVideos().forEach(function (v) {
+          v.addEventListener("play", function () { pauseVideos(v); stopAudio(); });
+        });
+        document.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-rplay]");
+          if (b) { playFiles(b.getAttribute("data-rplay").split(",")); return; }
+          if (e.target.closest("[data-play]")) pauseVideos();
+          if (e.target.closest("[data-deck-tab]")) stopAllMedia();
+        });
+
+        // recite videos
+        var holder = $("r-vholder");
+        Array.prototype.slice.call(holder.querySelectorAll("[data-v]")).forEach(function (fig) {
+          var key = fig.getAttribute("data-v");
+          var v = fig.querySelector("video"), p = fig.querySelector("[data-vposter]"), d = fig.querySelector("[data-vdone]");
+          p.addEventListener("click", function () { p.hidden = true; var r = v.play(); if (r && r.catch) r.catch(function () {}); });
+          v.addEventListener("play", function () { p.hidden = true; });
+          v.addEventListener("ended", function () { markWatched(key); });
+          d.addEventListener("click", function () { markWatched(key); });
+        });
+        function markWatched(key) {
+          S.watched[key] = true;
+          var d = holder.parentNode.querySelector('[data-vdone="' + key + '"]');
+          if (d) { d.textContent = "✓ 已打卡"; d.classList.add("is-on"); }
+          update();
+        }
+
+        function wordChips(words) {
+          return words.map(function (w) { return '<button class="x-word" type="button" data-play="a-' + w + '">🔊 ' + w + "</button>"; }).join("");
+        }
+        function parasLabel(ps) { return ps.length === 4 ? "第一至四段" : "第" + ps.map(function (p) { return CN[p]; }).join("、") + "段"; }
+        function countSents(wi, ps) { return ps.reduce(function (n, p) { return n + WEEKS[wi].paras[p].sents.length; }, 0); }
+
+        // ---- render ----
+        function renderAll() {
+          stopAllMedia();
+          var W = WEEKS[S.wi], sc = SCHED[S.day];
+          S.watched = {}; S.stepDone = false; S.ydayDone = false; S.stats = null; S.ystats = null; S.prog = ""; S.shown = false; S.tab = "today"; S.sunVideo = 0;
+          var b = $("r-banner");
+          if (MODE === "pre" && S.wi === 0 && S.day === 0) { b.textContent = "明天（周一）正式开始。今天可以先看第一段带背视频热身。"; b.hidden = false; }
+          else if (MODE === "post" && S.wi === WEEKS.length - 1 && S.day === 6) { b.textContent = "新一篇每周日晚上上线，先把上一篇再默写一遍。"; b.hidden = false; }
+          else b.hidden = true;
+          $("r-meta").textContent = "第 " + (S.wi + 1) + " 篇 · 第 " + (S.day + 1) + " / 7 天 · " + DAYN[S.day];
+          $("r-task").textContent = "今天只做一件事：" + sc.full;
+          $("r-scope").textContent = W.title + " · " + (sc.k === "xie" ? "全文，共 " : parasLabel(sc.paras) + "，共 ") + countSents(S.wi, sc.paras) + " 句";
+          var words = [];
+          sc.paras.forEach(function (p) { words = words.concat(W.paras[p].words); });
+          $("r-words").innerHTML = wordChips(words);
+          renderPickers();
+          renderVideos();
+          mountWS();
+          applyLevel();
+        }
+
+        function renderPickers() {
+          $("r-weekpick").innerHTML = WEEKS.map(function (w, i) {
+            return '<button class="x-word' + (i === S.wi ? " is-on" : "") + '" type="button" data-pickw="' + i + '" aria-pressed="' + (i === S.wi) + '">第 ' + (i + 1) + " 篇</button>";
+          }).join("");
+          $("r-daypick").innerHTML = DAYN.map(function (n, d) {
+            var cls = "x-word" + (d === S.day ? " is-on" : "") + (isToday(S.wi, d) ? " is-today" : "");
+            var tag = isToday(S.wi, d) ? "今天" : isPast(S.wi, d) ? "已过" : "";
+            return '<button class="' + cls + '" type="button" data-pickd="' + d + '" aria-pressed="' + (d === S.day) + '">' + n + " " + SCHED[d].s + (tag ? " <small>" + tag + "</small>" : "") + "</button>";
+          }).join("");
+        }
+        $("r-weekpick").addEventListener("click", function (e) { var b = e.target.closest("[data-pickw]"); if (!b) return; S.wi = +b.getAttribute("data-pickw"); renderAll(); });
+        $("r-daypick").addEventListener("click", function (e) { var b = e.target.closest("[data-pickd]"); if (!b) return; S.day = +b.getAttribute("data-pickd"); renderAll(); });
+
+        function renderWeek(el, complete) {
+          el.innerHTML = SCHED.map(function (sc, d) {
+            var cls = [];
+            if (isPast(S.wi, d)) cls.push("is-past");
+            if (d === S.day) { cls.push("is-sel"); if (complete) cls.push("is-done"); }
+            return '<li class="' + cls.join(" ") + '"><i aria-hidden="true"></i><b>' + sc.s + "</b><span>" + DAYN[d] + (d === S.day ? (complete ? " ✓" : "") : "") + "</span></li>";
+          }).join("");
+        }
+
+        function todayVideos() {
+          var sc = SCHED[S.day];
+          return sc.videos.length ? sc.videos : [S.sunVideo];
+        }
+        function renderVideos() {
+          var slot = $("r-videos"), sc = SCHED[S.day];
+          Array.prototype.slice.call(slot.children).forEach(function (f) { f.querySelector("video").pause(); holder.appendChild(f); });
+          Array.prototype.slice.call(holder.querySelectorAll("[data-vdone]")).forEach(function (d) { d.textContent = "✓ 看完了，打卡"; d.classList.remove("is-on"); });
+          Array.prototype.slice.call(holder.querySelectorAll("[data-vposter]")).forEach(function (p) { p.hidden = false; });
+          todayVideos().forEach(function (pi) { var f = holder.querySelector('[data-v="' + vkey(S.wi, pi) + '"]'); if (f) slot.appendChild(f); });
+          var pick = $("r-vpick");
+          if (!sc.videos.length) {
+            $("r-videolabel").textContent = "带背视频 · 可选，任选一段";
+            pick.hidden = false;
+            pick.innerHTML = ALLP.map(function (pi) { return '<button class="x-word' + (pi === S.sunVideo ? " is-on" : "") + '" type="button" data-sunv="' + pi + '">第' + CN[pi] + "段</button>"; }).join("");
+          } else {
+            $("r-videolabel").textContent = "带背视频 · " + sc.videos.map(function (p) { return "第" + CN[p] + "段"; }).join("、");
+            pick.hidden = true; pick.innerHTML = "";
+          }
+        }
+        $("r-vpick").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-sunv]"); if (!b) return;
+          S.sunVideo = +b.getAttribute("data-sunv");
+          var w = S.watched; renderVideos(); S.watched = w;
+          Object.keys(w).forEach(function (k) { var d = holder.parentNode.querySelector('[data-vdone="' + k + '"]'); if (d) { d.textContent = "✓ 已打卡"; d.classList.add("is-on"); } });
+          update();
+        });
+
+        function mountWS() {
+          var t = $("r-ws-today"), y = $("r-ws-yday"), sc = SCHED[S.day];
+          S.ctl = {};
+          S.ctl.today = mountOne(t, S.wi, sc, function (st) { S.stepDone = true; S.stats = st; update(); }, function (txt) { S.prog = txt; update(); });
+          var yd = yday();
+          y.innerHTML = "";
+          if (yd) {
+            var ys = SCHED[yd.d];
+            S.ctl.yday = mountOne(y, yd.wi, ys, function (st) { S.ydayDone = true; S.ystats = st; update(); }, function () {});
+            $("r-wstabs").innerHTML = '<button class="x-word is-on" type="button" data-wst="today">今天 · ' + sc.s + " " + sc.full + '</button><button class="x-word" type="button" data-wst="yday">加练 · 昨天的' + ys.s + "（" + ys.full + "）</button>";
+          }
+          showTab("today");
+        }
+        function mountOne(el, wi, sc, onDone, onProg) {
+          el.innerHTML = '<div class="x-block"><p class="x-label">' + (wi !== S.wi ? WEEKS[wi].title + " · " : "") + "步骤 · " + sc.s + "</p><h2>" + sc.full + '</h2><p class="x-sub">' + HOW[sc.k] + '</p></div><div class="x-wsbody"></div>';
+          var body = el.querySelector(".x-wsbody");
+          return WS[sc.k](body, { wi: wi, paras: sc.paras, onDone: onDone, onProg: onProg, armed: function () { return S.armed; } });
+        }
+        function showTab(t) {
+          S.tab = t;
+          $("r-ws-today").hidden = t !== "today";
+          $("r-ws-yday").hidden = t !== "yday";
+          Array.prototype.slice.call($("r-wstabs").querySelectorAll("[data-wst]")).forEach(function (b) { b.classList.toggle("is-on", b.getAttribute("data-wst") === t); b.setAttribute("aria-pressed", b.getAttribute("data-wst") === t); });
+        }
+        $("r-wstabs").addEventListener("click", function (e) { var b = e.target.closest("[data-wst]"); if (!b) return; stopAllMedia(); showTab(b.getAttribute("data-wst")); });
+        $("r-ws").addEventListener("click", function () { S.armed = true; });
+        function active() { return S.tab === "yday" ? S.ctl.yday : S.ctl.today; }
+
+        function applyLevel() {
+          Array.prototype.slice.call(document.querySelectorAll("[data-level]")).forEach(function (b) {
+            var on = +b.getAttribute("data-level") === S.level;
+            b.classList.toggle("is-on", on); b.setAttribute("aria-checked", on ? "true" : "false");
+          });
+          var sc = SCHED[S.day], yd = yday();
+          var notes = [
+            "再忙也做保底版，链条不断比做得多重要。只看今天的带背视频，看完就算打卡。",
+            sc.videos.length ? "今天的步骤「" + sc.full + "」+ 带背视频，约 15 分钟。" : "今天的步骤「" + sc.full + "」，约 15 分钟；视频可选。",
+            yd ? "标准之外，再把昨天的步骤「" + SCHED[yd.d].full + "」做一遍。" : "本篇第一天没有昨天，加练就把今天的步骤做两遍。"
+          ];
+          $("r-levelnote").textContent = notes[S.level];
+          $("r-start").textContent = S.level === 0 ? "开始 · 看带背视频" : "开始 · " + sc.full;
+          $("r-ws").hidden = S.level === 0;
+          var tabs = $("r-wstabs");
+          tabs.hidden = !(S.level === 2 && yd);
+          if (tabs.hidden && S.tab === "yday") showTab("today");
+          update();
+        }
+        Array.prototype.slice.call(document.querySelectorAll("[data-level]")).forEach(function (b) {
+          b.addEventListener("click", function () { S.level = +b.getAttribute("data-level"); pauseVideos(); applyLevel(); });
+        });
+
+        $("r-start").addEventListener("click", function () {
+          S.armed = true;
+          var target = S.level === 0 ? $("r-videoblock") : $("r-ws");
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (S.level > 0) {
+            var c = active(); if (c && c.start) c.start();
+            var box = S.tab === "yday" ? $("r-ws-yday") : $("r-ws-today");
+            var f = box.querySelector("textarea, .x-wsbody .x-main");
+            if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } }, 350);
+          }
+        });
+
+        function videoState() {
+          var sc = SCHED[S.day], list = todayVideos();
+          var w = list.filter(function (pi) { return S.watched[vkey(S.wi, pi)]; }).length;
+          var anyW = Object.keys(S.watched).length > 0;
+          if (!sc.videos.length) return { need: S.level === 0, ok: anyW, n: anyW ? 1 : 0 };
+          return { need: true, ok: S.level === 0 ? w > 0 : w === list.length, n: w };
+        }
+        function update() {
+          var sc = SCHED[S.day], yd = yday(), vs = videoState(), items = [];
+          var list = todayVideos();
+          var vl = list.map(function (p) { return "第" + CN[p] + "段"; }).join("、");
+          items.push({ t: "看带背视频 · " + vl, s: (vs.need ? (S.level === 0 && list.length > 1 ? "保底：任看一段就算打卡" : "4 轮：听读 → 慢速跟读 → 看提示背 → 盲背") : "可选") + (list.length > 1 ? " · 已看 " + vs.n + " / " + list.length : ""), ok: vs.ok });
+          if (S.level >= 1) items.push({ t: "今天的步骤 · " + sc.s + " " + sc.full, s: S.prog || parasLabel(sc.paras), ok: S.stepDone });
+          if (S.level === 2 && yd) items.push({ t: "加练 · 昨天的" + SCHED[yd.d].s + " " + SCHED[yd.d].full, s: "在下面切到「加练」", ok: S.ydayDone });
+          $("r-checks").innerHTML = items.map(function (it) {
+            return '<li class="' + (it.ok ? "is-done" : "") + '"><span class="x-tick" aria-hidden="true">✓</span><span>' + esc(it.t) + "<small>" + esc(it.s) + "</small></span>" + (it.ok ? '<span class="chip">完成</span>' : "") + "</li>";
+          }).join("");
+          var complete = (vs.ok || !vs.need) && (S.level === 0 || S.stepDone) && !(S.level === 2 && yd && !S.ydayDone);
+          if (S.level >= 1 && !vs.need && !S.stepDone) complete = false;
+          renderWeek($("r-week"), complete);
+          var done = $("r-done");
+          done.hidden = !complete;
+          if (complete) {
+            renderWeek($("r-week2"), true);
+            $("r-nums").textContent = numbers();
+            $("r-tease").textContent = S.day < 6 ? TEASE[S.day] : TEASE_SUN[Math.min(S.wi, 1)];
+            if (!S.shown) { S.shown = true; setTimeout(function () { done.scrollIntoView({ behavior: "smooth", block: "center" }); }, 250); }
+          }
+        }
+        function numbers() {
+          var parts = [];
+          var n = Object.keys(S.watched).length;
+          if (n) parts.push("看完带背视频 " + n + " 段");
+          if (S.level >= 1 && S.stats) parts.push(S.stats.text);
+          if (S.level === 2 && S.ystats) parts.push("加练 · " + S.ystats.text);
+          return parts.join("，") || "打卡完成";
+        }
+        function checkinText() {
+          var sc = SCHED[S.day];
+          var date = fmt(ymd(WEEKS[S.wi].start) + S.day * DAY);
+          var tail = S.level >= 1 && S.stats ? S.stats.text : "看完带背视频";
+          if (S.level === 2 && S.ystats) tail += " · 加练 " + S.ystats.text;
+          return "焚决背诵打卡 " + date + " " + DAYN[S.day] + " 第" + (S.wi + 1) + "篇 第" + (S.day + 1) + "/7天 " + sc.full + " ✓ " + LEVELN[S.level] + " · " + tail;
+        }
+        function toast(msg) {
+          var t = $("r-toast"); t.textContent = msg; t.hidden = false;
+          clearTimeout(toast.tm); toast.tm = setTimeout(function () { t.hidden = true; }, 2400);
+        }
+        $("r-copy").addEventListener("click", function () {
+          var txt = checkinText();
+          var shown = $("r-copytext"); shown.textContent = txt; shown.hidden = false;
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+            toast(ok ? "已复制，发给老师或学习群" : "复制不了，长按下面的文字手动复制");
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast("已复制，发给老师或学习群"); }, fallback);
+          else fallback();
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key !== "Enter" || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+          var t = e.target, rec = $("recite");
+          if (S.level === 0) return;
+          if (t.closest && t.closest("button, a, select, summary, video, input")) return;
+          if (t.tagName === "TEXTAREA") {
+            if (!t.hasAttribute("data-enter")) return;
+            e.preventDefault(); act(); return;
+          }
+          if (!rec.contains(t) && t !== document.body) return;
+          var r = $("r-ws").getBoundingClientRect();
+          if (r.bottom < 0 || r.top > window.innerHeight) return;
+          e.preventDefault(); act();
+        });
+        function act() { var c = active(); if (c && c.enter) c.enter(); }
+
+        // ---- diff (word level, case and punctuation ignored) ----
+        function toks(t) { return String(t).replace(/[’‘`]/g, "'").match(/[A-Za-z0-9]+(?:'[A-Za-z0-9]+)*/g) || []; }
+        function diff(user, orig) {
+          var a = toks(orig), b = toks(user);
+          var A = a.map(function (w) { return w.toLowerCase(); }), B = b.map(function (w) { return w.toLowerCase(); });
+          var n = a.length, m = b.length, W = m + 1, dp = new Uint16Array((n + 1) * (m + 1));
+          for (var i = n - 1; i >= 0; i--) for (var j = m - 1; j >= 0; j--)
+            dp[i * W + j] = A[i] === B[j] ? dp[(i + 1) * W + j + 1] + 1 : Math.max(dp[(i + 1) * W + j], dp[i * W + j + 1]);
+          var ops = [], x = 0, y = 0, match = 0;
+          while (x < n || y < m) {
+            if (x < n && y < m && A[x] === B[y]) { ops.push({ t: "eq", w: a[x], ai: x }); x++; y++; match++; }
+            else if (y < m && (x >= n || dp[x * W + y + 1] >= dp[(x + 1) * W + y])) { ops.push({ t: "extra", w: b[y] }); y++; }
+            else { ops.push({ t: "miss", w: a[x], ai: x }); x++; }
+          }
+          return { ops: ops, match: match, total: n, pct: n ? Math.round((match / n) * 100) : 0 };
+        }
+        function diffHTML(ops, breaks) {
+          var out = [];
+          ops.forEach(function (o) {
+            if (breaks && o.ai !== undefined && breaks[o.ai] && out.length) out.push("<br /><br />");
+            out.push(o.t === "eq" ? esc(o.w) : o.t === "miss" ? '<span class="x-miss">' + esc(o.w) + "</span>" : '<s class="x-extra">' + esc(o.w) + "</s>");
+          });
+          return '<p class="x-diff" lang="en">' + out.join(" ") + "</p>";
+        }
+        var LEGEND = '<p class="fineprint">下划线 = 漏掉或写错的原文，删除线 = 多写的词。大小写和标点不算。</p>';
+        function hunks(ops) {
+          var hs = [], cur = null;
+          ops.forEach(function (o) {
+            if (o.t === "eq") { cur = null; return; }
+            if (!cur) { cur = { u: [], o: [] }; hs.push(cur); }
+            (o.t === "extra" ? cur.u : cur.o).push(o.w);
+          });
+          return hs;
+        }
+        function head(k, n, unit, tag) {
+          return '<div class="x-bar"><p class="x-progress">第 <b>' + k + "</b> / " + n + " " + unit + "</p>" + (tag ? '<span class="pill">' + esc(tag) + "</span>" : "") + '</div><div class="x-track" aria-hidden="true"><span style="width:' + Math.round(((k - 1) / n) * 100) + '%"></span></div>';
+        }
+        function headDone(n, unit) {
+          return '<div class="x-bar"><p class="x-progress">完成 <b>' + n + "</b> / " + n + " " + unit + '</p></div><div class="x-track" aria-hidden="true"><span style="width:100%"></span></div>';
+        }
+        function flat(wi, paras) {
+          var all = [];
+          paras.forEach(function (pi) { WEEKS[wi].paras[pi].sents.forEach(function (s, si) { all.push({ s: s, pi: pi, si: si }); }); });
+          return all;
+        }
+        function focusIn(el, sel) { var f = el.querySelector(sel); if (f) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } } }
+        function wrongList(items) {
+          return '<ul class="x-wrong">' + items.map(function (it) {
+            return '<li><button class="x-word" type="button" data-rplay="' + it.files.join(",") + '" aria-label="播放这句">▶</button><span lang="en">' + esc(it.en) + "</span><small>" + esc(it.zh) + "</small></li>";
+          }).join("") + "</ul>";
+        }
+
+        var WS = {};
+
+        // 译 and 听
+        function typer(el, ctx, listen) {
+          var W = WEEKS[ctx.wi], base = flat(ctx.wi, ctx.paras), items = base, pair = 1, groups = [], g = 0;
+          var results = [], wrong = [], revealed = false, lastSlow = false, retry = false;
+          function build() {
+            groups = []; var cur = null;
+            items.forEach(function (it) {
+              if (!cur || cur.length >= pair || cur[0].pi !== it.pi) { cur = []; groups.push(cur); }
+              cur.push(it);
+            });
+          }
+          function gText(gr) { return gr.map(function (it) { return it.s.en; }).join(" "); }
+          function gZh(gr) { return gr.map(function (it) { return it.s.zh; }).join(""); }
+          function gFiles(gr, slow) { return gr.map(function (it) { return slow ? it.s.slow : it.s.audio; }); }
+          function label(gr) {
+            var i0 = items.indexOf(gr[0]) + 1, i1 = items.indexOf(gr[gr.length - 1]) + 1;
+            return i0 === i1 ? String(i0) : i0 + "–" + i1;
+          }
+          function render(auto) {
+            revealed = false;
+            if (g >= groups.length) return end();
+            var gr = groups[g], p = W.paras[gr[0].pi];
+            var h = '<div class="x-bar"><p class="x-progress">' + (retry ? "错句再练 · " : "") + "第 <b>" + label(gr) + "</b> / " + items.length + ' 句</p><span class="pill">' + esc(p.title) + '</span></div><div class="x-track" aria-hidden="true"><span style="width:' + Math.round((g / groups.length) * 100) + '%"></span></div>';
+            if (listen) {
+              h += '<div class="x-tabs" role="group" aria-label="几句一停"><button class="x-word' + (pair === 1 ? " is-on" : "") + '" type="button" data-a="pair1" aria-pressed="' + (pair === 1) + '">一句一停</button><button class="x-word' + (pair === 2 ? " is-on" : "") + '" type="button" data-a="pair2" aria-pressed="' + (pair === 2) + '">两句一停</button></div>';
+              h += '<div class="x-row"><button class="x-main" type="button" data-a="pn">▶ 正常</button><button class="x-main x-main--quiet" type="button" data-a="ps">🐢 慢速</button><button class="x-main x-main--quiet" type="button" data-a="pr">↻ 再听一遍</button></div>';
+            } else {
+              h += '<p class="x-zh">' + esc(gZh(gr)) + "</p>";
+            }
+            h += '<textarea class="x-input" data-enter rows="3" lang="en" autocapitalize="sentences" spellcheck="false" placeholder="' + (listen ? "听到什么就写什么，按 Enter 对答案" : "用英文写出这句，按 Enter 对答案") + '" aria-label="你的英文"></textarea>';
+            h += '<div class="x-actions" data-pre><button class="x-main" type="button" data-a="check">对答案 <kbd>Enter</kbd></button></div>';
+            h += '<div class="x-block" data-res hidden></div>';
+            el.innerHTML = h;
+            if (listen && (auto || ctx.armed())) playFiles(gFiles(gr, false));
+          }
+          function check() {
+            if (revealed) return;
+            var gr = groups[g], ta = el.querySelector("textarea"), d = diff(ta.value, gText(gr));
+            revealed = true; ta.readOnly = true;
+            el.querySelector("[data-pre]").hidden = true;
+            var r = el.querySelector("[data-res]");
+            r.innerHTML = '<p class="x-score">' + d.pct + "%<small>" + d.match + " / " + d.total + " 词对上</small></p>" + diffHTML(d.ops) + LEGEND +
+              '<p class="x-big" lang="en">' + esc(gText(gr)) + "</p>" + (listen ? '<p class="x-sub">' + esc(gZh(gr)) + "</p>" : "") +
+              '<div class="x-row"><button class="x-word" type="button" data-rplay="' + gFiles(gr, false).join(",") + '">▶ 播放</button><button class="x-word" type="button" data-rplay="' + gFiles(gr, true).join(",") + '">🐢 慢速</button></div>' +
+              '<div class="x-actions x-actions--two"><button class="x-main x-main--quiet" type="button" data-a="bad">要再练</button><button class="x-main" type="button" data-a="ok">基本对了 <kbd>Enter</kbd></button></div>';
+            r.hidden = false;
+            r.dataset.pct = d.pct;
+            if (!listen) playFiles(gFiles(gr, false));
+            focusIn(r, '[data-a="ok"]');
+          }
+          function mark(ok) {
+            if (!revealed) return;
+            var gr = groups[g];
+            results.push({ ok: ok, pct: +el.querySelector("[data-res]").dataset.pct, n: gr.length });
+            if (!ok) gr.forEach(function (it) { if (wrong.indexOf(it) < 0) wrong.push(it); });
+            g++;
+            ctx.onProg((retry ? "错句再练 " : "") + Math.min(g, groups.length) + " / " + groups.length + (pair === 2 ? " 组" : " 句"));
+            render(true);
+            focusIn(el, "textarea");
+          }
+          function end() {
+            var okN = results.filter(function (r) { return r.ok; }).length;
+            var pct = results.length ? Math.round(results.reduce(function (s, r) { return s + r.pct * r.n; }, 0) / results.reduce(function (s, r) { return s + r.n; }, 0)) : 0;
+            stopAudio();
+            var h = headDone(items.length, "句") + '<p class="x-score">' + pct + "%<small>" + (listen ? "听写正确率" : "中译英正确率") + " · 基本对了 " + okN + " / " + results.length + (pair === 2 ? " 组" : " 句") + "</small></p>";
+            if (wrong.length) {
+              h += '<p class="x-label">今天的错句 · ' + wrong.length + " 句</p>" + wrongList(wrong.map(function (it) { return { en: it.s.en, zh: it.s.zh, files: [it.s.audio] }; }));
+              h += '<div class="x-actions"><button class="x-main" type="button" data-a="retry">错句再练一遍</button></div>';
+            } else h += '<p class="x-sub">没有要再练的句子。</p>';
+            el.innerHTML = h;
+            if (!retry) ctx.onDone({ text: (listen ? "听写正确率 " : "正确率 ") + pct + "%", pct: pct });
+          }
+          function setPair(n) {
+            if (n === pair) return;
+            var first = groups[g] ? groups[g][0] : null;
+            pair = n; build();
+            g = 0;
+            if (first) groups.forEach(function (gr, i) { if (gr.indexOf(first) >= 0) g = i; });
+            render(true);
+          }
+          el.addEventListener("click", function (e) {
+            var b = e.target.closest("[data-a]"); if (!b) return;
+            var a = b.getAttribute("data-a"), gr = groups[g];
+            if (a === "check") check();
+            else if (a === "ok") mark(true);
+            else if (a === "bad") mark(false);
+            else if (a === "pn") { lastSlow = false; playFiles(gFiles(gr, false)); }
+            else if (a === "ps") { lastSlow = true; playFiles(gFiles(gr, true)); }
+            else if (a === "pr") playFiles(gFiles(gr, lastSlow));
+            else if (a === "pair1") setPair(1);
+            else if (a === "pair2") setPair(2);
+            else if (a === "retry") { items = wrong.slice(); wrong = []; results = []; retry = true; g = 0; build(); render(true); focusIn(el, "textarea"); }
+          });
+          build(); render(false);
+          return {
+            enter: function () { if (g >= groups.length) return; if (!revealed) check(); else mark(true); },
+            start: function () { if (listen && groups[g] && !revealed) playFiles(gFiles(groups[g], false)); }
+          };
+        }
+        WS.yi = function (el, ctx) { return typer(el, ctx, false); };
+        WS.ting = function (el, ctx) { return typer(el, ctx, true); };
+
+        // 比
+        var COL = { reluctant: "reluctant to", glimpse: "catch a glimpse of", thorough: "is thorough", grumble: "grumble about", stumble: "stumble out of", overwhelmed: "I'm overwhelmed", confront: "have to confront", relentless: "he is relentless", provoke: "trying to provoke", hesitate: "I hesitate", composure: "keep my composure", triumph: "loud triumph", deliberately: "to me deliberately", vulnerable: "young and vulnerable", retaliate: "want to retaliate", resilient: "Being resilient" };
+        function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+        function highlight(text, words) {
+          var h = esc(text);
+          words.forEach(function (w) {
+            var re = new RegExp(reEsc(esc(COL[w] || w)), "gi");
+            if (!re.test(h)) re = new RegExp("\\b" + reEsc(w) + "\\b", "gi");
+            re.lastIndex = 0;
+            h = h.replace(re, function (m) { return '<b class="x-col">' + m + "</b>"; });
+          });
+          return h;
+        }
+        var TAGS = ["用词", "语法", "拼写", "漏听"];
+        WS.bi = function (el, ctx) {
+          var W = WEEKS[ctx.wi], n = ctx.paras.length, k = 0;
+          var store = ctx.paras.map(function () { return { text: "", hs: null, tags: [], pct: null }; });
+          function tally() {
+            var c = { "": 0 }; TAGS.forEach(function (t) { c[t] = 0; });
+            store.forEach(function (s) { if (s.hs) s.hs.forEach(function (_, i) { c[s.tags[i] || ""]++; }); });
+            return c;
+          }
+          function tallyHTML() {
+            var c = tally();
+            return TAGS.map(function (t) { return '<span class="pill">' + t + " " + c[t] + "</span>"; }).join(" ") + (c[""] ? ' <span class="pill">未标 ' + c[""] + "</span>" : "");
+          }
+          function render() {
+            if (k >= n) return end();
+            var pi = ctx.paras[k], p = W.paras[pi], st = store[k];
+            var orig = p.sents.map(function (s) { return s.en; }).join(" ");
+            var h = head(k + 1, n, "段", p.title) +
+              '<div class="x-audio">' + wordChips(p.words) + '<button class="x-word" type="button" data-rplay="' + p.audio + '">▶ 整段</button></div>' +
+              '<p class="x-para" lang="en">' + highlight(orig, p.words) + "</p>" +
+              '<p class="x-label">把你周一或周二写的这一段贴进来（或现在凭记忆写）</p>' +
+              '<textarea class="x-input" rows="5" lang="en" spellcheck="false" aria-label="你写的这一段">' + esc(st.text) + "</textarea>" +
+              '<div class="x-actions"><button class="x-main" type="button" data-a="cmp">对比</button></div><div class="x-block" data-res hidden></div>';
+            el.innerHTML = h;
+            if (st.hs) showRes();
+          }
+          function compare() {
+            var st = store[k], ta = el.querySelector("textarea");
+            st.text = ta.value;
+            if (!toks(st.text).length) { ta.focus(); ta.placeholder = "先写或贴一段再对比"; return; }
+            var p = W.paras[ctx.paras[k]], d = diff(st.text, p.sents.map(function (s) { return s.en; }).join(" "));
+            st.hs = hunks(d.ops); st.tags = st.hs.map(function () { return ""; }); st.pct = d.pct; st.ops = d.ops;
+            showRes();
+          }
+          function showRes() {
+            var st = store[k], r = el.querySelector("[data-res]");
+            var h = '<p class="x-score">' + st.pct + "%<small>和原文对上的词</small></p>" + diffHTML(st.ops) + LEGEND;
+            if (st.hs.length) {
+              h += '<p class="x-label">' + st.hs.length + " 处不同 · 给每处标错因</p><div class=\"x-dcards\">" + st.hs.map(function (hk, i) {
+                return '<div class="x-dcard"><span lang="en">' + (hk.u.length ? "<s>" + esc(hk.u.join(" ")) + "</s>" : "（漏了）") + " → <b>" + (hk.o.length ? esc(hk.o.join(" ")) : "（多写）") + '</b></span><select class="x-select" data-hk="' + i + '" aria-label="错因"><option value="">错因</option>' +
+                  TAGS.map(function (t) { return '<option value="' + t + '"' + (st.tags[i] === t ? " selected" : "") + ">" + t + "</option>"; }).join("") + "</select></div>";
+              }).join("") + "</div>";
+            } else h += '<p class="x-sub">一字不差，漂亮。</p>';
+            h += '<p class="x-row" data-tally>' + tallyHTML() + "</p>";
+            h += '<div class="x-actions"><button class="x-main" type="button" data-a="next">' + (k === n - 1 ? "完成对比" : "下一段") + " <kbd>Enter</kbd></button></div>";
+            r.innerHTML = h; r.hidden = false;
+          }
+          function end() {
+            var c = tally(), total = 0;
+            store.forEach(function (s) { if (s.hs) total += s.hs.length; });
+            var done = store.filter(function (s) { return s.hs; }).length;
+            el.innerHTML = headDone(n, "段") + '<p class="x-score">' + total + ' 处<small>今天标出的不同</small></p><p class="x-label">错因统计</p><p class="x-row">' + tallyHTML() + "</p>" +
+              '<p class="x-sub">' + (c["漏听"] >= c["用词"] && c["漏听"] >= c["语法"] && c["漏听"] > 0 ? "漏听最多：明天跟读时把这些地方多听几遍。" : total ? "最常错的那一类，就是明天跟读时要盯的地方。" : "四段都对上了。") + "</p>" +
+              '<div class="x-actions"><button class="x-main x-main--quiet" type="button" data-a="back">回到第一段改标注</button></div>';
+            ctx.onDone({ text: "对比 " + done + " 段，标注错因 " + total + " 处" });
+          }
+          el.addEventListener("click", function (e) {
+            var b = e.target.closest("[data-a]"); if (!b) return;
+            var a = b.getAttribute("data-a");
+            if (a === "cmp") compare();
+            else if (a === "next") { k++; ctx.onProg("已对比 " + Math.min(k, n) + " / " + n + " 段"); render(); el.parentNode.scrollIntoView({ behavior: "smooth", block: "start" }); }
+            else if (a === "back") { k = 0; render(); }
+          });
+          el.addEventListener("change", function (e) {
+            var s = e.target.closest("[data-hk]"); if (!s) return;
+            store[k].tags[+s.getAttribute("data-hk")] = s.value;
+            var t = el.querySelector("[data-tally]"); if (t) t.innerHTML = tallyHTML();
+          });
+          el.addEventListener("input", function (e) { if (e.target.tagName === "TEXTAREA" && store[k]) store[k].text = e.target.value; });
+          render();
+          return { enter: function () { if (k < n && store[k].hs) { k++; render(); } } };
+        };
+
+        // 跟
+        WS.gen = function (el, ctx) {
+          var W = WEEKS[ctx.wi], all = flat(ctx.wi, ctx.paras), k = 0, loop = false, slow = false, fired = false;
+          function file() { return slow ? all[k].s.slow : all[k].s.audio; }
+          function render() {
+            loop = false;
+            if (k >= all.length) {
+              stopAudio();
+              el.innerHTML = headDone(all.length, "句") + '<p class="x-score">' + all.length + " 句<small>今天跟读完成</small></p>" +
+                '<p class="x-sub">再挑最拗口的一段，整段连读一遍，用手机录下来和原音对比。</p><div class="x-row">' +
+                ctx.paras.map(function (pi) { return '<button class="x-word" type="button" data-rplay="' + W.paras[pi].audio + '">▶ 第' + CN[pi] + "段整段</button>"; }).join("") +
+                '</div><div class="x-actions"><button class="x-main x-main--quiet" type="button" data-a="again">从头再跟一遍</button></div>';
+              if (!fired) { fired = true; ctx.onDone({ text: "跟读 " + all.length + " 句" }); }
+              return;
+            }
+            var it = all[k], p = W.paras[it.pi];
+            el.innerHTML = head(k + 1, all.length, "句", p.title) +
+              '<p class="x-big" lang="en">' + esc(it.s.en) + '</p><p class="x-sub">' + esc(it.s.zh) + "</p>" +
+              '<div class="x-row"><button class="x-main x-main--quiet" type="button" data-a="slow">🐢 慢速</button><button class="x-main" type="button" data-a="norm">▶ 正常</button><button class="x-word" type="button" data-a="loop" aria-pressed="false">🔁 循环这句</button><button class="x-word" type="button" data-a="para">▶ 整段连读</button></div>' +
+              '<p class="x-label">像配音一样：模仿重音、连读、停顿。说完点下一句。</p><p class="fineprint">用手机录一遍和原音对比。</p>' +
+              '<div class="x-actions x-actions--two"><button class="x-main x-main--quiet" type="button" data-a="prev"' + (k === 0 ? " disabled" : "") + '>上一句</button><button class="x-main" type="button" data-a="next">' + (k === all.length - 1 ? "完成跟读" : "下一句") + " <kbd>Enter</kbd></button></div>";
+          }
+          function go(d) { stopAudio(); k = Math.max(0, k + d); ctx.onProg("跟读 " + Math.min(k, all.length) + " / " + all.length + " 句"); render(); if (k < all.length) { slow = true; playFiles([file()], function () { return loop; }); } }
+          el.addEventListener("click", function (e) {
+            var b = e.target.closest("[data-a]"); if (!b) return;
+            var a = b.getAttribute("data-a");
+            if (a === "slow" || a === "norm") { slow = a === "slow"; playFiles([file()], function () { return loop; }); }
+            else if (a === "loop") {
+              loop = !loop; b.classList.toggle("is-on", loop); b.setAttribute("aria-pressed", loop);
+              if (loop) playFiles([file()], function () { return loop; }); else stopAudio();
+            }
+            else if (a === "para") { loop = false; var lb = el.querySelector('[data-a="loop"]'); if (lb) { lb.classList.remove("is-on"); lb.setAttribute("aria-pressed", "false"); } playFiles([W.paras[all[k].pi].audio]); }
+            else if (a === "next") go(1);
+            else if (a === "prev") go(-1);
+            else if (a === "again") { k = 0; render(); }
+          });
+          render();
+          return { enter: function () { if (k < all.length) go(1); }, start: function () { if (k < all.length) { slow = true; playFiles([file()], function () { return loop; }); } } };
+        };
+
+        // 背
+        function hintify(t) { return t.replace(/[A-Za-z]+/g, function (w) { return w[0] + new Array(w.length).join("_"); }); }
+        WS.bei = function (el, ctx) {
+          var W = WEEKS[ctx.wi], n = ctx.paras.length, k = 0, view = "full", phase = "view", test = [], j = 0, revealed = false, round = [];
+          var known = ctx.paras.map(function () { return {}; }), tested = ctx.paras.map(function () { return false; });
+          function totals() {
+            var kn = 0, tot = 0;
+            ctx.paras.forEach(function (pi, i) { tot += W.paras[pi].sents.length; kn += Object.keys(known[i]).length; });
+            return { kn: kn, tot: tot };
+          }
+          function render() {
+            if (k >= n) return end();
+            var p = W.paras[ctx.paras[k]], h;
+            if (phase === "view") {
+              var body = view === "full" ? highlight(p.sents.map(function (s) { return s.en; }).join(" "), p.words) : view === "hint" ? esc(hintify(p.sents.map(function (s) { return s.en; }).join(" "))) : esc(p.sents.map(function (s) { return s.zh; }).join(""));
+              h = head(k + 1, n, "段", p.title) +
+                '<div class="x-tabs" role="group" aria-label="显示方式">' + [["full", "全文"], ["hint", "首字母提示"], ["zh", "只看中文"]].map(function (v) {
+                  return '<button class="x-word' + (view === v[0] ? " is-on" : "") + '" type="button" data-view="' + v[0] + '" aria-pressed="' + (view === v[0]) + '">' + v[1] + "</button>";
+                }).join("") + "</div>" +
+                '<p class="x-para' + (view === "hint" ? " x-para--hint" : "") + '"' + (view === "zh" ? "" : ' lang="en"') + ">" + body + "</p>" +
+                '<div class="x-audio">' + wordChips(p.words) + '<button class="x-word" type="button" data-rplay="' + p.audio + '">▶ 整段</button></div>' +
+                '<p class="fineprint">早读读几遍全文，切到首字母提示背，再只看中文背。睡前闭眼回忆一遍。</p>' +
+                '<div class="x-actions"><button class="x-main" type="button" data-a="test">自测 <kbd>Enter</kbd></button></div>';
+            } else if (phase === "test") {
+              var s = p.sents[test[j]];
+              h = head(j + 1, test.length, "句", p.title + " · 自测") +
+                '<p class="x-zh">' + esc(s.zh) + '</p><p class="x-sub">先大声说出英文，再看答案。</p>' +
+                (revealed ? '<p class="x-big" lang="en">' + esc(s.en) + '</p><div class="x-row"><button class="x-word" type="button" data-rplay="' + s.audio + '">▶ 再听</button></div>' +
+                  '<div class="x-actions x-actions--two"><button class="x-main x-main--quiet" type="button" data-a="stuck">卡住了</button><button class="x-main" type="button" data-a="got">背出来了 <kbd>Enter</kbd></button></div>'
+                  : '<div class="x-actions"><button class="x-main" type="button" data-a="reveal">看答案 <kbd>Enter</kbd></button></div>');
+            } else {
+              var x = round.filter(function (r) { return r.ok; }).length, m = round.length, stuck = round.filter(function (r) { return !r.ok; });
+              h = headDone(m, "句") + '<p class="x-score">' + x + " / " + m + "<small>句背出来了</small></p>";
+              if (m && x / m < 0.8) {
+                h += '<p class="x-sub">看一遍带背视频的第 ③ 轮，再自测一次。</p>' + wrongList(stuck.map(function (r) { var s = p.sents[r.si]; return { en: s.en, zh: s.zh, files: [s.audio] }; })) +
+                  '<div class="x-actions"><button class="x-main" type="button" data-a="restuck">只测卡住的 ' + stuck.length + " 句</button></div>";
+              } else if (stuck.length) {
+                h += '<p class="x-sub">差一点：卡住的句子睡前再闭眼回忆一遍。</p>' + wrongList(stuck.map(function (r) { var s = p.sents[r.si]; return { en: s.en, zh: s.zh, files: [s.audio] }; }));
+              }
+              h += '<div class="x-actions x-actions--two"><button class="x-main x-main--quiet" type="button" data-a="view">回到全文</button><button class="x-main" type="button" data-a="nextp">' + (k === n - 1 ? "完成" : "下一段") + " <kbd>Enter</kbd></button></div>";
+            }
+            el.innerHTML = h;
+          }
+          function startTest(list) { test = list; j = 0; round = []; revealed = false; phase = "test"; render(); }
+          function answer(ok) {
+            if (!revealed) return;
+            var si = test[j]; round.push({ si: si, ok: ok }); if (ok) known[k][si] = true;
+            j++; revealed = false;
+            if (j >= test.length) { phase = "result"; tested[k] = true; report(); }
+            render();
+          }
+          function report() {
+            var t = totals();
+            ctx.onProg("背出 " + t.kn + " / " + t.tot + " 句");
+            if (tested.every(Boolean)) ctx.onDone({ text: "背出 " + t.kn + "/" + t.tot + " 句" });
+          }
+          function end() {
+            var t = totals();
+            el.innerHTML = headDone(n, "段") + '<p class="x-score">' + t.kn + " / " + t.tot + "<small>句背出来了</small></p>" +
+              '<p class="x-sub">' + (t.kn / t.tot >= 0.8 ? "今晚睡前闭眼把这" + n + "段过一遍。" : "看一遍带背视频的第 ③ 轮，再回到某一段自测。") + "</p>" +
+              '<div class="x-actions"><button class="x-main x-main--quiet" type="button" data-a="restart">回到第一段</button></div>';
+          }
+          el.addEventListener("click", function (e) {
+            var v = e.target.closest("[data-view]");
+            if (v) { view = v.getAttribute("data-view"); render(); return; }
+            var b = e.target.closest("[data-a]"); if (!b) return;
+            var a = b.getAttribute("data-a"), p = W.paras[ctx.paras[k]];
+            if (a === "test") startTest(p.sents.map(function (_, i) { return i; }));
+            else if (a === "reveal") { revealed = true; render(); playFiles([p.sents[test[j]].audio]); }
+            else if (a === "got") answer(true);
+            else if (a === "stuck") answer(false);
+            else if (a === "restuck") startTest(round.filter(function (r) { return !r.ok; }).map(function (r) { return r.si; }));
+            else if (a === "view") { phase = "view"; render(); }
+            else if (a === "nextp") { k++; phase = "view"; view = "full"; render(); }
+            else if (a === "restart") { k = 0; phase = "view"; render(); }
+          });
+          render();
+          return {
+            enter: function () {
+              if (k >= n) return;
+              var p = W.paras[ctx.paras[k]];
+              if (phase === "view") startTest(p.sents.map(function (_, i) { return i; }));
+              else if (phase === "test") { if (!revealed) { revealed = true; render(); playFiles([p.sents[test[j]].audio]); } else answer(true); }
+              else { k++; phase = "view"; view = "full"; render(); }
+            }
+          };
+        };
+
+        // 写
+        var PROMPTS = [
+          { p: "写一段你自己‘重新面对一件害怕的事’的经历（80–120 词）", f: ["The last time I …, …", "I'm reluctant to …", "Then I catch a glimpse of …", "Sooner or later, I'll have to confront …"], s: "The last time I spoke English in public, my mind went completely blank. Three months later, I'm standing in front of my class again, reluctant to open my mouth. My hands are shaking. Then I catch a glimpse of my notes and see every sentence I have recited this week. I take a deep breath. Sooner or later, I'll have to confront this fear, or I'll run forever. So I start talking." },
+          { p: "写一段‘有人故意激你，你选择冷静回应’的经历（80–120 词）", f: ["He was trying to provoke me.", "For one second, I hesitated.", "I kept my composure and …", "It wasn't a loud triumph, just …"], s: "During a group project, a classmate laughed at my idea in front of everyone. He was trying to provoke me. For one second, I hesitated. I wanted to retaliate. Instead, I kept my composure and explained my plan step by step. By the end of the meeting, the group chose my idea. It wasn't a loud triumph, just a quiet nod from the teacher. But I learned that being resilient is harder, and better, than being angry." }
+        ];
+        WS.xie = function (el, ctx) {
+          var W = WEEKS[ctx.wi], P = PROMPTS[Math.min(ctx.wi, PROMPTS.length - 1)], stage = 1;
+          var origParas = ctx.paras.map(function (pi) { return W.paras[pi].sents.map(function (s) { return s.en; }).join(" "); });
+          var breaks = {}, c = 0;
+          origParas.forEach(function (t) { breaks[c] = true; c += toks(t).length; });
+          el.innerHTML = '<div data-h>' + head(1, 2, "项", "默写") + "</div>" +
+            '<div class="x-block"><p class="x-label">（a）默写全文</p><p class="x-sub">不看标题、不看中文，凭记忆把整篇写出来。</p>' +
+            '<textarea class="x-input x-input--big" lang="en" spellcheck="false" autocapitalize="sentences" aria-label="默写全文" placeholder="从第一句开始写……"></textarea>' +
+            '<div class="x-actions"><button class="x-main" type="button" data-a="submit">交卷</button></div><div class="x-block" data-res hidden></div></div>' +
+            '<hr class="x-divider" /><div class="x-block"><p class="x-label">（b）仿写</p><p class="x-zh">' + esc(P.p) + '</p><p class="x-label">可用的句型</p><ul class="x-list" lang="en">' +
+            P.f.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
+            '<textarea class="x-input x-input--big" lang="en" spellcheck="false" autocapitalize="sentences" aria-label="仿写" placeholder="写你自己的事，用上面至少两个句型……" data-own></textarea>' +
+            '<p class="fineprint" data-count>0 词</p><div class="x-actions"><button class="x-main x-main--quiet" type="button" data-a="sample">看范文</button></div>' +
+            '<div class="x-ans" data-sample hidden><h3>范文</h3><p class="x-para" lang="en">' + esc(P.s) + "</p></div></div>";
+          function submit() {
+            var ta = el.querySelector("textarea"), r = el.querySelector("[data-res]");
+            if (!toks(ta.value).length) { ta.focus(); ta.placeholder = "先写，再交卷"; return; }
+            var d = diff(ta.value, origParas.join(" "));
+            var pass = d.pct >= 90;
+            r.innerHTML = '<p class="x-score">' + d.pct + "%<small>" + d.match + " / " + d.total + ' 词对上</small></p><p><span class="chip' + (pass ? " chip--solid" : "") + '">' + (pass ? "过关" : "未过关 · 90% 过关") + "</span></p>" +
+              diffHTML(d.ops, breaks) + LEGEND + '<p class="x-sub">' + (pass ? "这周练成了。接着仿写一段自己的事。" : "标出来的地方，回到对应段落再背一遍，然后重新交卷。") + "</p>";
+            r.hidden = false;
+            el.querySelector("[data-h]").innerHTML = head(2, 2, "项", "仿写");
+            ctx.onProg("默写正确率 " + d.pct + "%");
+            ctx.onDone({ text: "默写正确率 " + d.pct + "%" + (pass ? " 过关" : ""), pct: d.pct });
+          }
+          el.addEventListener("click", function (e) {
+            var b = e.target.closest("[data-a]"); if (!b) return;
+            var a = b.getAttribute("data-a");
+            if (a === "submit") submit();
+            else if (a === "sample") { var s = el.querySelector("[data-sample]"); s.hidden = !s.hidden; b.textContent = s.hidden ? "看范文" : "收起范文"; }
+          });
+          el.addEventListener("input", function (e) {
+            if (e.target.hasAttribute("data-own")) el.querySelector("[data-count]").textContent = toks(e.target.value).length + " 词 · 目标 80–120 词";
+          });
+          return { enter: function () {} };
+        };
+
+        renderAll();
+      })();
+    </script>
+  </body>
+</html>

@@ -206,6 +206,8 @@
 
   /* audio */
   var AU = null;
+  var GFA = {"egoist": "gf/egoist.mp3", "The egoist offered help only when the reward was his.": "gf/the-egoist-offered-help-only-when-the-reward-was-his.mp3", "egoism 利己主义": "gf/egoism.mp3", "egoistic 利己的": "gf/egoistic.mp3", "egotist": "gf/egotist.mp3", "Every story the egotist told ended with his own victory.": "gf/every-story-the-egotist-told-ended-with-his-own-victory.mp3", "egotism 自我吹嘘": "gf/egotism.mp3", "egotistic(al) 自负的": "gf/egotistic-egotistical.mp3", "altruist": "gf/altruist.mp3", "A true altruist gives without keeping score.": "gf/a-true-altruist-gives-without-keeping-score.mp3", "altruism 利他主义": "gf/altruism.mp3", "altruistic 无私的": "gf/altruistic.mp3", "introvert": "gf/introvert.mp3", "The introvert recharged in silence after the tournament.": "gf/the-introvert-recharged-in-silence-after-the-tournament.mp3", "introverted 内向的": "gf/introverted.mp3", "introversion 内向性": "gf/introversion.mp3", "extrovert": "gf/extrovert.mp3", "Within minutes the extrovert had formed a new team.": "gf/within-minutes-the-extrovert-had-formed-a-new-team.mp3", "extroverted 外向的": "gf/extroverted.mp3", "extroversion 外向性": "gf/extroversion.mp3", "ambivert": "gf/ambivert.mp3", "Most of us are ambiverts, social one day and solitary the next.": "gf/most-of-us-are-ambiverts-social-one-day-and-solitary-the-nex.mp3", "ambidextrous 双手同样灵巧的（ambi- 双）": "gf/ambidextrous.mp3", "ambiguous 模棱两可的（ambi- 两边）": "gf/ambiguous.mp3", "misanthrope": "gf/misanthrope.mp3", "Years of betrayal had turned the old master into a misanthrope.": "gf/years-of-betrayal-had-turned-the-old-master-into-a-misanthro.mp3", "misanthropy 厌世": "gf/misanthropy.mp3", "misanthropic 厌恶人类的": "gf/misanthropic.mp3", "philanthropist 慈善家（爱人类的人）": "gf/philanthropist.mp3", "anthropology 人类学": "gf/anthropology.mp3", "misogynist": "gf/misogynist.mp3", "Her victory silenced the misogynist elder.": "gf/her-victory-silenced-the-misogynist-elder.mp3", "misogyny 厌女症": "gf/misogyny.mp3", "misogynous / misogynistic 厌女的": "gf/misogynous-misogynistic.mp3", "gynecologist 妇科医生（gyne 女人）": "gf/gynecologist.mp3", "misogamist": "gf/misogamist.mp3", "Three arranged marriages later, he was a confirmed misogamist.": "gf/three-arranged-marriages-later-he-was-a-confirmed-misogamist.mp3", "misogamy 厌婚": "gf/misogamy.mp3", "monogamy 一夫一妻（monos 一）": "gf/monogamy.mp3", "bigamy 重婚（bi- 二）": "gf/bigamy.mp3", "polygamy 多配偶（polys 多）": "gf/polygamy.mp3", "ascetic": "gf/ascetic.mp3", "The ascetic slept on stone and ate one meal a day.": "gf/the-ascetic-slept-on-stone-and-ate-one-meal-a-day.mp3", "asceticism 禁欲主义": "gf/asceticism.mp3", "ascetic（形容词）苦行的": "gf/ascetic.mp3"};
+  function gsay(k, r) { play(GFA[k] || null, k, r); }
   function speak(t, r) { try { var u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = r || 1; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
   function play(src, text, rate) {
     try { if (AU) AU.pause(); } catch (e) {}
@@ -507,7 +509,7 @@
       sec.push('<h3>五 · 边界</h3><p style="font-size:19px;margin:0 0 10px">' + esc(c.boundary.q) + '</p><div class="x-row">' + opts.map(function (o) { return '<button class="x-chip-btn' + (CK.ans === o ? (o === c.boundary.a ? " is-green" : " is-on") : "") + '" data-ans="' + esc(o) + '">' + esc(o) + "</button>"; }).join("") + "</div>" +
         (CK.ans ? '<p style="margin:10px 0 0"><b class="' + (CK.ans === c.boundary.a ? "x-ok" : "x-miss") + '">' + (CK.ans === c.boundary.a ? "答对了。" : "答案是「" + esc(c.boundary.a) + "」。") + "</b> " + esc(c.boundary.why) + "</p>" : ""));
     }
-    if (k >= 5) sec.push('<h3>六 · 招式</h3><div class="x-row">' + c.family.map(function (f) { return '<button class="x-chip-btn' + (S.moves[f] ? " is-green" : "") + '" data-mv="' + esc(f) + '">' + esc(f) + (S.moves[f] ? " ✓" : " · 学会 +3") + "</button>"; }).join("") + "</div>");
+    if (k >= 5) sec.push('<h3>六 · 招式</h3><div class="x-row">' + c.family.map(function (f) { return '<button class="x-chip-btn' + (S.moves[f] ? " is-green" : "") + '" data-mv="' + esc(f) + '" title="点击听发音">🔊 ' + esc(f) + (S.moves[f] ? " ✓" : " · 学会 +3") + "</button>"; }).join("") + "</div>");
     if (k >= 6) sec.push('<h3>七 · 例句</h3><p style="font-size:21px;margin:0">' + esc(c.example_en) + ' <button class="x-chip-btn" id="sayx" aria-label="朗读例句">🔊</button></p><p class="x-muted" style="margin:4px 0 0">' + esc(c.example_zh) + "</p>");
     var foot = k < 7 ? '<button class="x-btn x-btn--red" id="nxt">' + (k === 0 ? "我想好了，看提示" : "下一步：" + CSTEP[k + 1]) + " →</button>" :
       '<button class="x-btn x-btn--green" id="ok">掌握了</button><button class="x-btn" id="ag">再练</button>';
@@ -517,10 +519,10 @@
       '<div class="x-row" style="justify-content:space-between;margin-top:18px">' + (n > 1 ? '<a class="x-btn" href="#/juan/1/card/' + (n - 1) + '">← 上一诀</a>' : "<span></span>") + (n < CARDS.length ? '<a class="x-btn" href="#/juan/1/card/' + (n + 1) + '">下一诀 →</a>' : '<a class="x-btn" href="#/juan/1">卷末小测 →</a>') + "</div>";
     var on = function (id, fn) { var e = document.getElementById(id); if (e) e.onclick = fn; };
     on("nxt", function () { CK.k++; vCard(n); if (CK.k === 2) speak(c.word, 0.9); var l = $$(".x-stepsec"); l[l.length - 1].scrollIntoView({ block: "nearest", behavior: "smooth" }); });
-    on("say", function () { speak(c.word, 0.9); });
-    on("sayx", function () { speak(c.example_en, 0.95); });
+    on("say", function () { gsay(c.word, 0.9); });
+    on("sayx", function () { gsay(c.example_en, 0.95); });
     $$("[data-ans]").forEach(function (b) { b.onclick = function () { CK.ans = b.dataset.ans; vCard(n); }; });
-    $$("[data-mv]").forEach(function (b) { b.onclick = function () { var f = b.dataset.mv; if (S.moves[f]) return; S.moves[f] = true; addQi(3); toast("学会招式 " + head(f) + " +3 斗气"); vCard(n); }; });
+    $$("[data-mv]").forEach(function (b) { b.onclick = function () { var f = b.dataset.mv; gsay(f); if (S.moves[f]) return; S.moves[f] = true; addQi(3); toast("学会招式 " + head(f) + " +3 斗气"); vCard(n); }; });
     var go = n < CARDS.length ? "#/juan/1/card/" + (n + 1) : "#/juan/1";
     on("ok", function () {
       var g = [];

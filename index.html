@@ -75,6 +75,14 @@
       .x-chip-btn.is-on { border-color:var(--x-bronze); color:var(--x-bronze-t); background:#fff8ea; }
       .x-wlink { display:inline-flex; align-items:center; min-height:44px; min-width:44px; box-sizing:border-box; }
       .x-chip-btn.is-green { border-color:var(--x-green); color:var(--x-green); }
+      .x-chip-btn.is-red { border-color:var(--x-red,#B63D32); color:var(--x-red,#B63D32); }
+      .x-weak { display:inline-block; font-size:11px; line-height:16px; padding:0 5px; border-radius:8px; background:#B63D32; color:#fff; margin-left:4px; vertical-align:2px; }
+      .x-btn--bronze { border-color:#B48A49; color:#8a6528; background:#fff8ea; }
+      .x-mw { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--x-line); }
+      .x-mw b { font-size:20px; min-width:150px; }
+      .x-opt { display:block; width:100%; text-align:left; font-size:19px; padding:12px 18px; margin:8px 0; border:1px solid var(--x-line); border-radius:14px; background:var(--x-card); cursor:pointer; }
+      .x-opt.ok { border-color:#34786A; color:#34786A; background:#eef6f3; }
+      .x-opt.no { border-color:#B63D32; color:#B63D32; background:#fbefed; }
       /* focus */
       .x-focus { min-height:100vh; display:flex; flex-direction:column; }
       .x-ftop { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:14px 28px; }
@@ -206,7 +214,7 @@
 
   /* audio */
   var AU = null;
-  var GFA = {"egoist": "gf/egoist.mp3", "The egoist offered help only when the reward was his.": "gf/the-egoist-offered-help-only-when-the-reward-was-his.mp3", "egoism 利己主义": "gf/egoism.mp3", "egoistic 利己的": "gf/egoistic.mp3", "egotist": "gf/egotist.mp3", "Every story the egotist told ended with his own victory.": "gf/every-story-the-egotist-told-ended-with-his-own-victory.mp3", "egotism 自我吹嘘": "gf/egotism.mp3", "egotistic(al) 自负的": "gf/egotistic-egotistical.mp3", "altruist": "gf/altruist.mp3", "A true altruist gives without keeping score.": "gf/a-true-altruist-gives-without-keeping-score.mp3", "altruism 利他主义": "gf/altruism.mp3", "altruistic 无私的": "gf/altruistic.mp3", "introvert": "gf/introvert.mp3", "The introvert recharged in silence after the tournament.": "gf/the-introvert-recharged-in-silence-after-the-tournament.mp3", "introverted 内向的": "gf/introverted.mp3", "introversion 内向性": "gf/introversion.mp3", "extrovert": "gf/extrovert.mp3", "Within minutes the extrovert had formed a new team.": "gf/within-minutes-the-extrovert-had-formed-a-new-team.mp3", "extroverted 外向的": "gf/extroverted.mp3", "extroversion 外向性": "gf/extroversion.mp3", "ambivert": "gf/ambivert.mp3", "Most of us are ambiverts, social one day and solitary the next.": "gf/most-of-us-are-ambiverts-social-one-day-and-solitary-the-nex.mp3", "ambidextrous 双手同样灵巧的（ambi- 双）": "gf/ambidextrous.mp3", "ambiguous 模棱两可的（ambi- 两边）": "gf/ambiguous.mp3", "misanthrope": "gf/misanthrope.mp3", "Years of betrayal had turned the old master into a misanthrope.": "gf/years-of-betrayal-had-turned-the-old-master-into-a-misanthro.mp3", "misanthropy 厌世": "gf/misanthropy.mp3", "misanthropic 厌恶人类的": "gf/misanthropic.mp3", "philanthropist 慈善家（爱人类的人）": "gf/philanthropist.mp3", "anthropology 人类学": "gf/anthropology.mp3", "misogynist": "gf/misogynist.mp3", "Her victory silenced the misogynist elder.": "gf/her-victory-silenced-the-misogynist-elder.mp3", "misogyny 厌女症": "gf/misogyny.mp3", "misogynous / misogynistic 厌女的": "gf/misogynous-misogynistic.mp3", "gynecologist 妇科医生（gyne 女人）": "gf/gynecologist.mp3", "misogamist": "gf/misogamist.mp3", "Three arranged marriages later, he was a confirmed misogamist.": "gf/three-arranged-marriages-later-he-was-a-confirmed-misogamist.mp3", "misogamy 厌婚": "gf/misogamy.mp3", "monogamy 一夫一妻（monos 一）": "gf/monogamy.mp3", "bigamy 重婚（bi- 二）": "gf/bigamy.mp3", "polygamy 多配偶（polys 多）": "gf/polygamy.mp3", "ascetic": "gf/ascetic.mp3", "The ascetic slept on stone and ate one meal a day.": "gf/the-ascetic-slept-on-stone-and-ate-one-meal-a-day.mp3", "asceticism 禁欲主义": "gf/asceticism.mp3", "ascetic（形容词）苦行的": "gf/ascetic.mp3"};
+  var GFA = {"egoist": "gf/egoist.mp3", "The egoist offered help only when the reward was his.": "gf/the-egoist-offered-help-only-when-the-reward-was-his.mp3", "egoism 利己主义": "gf/egoism.mp3", "egoistic 利己的": "gf/egoistic.mp3", "egotist": "gf/egotist.mp3", "Every story the egotist told ended with his own victory.": "gf/every-story-the-egotist-told-ended-with-his-own-victory.mp3", "egotism 自我吹嘘": "gf/egotism.mp3", "egotistic(al) 自负的": "gf/egotistic-egotistical.mp3", "altruist": "gf/altruist.mp3", "A true altruist gives without keeping score.": "gf/a-true-altruist-gives-without-keeping-score.mp3", "altruism 利他主义": "gf/altruism.mp3", "altruistic 无私的": "gf/altruistic.mp3", "introvert": "gf/introvert.mp3", "The introvert recharged in silence after the tournament.": "gf/the-introvert-recharged-in-silence-after-the-tournament.mp3", "introverted 内向的": "gf/introverted.mp3", "introversion 内向性": "gf/introversion.mp3", "extrovert": "gf/extrovert.mp3", "Within minutes the extrovert had formed a new team.": "gf/within-minutes-the-extrovert-had-formed-a-new-team.mp3", "extroverted 外向的": "gf/extroverted.mp3", "extroversion 外向性": "gf/extroversion.mp3", "ambivert": "gf/ambivert.mp3", "Most of us are ambiverts, social one day and solitary the next.": "gf/most-of-us-are-ambiverts-social-one-day-and-solitary-the-nex.mp3", "ambidextrous 双手同样灵巧的（ambi- 双）": "gf/ambidextrous.mp3", "ambiguous 模棱两可的（ambi- 两边）": "gf/ambiguous.mp3", "misanthrope": "gf/misanthrope.mp3", "Years of betrayal had turned the old master into a misanthrope.": "gf/years-of-betrayal-had-turned-the-old-master-into-a-misanthro.mp3", "misanthropy 厌世": "gf/misanthropy.mp3", "misanthropic 厌恶人类的": "gf/misanthropic.mp3", "philanthropist 慈善家（爱人类的人）": "gf/philanthropist.mp3", "anthropology 人类学": "gf/anthropology.mp3", "misogynist": "gf/misogynist.mp3", "Her victory silenced the misogynist elder.": "gf/her-victory-silenced-the-misogynist-elder.mp3", "misogyny 厌女症": "gf/misogyny.mp3", "misogynous / misogynistic 厌女的": "gf/misogynous-misogynistic.mp3", "gynecologist 妇科医生（gyne 女人）": "gf/gynecologist.mp3", "misogamist": "gf/misogamist.mp3", "Three arranged marriages later, he was a confirmed misogamist.": "gf/three-arranged-marriages-later-he-was-a-confirmed-misogamist.mp3", "misogamy 厌婚": "gf/misogamy.mp3", "monogamy 一夫一妻（monos 一）": "gf/monogamy.mp3", "bigamy 重婚（bi- 二）": "gf/bigamy.mp3", "polygamy 多配偶（polys 多）": "gf/polygamy.mp3", "ascetic": "gf/ascetic.mp3", "The ascetic slept on stone and ate one meal a day.": "gf/the-ascetic-slept-on-stone-and-ate-one-meal-a-day.mp3", "asceticism 禁欲主义": "gf/asceticism.mp3", "ascetic（形容词）苦行的": "gf/ascetic.mp3", "egocentric 自我中心的": "gf/egocentric.mp3", "egomaniac 极度自恋者": "gf/egomaniac.mp3", "alter ego 另一个我、知己": "gf/alter-ego.mp3", "alternate 交替": "gf/alternate.mp3", "alternative 另一选择": "gf/alternative.mp3", "alter 改变": "gf/alter.mp3", "altercation 激烈争吵（因为有“另一种”意见）": "gf/altercation.mp3", "dexterous 灵巧的": "gf/dexterous.mp3", "ambidextrous 双手灵巧的": "gf/ambidextrous.mp3", "sinister 险恶的（左手被古人视为不祥）": "gf/sinister.mp3", "philanthropist 慈善家": "gf/philanthropist.mp3", "gynecologist 妇科医生": "gf/gynecologist.mp3", "monogamy 一夫一妻": "gf/monogamy.mp3", "bigamy 重婚": "gf/bigamy.mp3", "polygamy 多配偶": "gf/polygamy.mp3"};
   function gsay(k, r) { play(GFA[k] || null, k, r); }
   function speak(t, r) { try { var u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = r || 1; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
   function play(src, text, rate) {
@@ -452,9 +460,67 @@
     var m = MER[MSEL] || MER[0];
     el.innerHTML = '<p class="x-eye">修炼中</p><h2>' + cn + "·" + esc(v.name) + '</h2><p class="x-muted" style="margin:0">' + esc(v.en) + '</p><p style="margin:14px 0 6px"><b style="font-size:26px">' + mCount() + "</b> / " + CARDS.length + ' 主诀</p><div class="x-bar"><i style="width:' + mCount() / Math.max(1, CARDS.length) * 100 + '%;background:var(--x-red)"></i></div>' +
       '<p class="x-small x-muted" style="margin:16px 0 8px">经脉树 · ' + (m ? esc(m.root) + " = " + esc(m.meaning) : "") + "</p>" + (m ? tree(m) : "") +
-      '<div class="x-row" style="gap:6px;margin:8px 0 20px">' + MER.map(function (x, i) { return '<button class="x-chip-btn' + (i === MSEL ? " is-on" : "") + (S.mer[x.root] ? " is-green" : "") + '" data-m="' + i + '">' + esc(x.root) + "</button>"; }).join("") + "</div>" +
+      '<div class="x-row" style="gap:6px;margin:8px 0 20px">' + MER.map(function (x, i) { return '<button class="x-chip-btn' + (i === MSEL ? " is-on" : "") + (S.mer[x.root] ? " is-green" : "") + '" data-m="' + i + '">' + esc(x.root) + (isWeak(x.root) ? ' <span class="x-weak">弱</span>' : "") + "</button>"; }).join("") + "</div>" +
+      (m ? '<div class="x-row" style="margin:-8px 0 16px"><a class="x-btn x-btn--bronze" href="#/mer/' + MSEL + '">专练 ' + esc(m.root) + " →</a>" + (weakList().length ? '<span class="x-small x-muted">薄弱：' + weakList().map(function (r) { return esc(r); }).join("、") + "</span>" : "") + "</div>" : "") +
       '<div class="x-row"><a class="x-btn x-btn--red" href="#/juan/1/card/' + nextCard() + '">继续修炼 →</a><a class="x-btn" href="#/juan/1">本卷总览</a></div>';
     $$("[data-m]", el).forEach(function (b) { b.onclick = function () { MSEL = +b.dataset.m; panel(); }; });
+  }
+
+  /* meridian drill */
+  function isWeak(r) { if (((S.weak || {})[r] || 0) > 0) return true; var m = MER.filter(function (x) { return x.root === r; })[0]; return !!m && cardWords(m).some(function (w) { return S.again[w]; }); }
+  function weakList() { return MER.filter(function (m) { return isWeak(m.root); }).map(function (m) { return m.root; }); }
+  function merItems(m) {
+    return m.words.map(function (w) {
+      var hd = w.indexOf("alter ego") === 0 ? "alter ego" : head(w), zh = w.slice(hd.length).trim().replace(/（.*?）/g, "");
+      var c = CARDS.filter(function (x) { return x.word === hd; })[0];
+      if (!zh && c) zh = c.concept;
+      return { w: hd, zh: zh, key: w, card: c ? CARDS.indexOf(c) + 1 : 0 };
+    });
+  }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var MD = null;
+  function vMer(i) {
+    var m = MER[i], items = merItems(m);
+    if (!MD || MD.i !== i) MD = { i: i, q: null, left: [], miss: 0, pick: null, done: 0 };
+    var weakTag = isWeak(m.root) ? '<span class="x-tag x-tag--red">薄弱' + ((S.weak || {})[m.root] ? " · 错 " + S.weak[m.root] + " 次" : "") + "</span>" : (S.mer[m.root] ? '<span class="x-tag x-tag--green">已打通</span>' : "");
+    var h = '<p class="x-eye"><a href="#/map">功法图谱</a> / <a href="#/juan/1">' + esc(V1.name) + "</a> / 经脉专练</p>" +
+      '<div class="x-row" style="justify-content:space-between"><h1 class="x-h1" style="margin:0">' + esc(m.root) + ' <span class="x-muted" style="font-size:24px">' + esc(m.meaning) + "</span></h1>" + weakTag + "</div>" +
+      '<p class="x-sub">只练这一条经脉，不必从第一诀重来。先听一遍，再做题；做错的会排到后面再考。</p>' +
+      '<div class="x-row" style="gap:6px;margin-bottom:18px">' + MER.map(function (x, k) { return '<a class="x-chip-btn x-wlink' + (k === i ? " is-on" : "") + '" href="#/mer/' + k + '">' + esc(x.root) + (isWeak(x.root) ? ' <span class="x-weak">弱</span>' : "") + "</a>"; }).join("") + "</div>" +
+      '<section class="x-sec"><h2>一 · 听一遍</h2><div class="x-card">' + items.map(function (it, k) {
+        return '<div class="x-mw"><button class="x-chip-btn" data-say="' + k + '" aria-label="朗读 ' + esc(it.w) + '">🔊</button><b>' + esc(it.w) + '</b><span>' + esc(it.zh) + "</span>" + (it.card ? '<a class="x-small" style="margin-left:auto" href="#/juan/1/card/' + it.card + '">看主诀卡</a>' : "") + "</div>";
+      }).join("") + '<div class="x-row" style="margin-top:14px"><button class="x-btn" id="sayall">🔊 连读全部</button></div></div></section>';
+    if (!MD.q && !MD.done) h += '<section class="x-sec"><h2>二 · 试炼</h2><div class="x-card"><p>' + items.length + ' 题：看中文，选出对应的词。</p><button class="x-btn x-btn--red" id="go">开始专练 →</button></div></section>';
+    else if (MD.q) {
+      var q = MD.q, total = items.length;
+      h += '<section class="x-sec"><h2>二 · 试炼 <span class="x-muted x-small">' + (total - MD.left.length) + " / " + total + '</span></h2><div class="x-card"><p style="font-size:22px;margin:0 0 8px">' + esc(q.it.zh) + "</p>" +
+        q.opts.map(function (o, k) { var cls = MD.pick === null ? "" : (o === q.it.w ? " ok" : (k === MD.pick ? " no" : "")); return '<button class="x-opt' + cls + '" data-o="' + k + '">' + esc(o) + "</button>"; }).join("") +
+        (MD.pick !== null ? '<div class="x-row" style="margin-top:10px"><button class="x-btn x-btn--red" id="nq">' + (MD.left.length ? "下一题 →" : "收功 →") + "</button></div>" : "") + "</div></section>";
+    } else {
+      h += '<section class="x-sec"><h2>二 · 试炼</h2><div class="x-card"><p>' + (MD.miss ? "本轮错 " + MD.miss + " 次，这条经脉仍记为薄弱，明天再来一轮。" : "一次全对，薄弱标记已清除。") + '</p><div class="x-row"><button class="x-btn x-btn--red" id="again">再来一轮</button>' +
+        (weakList().length ? '<a class="x-btn" href="#/mer/' + MER.findIndex(function (x) { return isWeak(x.root) && x.root !== m.root; }) + '">下一条薄弱经脉 →</a>' : "") + '<a class="x-btn" href="#/map">回到图谱</a></div></div></section>';
+    }
+    view.innerHTML = h;
+    var q2 = function (id, fn) { var e = document.getElementById(id); if (e) e.onclick = fn; };
+    $$("[data-say]").forEach(function (b) { b.onclick = function () { var it = items[+b.dataset.say]; gsay(it.key in GFA ? it.key : it.w); }; });
+    q2("sayall", function () { var k = 0; (function nx() { if (k >= items.length) return; var it = items[k++]; gsay(it.key in GFA ? it.key : it.w); if (AU) AU.onended = function () { setTimeout(nx, 500); }; else setTimeout(nx, 1500); })(); });
+    var others = []; MER.forEach(function (x) { if (x.root !== m.root) merItems(x).forEach(function (it) { if (others.indexOf(it.w) < 0) others.push(it.w); }); });
+    function ask() { var it = MD.left.shift(); var own = items.map(function (x) { return x.w; }).filter(function (w) { return w !== it.w; }); var pool = shuffle(own).slice(0, 2).concat(shuffle(others.filter(function (w) { return w !== it.w; }))).slice(0, 3); MD.q = { it: it, opts: shuffle([it.w].concat(pool)) }; MD.pick = null; vMer(i); }
+    q2("go", function () { MD.left = shuffle(items); MD.miss = 0; MD.done = 0; ask(); });
+    q2("again", function () { MD.left = shuffle(items); MD.miss = 0; MD.done = 0; ask(); });
+    $$("[data-o]").forEach(function (b) { b.onclick = function () {
+      if (MD.pick !== null) return; MD.pick = +b.dataset.o; var q = MD.q, ok = q.opts[MD.pick] === q.it.w;
+      gsay(q.it.key in GFA ? q.it.key : q.it.w);
+      if (!ok) { MD.miss++; S.weak = S.weak || {}; S.weak[m.root] = (S.weak[m.root] || 0) + 1; MD.left.push(q.it); save(); }
+      vMer(i);
+    }; });
+    q2("nq", function () {
+      if (MD.left.length) return ask();
+      MD.q = null; MD.done = 1; S.weak = S.weak || {};
+      var g = [{ n: 5, why: "专练经脉 " + m.root }];
+      if (!MD.miss) { if (S.weak[m.root]) g.push({ n: 5, why: "补上薄弱经脉" }); delete S.weak[m.root]; }
+      save(); settle("专练 " + m.root, g, [{ label: "好", fn: function () { vMer(i); } }]);
+    });
   }
 
   /* juan */
@@ -467,7 +533,7 @@
       }).join("") + "</div></section>" +
       '<section class="x-sec"><h2>八条经脉</h2><div class="x-grid x-g3">' + MER.map(function (m, i) {
         return '<div class="x-card" style="padding:18px"><div class="x-row" style="justify-content:space-between"><b>' + esc(m.root) + ' <span class="x-muted x-small">' + esc(m.meaning) + "</span></b>" +
-          (S.mer[m.root] ? '<span class="x-tag x-tag--green">已打通</span>' : canOpen(m) ? '<button class="x-chip-btn is-on" data-open="' + i + '">打通 +15</button>' : '<span class="x-tag">未通</span>') + "</div>" + tree(m) + "</div>";
+          (S.mer[m.root] ? '<span class="x-tag x-tag--green">已打通</span>' : canOpen(m) ? '<button class="x-chip-btn is-on" data-open="' + i + '">打通 +15</button>' : '<span class="x-tag">未通</span>') + "</div>" + tree(m) + '<a class="x-chip-btn x-wlink' + (isWeak(m.root) ? " is-red" : "") + '" href="#/mer/' + i + '">' + (isWeak(m.root) ? "薄弱 · " : "") + "专练此经脉 →</a></div>";
       }).join("") + "</div></section>" +
       '<section class="x-sec"><h2>卷末小测 ' + (S.quiz ? '<span class="x-tag x-tag--green">已全对</span>' : '<span class="x-tag x-tag--bronze">全对 +30</span>') + '</h2><div class="x-card" id="quiz">' + (V1.quiz || []).map(function (q, i) {
         return '<div class="x-q"><span>' + (i + 1) + ". " + esc(q.q) + '</span><input class="x-in" data-q="' + i + '" autocomplete="off" spellcheck="false" aria-label="' + esc(q.q) + '"><span class="x-small" data-r="' + i + '"></span></div>';
@@ -518,7 +584,7 @@
       '<article class="x-card x-gf">' + sec.map(function (s) { return '<section class="x-stepsec">' + s + "</section>"; }).join("") + '<div class="x-row" style="margin-top:18px">' + foot + "</div></article>" +
       '<div class="x-row" style="justify-content:space-between;margin-top:18px">' + (n > 1 ? '<a class="x-btn" href="#/juan/1/card/' + (n - 1) + '">← 上一诀</a>' : "<span></span>") + (n < CARDS.length ? '<a class="x-btn" href="#/juan/1/card/' + (n + 1) + '">下一诀 →</a>' : '<a class="x-btn" href="#/juan/1">卷末小测 →</a>') + "</div>";
     var on = function (id, fn) { var e = document.getElementById(id); if (e) e.onclick = fn; };
-    on("nxt", function () { CK.k++; vCard(n); if (CK.k === 2) speak(c.word, 0.9); var l = $$(".x-stepsec"); l[l.length - 1].scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+    on("nxt", function () { CK.k++; vCard(n); if (CK.k === 2) gsay(c.word, 0.9); var l = $$(".x-stepsec"); l[l.length - 1].scrollIntoView({ block: "nearest", behavior: "smooth" }); });
     on("say", function () { gsay(c.word, 0.9); });
     on("sayx", function () { gsay(c.example_en, 0.95); });
     $$("[data-ans]").forEach(function (b) { b.onclick = function () { CK.ans = b.dataset.ans; vCard(n); }; });
@@ -587,6 +653,7 @@
     side(); window.scrollTo(0, 0);
     if (p[0] === "practice") return vPractice(p[1]);
     if (p[0] === "map") return vMap();
+    if (p[0] === "mer") return vMer(Math.max(0, Math.min(MER.length - 1, parseInt(p[1], 10) || 0)));
     if (p[0] === "juan" && p[2] === "card") return vCard(Math.max(1, Math.min(CARDS.length, parseInt(p[3], 10) || 1)));
     if (p[0] === "juan") return vJuan();
     if (p[0] === "cards") return vCards();

@@ -481,11 +481,11 @@
   var MD = null;
   function vMer(i) {
     var m = MER[i], items = merItems(m);
-    if (!MD || MD.i !== i) MD = { i: i, q: null, left: [], miss: 0, pick: null, done: 0 };
+    if (!MD || MD.i !== i) MD = { i: i, q: null, left: [], miss: 0, pick: null, done: 0, gain: [], seen: {} };
     var weakTag = isWeak(m.root) ? '<span class="x-tag x-tag--red">薄弱' + ((S.weak || {})[m.root] ? " · 错 " + S.weak[m.root] + " 次" : "") + "</span>" : (S.mer[m.root] ? '<span class="x-tag x-tag--green">已打通</span>' : "");
     var h = '<p class="x-eye"><a href="#/map">功法图谱</a> / <a href="#/juan/1">' + esc(V1.name) + "</a> / 经脉专练</p>" +
       '<div class="x-row" style="justify-content:space-between"><h1 class="x-h1" style="margin:0">' + esc(m.root) + ' <span class="x-muted" style="font-size:24px">' + esc(m.meaning) + "</span></h1>" + weakTag + "</div>" +
-      '<p class="x-sub">只练这一条经脉，不必从第一诀重来。先听一遍，再做题；做错的会排到后面再考。</p>' +
+      '<p class="x-sub">只练这一条经脉，不必从第一诀重来。先听一遍，再做题；答对的主诀和招式直接记入修炼进度；一轮下来全对，经脉打通、薄弱标记摘掉。</p>' +
       '<div class="x-row" style="gap:6px;margin-bottom:18px">' + MER.map(function (x, k) { return '<a class="x-chip-btn x-wlink' + (k === i ? " is-on" : "") + '" href="#/mer/' + k + '">' + esc(x.root) + (isWeak(x.root) ? ' <span class="x-weak">弱</span>' : "") + "</a>"; }).join("") + "</div>" +
       '<section class="x-sec"><h2>一 · 听一遍</h2><div class="x-card">' + items.map(function (it, k) {
         return '<div class="x-mw"><button class="x-chip-btn" data-say="' + k + '" aria-label="朗读 ' + esc(it.w) + '">🔊</button><b>' + esc(it.w) + '</b><span>' + esc(it.zh) + "</span>" + (it.card ? '<a class="x-small" style="margin-left:auto" href="#/juan/1/card/' + it.card + '">看主诀卡</a>' : "") + "</div>";
@@ -506,19 +506,26 @@
     q2("sayall", function () { var k = 0; (function nx() { if (k >= items.length) return; var it = items[k++]; gsay(it.key in GFA ? it.key : it.w); if (AU) AU.onended = function () { setTimeout(nx, 500); }; else setTimeout(nx, 1500); })(); });
     var others = []; MER.forEach(function (x) { if (x.root !== m.root) merItems(x).forEach(function (it) { if (others.indexOf(it.w) < 0) others.push(it.w); }); });
     function ask() { var it = MD.left.shift(); var own = items.map(function (x) { return x.w; }).filter(function (w) { return w !== it.w; }); var pool = shuffle(own).slice(0, 2).concat(shuffle(others.filter(function (w) { return w !== it.w; }))).slice(0, 3); MD.q = { it: it, opts: shuffle([it.w].concat(pool)) }; MD.pick = null; vMer(i); }
-    q2("go", function () { MD.left = shuffle(items); MD.miss = 0; MD.done = 0; ask(); });
-    q2("again", function () { MD.left = shuffle(items); MD.miss = 0; MD.done = 0; ask(); });
+    q2("go", function () { MD.left = shuffle(items); MD.miss = 0; MD.done = 0; MD.gain = []; MD.seen = {}; ask(); });
+    q2("again", function () { MD.left = shuffle(items); MD.miss = 0; MD.done = 0; MD.gain = []; MD.seen = {}; ask(); });
     $$("[data-o]").forEach(function (b) { b.onclick = function () {
       if (MD.pick !== null) return; MD.pick = +b.dataset.o; var q = MD.q, ok = q.opts[MD.pick] === q.it.w;
       gsay(q.it.key in GFA ? q.it.key : q.it.w);
-      if (!ok) { MD.miss++; S.weak = S.weak || {}; S.weak[m.root] = (S.weak[m.root] || 0) + 1; MD.left.push(q.it); save(); }
+      var it = q.it;
+      if (!ok) { MD.miss++; S.weak = S.weak || {}; S.weak[m.root] = (S.weak[m.root] || 0) + 1; MD.left.push(it); }
+      else {
+        if (it.card) { var cid = CARDS[it.card - 1].id; if (!S.mastered[cid]) { S.mastered[cid] = true; delete S.again[cid]; MD.gain.push({ n: 10, why: "掌握主诀 " + it.w }); } }
+        else if (!S.moves[it.key] && !learnedHead(it.w)) { S.moves[it.key] = true; MD.gain.push({ n: 3, why: "学会招式 " + it.w }); }
+      }
+      save();
       vMer(i);
     }; });
     q2("nq", function () {
       if (MD.left.length) return ask();
       MD.q = null; MD.done = 1; S.weak = S.weak || {};
-      var g = [{ n: 5, why: "专练经脉 " + m.root }];
-      if (!MD.miss) { if (S.weak[m.root]) g.push({ n: 5, why: "补上薄弱经脉" }); delete S.weak[m.root]; }
+      var g = [{ n: 5, why: "专练经脉 " + m.root }].concat(MD.gain); MD.gain = []; MD.seen = {};
+      if (!MD.miss) { if (S.weak[m.root]) g.push({ n: 5, why: "补上薄弱经脉" }); delete S.weak[m.root]; if (!S.mer[m.root]) { S.mer[m.root] = true; g.push({ n: 15, why: "打通经脉 " + m.root }); } }
+      g = g.concat(autoOpen());
       save(); settle("专练 " + m.root, g, [{ label: "好", fn: function () { vMer(i); } }]);
     });
   }

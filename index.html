@@ -320,7 +320,7 @@
   var F = null;
   function vPractice(step) {
     if (!STEPS[step]) step = "zh2en";
-    F = { step: step, items: itemsFor(step), i: 0, checked: false, phase: 0, count: 0, scores: [] };
+    F = { step: step, items: itemsFor(step), i: 0, checked: false, phase: 0, count: 0, scores: {}, ans: {} };
     app.classList.add("is-focus");
     renderF();
   }
@@ -332,27 +332,27 @@
     if (s === "shadow") {
       b = '<p class="x-fkind">跟 读</p><p class="x-prompt x-prompt--en">' + esc(it.en) + '</p><p class="x-prompt-zh">' + esc(it.zh) + "</p>" +
         '<div class="x-row" style="justify-content:center"><button class="x-btn" id="p1">▶ 原速</button><button class="x-btn" id="p2">▶ 慢速</button><button class="x-btn" id="cnt">跟读 ' + F.count + " / 3</button></div>" +
-        '<div class="x-factions" style="justify-content:flex-end"><button class="x-btn x-btn--red" id="nx">' + (F.i + 1 < N ? "下一句 ↵" : "完成 ↵") + "</button></div>";
+        '<div class="x-factions"><div class="x-row">' + prevBtn() + '</div><button class="x-btn x-btn--red" id="nx">' + (F.i + 1 < N ? "下一句 ↵" : "完成 ↵") + "</button></div>";
     } else if (s === "write" && F.phase === 1) {
       var ws = (it.words || []);
       b = '<p class="x-fkind">仿 写</p><p class="x-prompt" style="font-size:26px">用 ' + ws.map(function (x) { return '<b class="x-prompt--en">' + esc(x) + "</b>"; }).join(" 和 ") + " 写一句你自己的话</p>" +
         '<p class="x-prompt-zh">' + esc(it.title) + "</p>" +
         '<textarea class="x-ta" id="ta" placeholder="写下你自己的句子…">' + esc((S.notes["fx_" + w.title + "_" + F.i]) || "") + "</textarea>" +
         (F.checked ? '<div class="x-diff"><p>' + ws.map(function (x) { var has = new RegExp("\\b" + x.slice(0, Math.max(4, x.length - 2)), "i").test(F.last || ""); return '<span class="' + (has ? "x-ok" : "x-miss") + '">' + (has ? "✓ " : "✗ ") + esc(x) + "</span>"; }).join("　") + "</p></div>" : "") +
-        '<div class="x-factions"><span></span><button class="x-btn x-btn--red" id="ck">' + (F.checked ? (F.i + 1 < N ? "下一段 ↵" : "完成 ↵") : "保存 ↵") + "</button></div>";
+        '<div class="x-factions"><div class="x-row">' + prevBtn() + '</div><button class="x-btn x-btn--red" id="ck">' + (F.checked ? (F.i + 1 < N ? "下一段 ↵" : "完成 ↵") : "保存 ↵") + "</button></div>";
     } else {
       var kind = { zh2en: "中 译 英", dictation: "听 写", compare: "对 比", recite12: "背 段", recite34: "背 段", write: "默 写" }[s];
       var prompt = s === "dictation" ? '<button class="x-play" id="p1" aria-label="播放">▶</button><div class="x-row" style="justify-content:center"><button class="x-btn" id="p2">慢速</button></div>' :
         para ? '<p class="x-prompt" style="font-size:24px">' + esc(it.title) + '</p><div class="x-paralist">' + it.sents.map(function (x) { return "<p>" + esc(x.zh) + "</p>"; }).join("") + "</div>" :
         '<p class="x-prompt">' + esc(it.zh) + "</p>";
       b = '<p class="x-fkind">' + kind + "</p>" + prompt + (F.hint ? '<p class="x-hint">' + esc(hintOf(en)) + "</p>" : "") +
-        '<textarea class="x-ta' + (para ? " x-ta--tall" : "") + '" id="ta" placeholder="' + (s === "dictation" ? "听到什么就写什么…" : "在此写出英文…") + '"' + (F.checked ? " readonly" : "") + ">" + esc(F.last || "") + "</textarea>";
+        '<textarea class="x-ta' + (para ? " x-ta--tall" : "") + '" id="ta" placeholder="' + (s === "dictation" ? "听到什么就写什么…" : "在此写出英文…") + '"' + ">" + esc(F.last || "") + "</textarea>";
       if (F.checked) {
         var d = diff(en, F.last || "");
         b += '<div class="x-diff"><p class="x-lab">原 文 · ' + d.score + '%</p><p>' + d.t + '</p><p class="x-lab">你 的</p><p>' + d.u + "</p>" + (s === "dictation" || s === "compare" ? '<p class="x-lab">中 文</p><p class="x-muted" style="font-size:17px">' + esc(para ? it.sents.map(function (x) { return x.zh; }).join("") : it.zh) + "</p>" : "") + "</div>";
         if (s === "compare") b += '<textarea class="x-ta" id="note" style="min-height:70px;font-size:16px" placeholder="记一条：原文哪里比我写得好？">' + esc(S.notes["cmp_" + en.slice(0, 30)] || "") + "</textarea>";
       }
-      b += '<div class="x-factions"><div class="x-row">' + (F.checked ? '<button class="x-btn" id="p1b">▶ 听原文</button>' : '<button class="x-btn" id="hn">查看提示</button>') + '</div><button class="x-btn x-btn--red" id="ck">' + (F.checked ? (F.i + 1 < N ? "下一" + (para ? "段" : "句") + " ↵" : (s === "write" ? "去仿写 ↵" : "完成 ↵")) : "对答案 ↵") + "</button></div>";
+      b += '<div class="x-factions"><div class="x-row">' + prevBtn() + (F.checked ? '<button class="x-btn" id="p1b">▶ 听原文</button><button class="x-btn" id="rd">重答</button>' : '<button class="x-btn" id="hn">查看提示</button>') + '</div><button class="x-btn x-btn--red" id="ck">' + (F.checked ? (F.i + 1 < N ? "下一" + (para ? "段" : "句") + " ↵" : (s === "write" ? "去仿写 ↵" : "完成 ↵")) : "对答案 ↵") + "</button></div>";
     }
     view.innerHTML = '<div class="x-focus">' + top + '<div class="x-fbody">' + b + "</div></div>";
     var src = function (slow) { return para ? it.audio : slow ? it.slow : it.audio; };
@@ -364,33 +364,53 @@
     on("hn", function () { F.hint = !F.hint; F.last = $("#ta").value; renderF(); });
     on("nx", advance);
     on("ck", check);
-    var ta = $("#ta"); if (ta && !ta.readOnly) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+    on("pv", prev);
+    on("rd", function () { F.checked = false; F.last = ""; F.hint = false; delete F.scores[F.i + ":" + F.phase]; renderF(); });
+    var ta = $("#ta");
+    if (ta) {
+      ta.oninput = function () { if (F.checked) { var c = $("#ck"); if (c && ta.value !== F.last) c.textContent = "重新对答案 ↵"; } };
+      if (!F.checked) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+    }
     if (s === "dictation" && !F.checked && !F.autoplayed) { F.autoplayed = true; play(src(false), en, 1); }
   }
   function check() {
     var ta = $("#ta"), w = RECITE[curWeek()] || { title: "" }, it = F.items[F.i];
     if (F.step === "write" && F.phase === 1) {
-      if (!F.checked) { F.last = ta.value; S.notes["fx_" + w.title + "_" + F.i] = ta.value; save(); F.checked = true; return renderF(); }
-      if (F.i + 1 < F.items.length) { F.i++; F.phase = 0; F.checked = false; F.last = ""; F.hint = false; return renderF(); }
-      return finish();
+      if (!F.checked || ta.value !== F.last) { F.last = ta.value; S.notes["fx_" + w.title + "_" + F.i] = ta.value; save(); F.checked = true; return renderF(); }
+      return advance();
     }
-    if (!F.checked) { F.last = ta ? ta.value : ""; F.checked = true; F.scores.push(diff(enOf(it), F.last).score); renderF(); var n = $("#note"); if (n) n.oninput = function () { S.notes["cmp_" + enOf(it).slice(0, 30)] = n.value; save(); }; return; }
-    if (F.step === "write") { F.phase = 1; F.checked = false; F.last = ""; return renderF(); }
+    if (!F.checked || (ta && ta.value !== F.last)) { F.last = ta ? ta.value : ""; F.checked = true; F.scores[F.i + ":" + F.phase] = diff(enOf(it), F.last).score; renderF(); var n = $("#note"); if (n) n.oninput = function () { S.notes["cmp_" + enOf(it).slice(0, 30)] = n.value; save(); }; return; }
+    if (F.step === "write") { saveCur(); F.phase = 1; loadCur(); return renderF(); }
     advance();
   }
+  function curText() { var ta = $("#ta"); if (ta && !F.checked) F.last = ta.value; }
+  function saveCur() { curText(); F.ans[F.i + ":" + F.phase] = { last: F.last, checked: F.checked, count: F.count }; }
+  function loadCur() { var a = F.ans[F.i + ":" + F.phase] || {}; F.last = a.last || ""; F.checked = !!a.checked; F.count = a.count || 0; F.hint = false; F.autoplayed = !!a.checked; }
+  function prevBtn() { return F.i > 0 || F.phase > 0 ? '<button class="x-btn" id="pv">← 上一' + ((F.items[F.i] && F.items[F.i].sents) || F.phase ? "段" : "句") + "</button>" : ""; }
+  function prev() {
+    saveCur();
+    if (F.phase > 0) F.phase = 0;
+    else if (F.i > 0) { F.i--; F.phase = F.step === "write" ? 1 : 0; }
+    else return;
+    loadCur(); renderF();
+  }
   function advance() {
-    if (F.i + 1 < F.items.length) { F.i++; F.checked = false; F.last = ""; F.hint = false; F.count = 0; F.autoplayed = false; return renderF(); }
+    saveCur();
+    if (F.i + 1 < F.items.length) { F.i++; F.phase = 0; loadCur(); return renderF(); }
     finish();
   }
   function finish() {
     var st = STEPS[F.step], first = !doneToday(F.step), t = ymd();
     S.done[t] = S.done[t] || {}; S.done[t][F.step] = true; save();
     F.checked = true; renderF();
-    var avg = F.scores.length ? Math.round(F.scores.reduce(function (a, b) { return a + b; }, 0) / F.scores.length) : null;
+    var sc = Object.keys(F.scores).map(function (k) { return F.scores[k]; }), avg = sc.length ? Math.round(sc.reduce(function (a, b) { return a + b; }, 0) / sc.length) : null;
     settle(st.name + " 完成" + (avg != null ? " · 正确率 " + avg + "%" : ""), first ? [{ n: 20, why: "完成今日 " + st.name }] : [{ n: 0, why: "今日已计过斗气，本次为加练" }], [{ label: "回到今日修炼", go: "#/" }, { label: "再练一遍", fn: function () { vPractice(F.step); } }]);
   }
+  var IME_END = 0;
+  document.addEventListener("compositionend", function () { IME_END = Date.now(); }, true);
   document.addEventListener("keydown", function (e) {
     if (!F || !app.classList.contains("is-focus") || $(".x-modal")) return;
+    if (e.isComposing || e.keyCode === 229 || Date.now() - IME_END < 80) return;
     if (e.key === "Escape") { location.hash = "#/"; return; }
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
       if (e.target && e.target.id === "note") return;

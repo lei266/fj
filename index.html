@@ -126,6 +126,31 @@
       .x-stepsec:first-child { border-top:0; }
       .x-stepsec h3 { margin:0 0 8px; font-size:13px; letter-spacing:.2em; color:var(--x-bronze-t); font-weight:400; }
       @keyframes xin { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+      /* 全屏模式：最小信息，大字，墨色底 */
+      .x-app.is-zen { --x-paper:#1C1E1D; --x-card:#242725; --x-ink:#F2ECE0; --x-line:#3A3D3B; --x-soft:#9E9B92; --x-bronze-t:#D3AE6E; grid-template-columns:minmax(0,1fr); }
+      .x-app.is-zen .x-side, .is-zen .x-fline, .is-zen .x-fkind, .is-zen .x-ftitle, .is-zen .x-fcount, .is-zen .x-exit { display:none; }
+      .is-zen .x-main { max-width:none; padding:0; }
+      .is-zen .x-ftop { padding:0; min-height:0; }
+      .is-zen .x-fbody { max-width:1100px; justify-content:center; padding:8vh 6vw 6vh; gap:3vh; }
+      .is-zen .x-prompt { font-size:clamp(34px,4.6vw,64px); line-height:1.45; }
+      .is-zen .x-prompt-zh { font-size:clamp(18px,1.8vw,26px); }
+      .is-zen .x-paralist { background:none; border:0; color:var(--x-ink); font-size:clamp(22px,2.3vw,34px); line-height:1.7; text-align:center; }
+      .is-zen .x-hint { font-size:clamp(20px,2vw,30px); }
+      .is-zen .x-ta { font-size:clamp(22px,2.2vw,32px); background:transparent; border-color:var(--x-line); min-height:18vh; }
+      .is-zen .x-diff { background:transparent; font-size:clamp(20px,2vw,28px); }
+      .is-zen .x-factions .x-btn:not(.x-btn--red) { opacity:.45; }
+      .is-zen .x-factions .x-btn:hover { opacity:1; }
+      .x-zenbtn { position:fixed; bottom:18px; right:18px; z-index:40; min-height:36px; padding:0 14px; border-radius:999px; border:1px solid var(--x-line); background:var(--x-card); color:var(--x-soft); font-size:14px; opacity:.7; }
+      .x-zenbtn:hover { opacity:1; }
+      .x-zen { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8vh 7vw; box-sizing:border-box; gap:4vh; }
+      .x-zen .x-zlab { color:var(--x-soft); letter-spacing:.3em; font-size:15px; margin:0; }
+      .x-zen h3 { display:none; }
+      .x-zen p { font-size:clamp(28px,3.6vw,52px) !important; line-height:1.55 !important; }
+      .x-zen p.x-muted, .x-zen p.x-small { font-size:clamp(18px,1.7vw,24px) !important; }
+      .x-zen .x-word { font-size:clamp(64px,9vw,128px) !important; }
+      .x-zen .x-row { justify-content:center; }
+      .x-zen .x-tag, .x-zen .x-chip-btn { font-size:clamp(18px,1.8vw,26px) !important; min-height:52px; padding:8px 22px !important; }
+      .x-zen .x-zfoot { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
       .x-word { font-size:52px; font-weight:700; line-height:1.1; margin:0; }
       .x-tile { display:block; background:var(--x-card); border:1px solid var(--x-line); border-radius:16px; padding:16px; min-height:110px; }
       .x-tile:hover { border-color:var(--x-bronze); }
@@ -316,6 +341,31 @@
     $$("[data-int]").forEach(function (b) { b.onclick = function () { S.intensity = b.dataset.int; save(); vToday(); }; });
   }
 
+  /* zen 全屏 */
+  var ZEN = false;
+  function zenOk() { var h = location.hash || ""; return /^#\/practice\//.test(h) || /^#\/juan\/\d+\/card\//.test(h); }
+  function zenBtn() {
+    var b = $("#zenb"); if (!b) { b = document.createElement("button"); b.id = "zenb"; b.className = "x-zenbtn"; b.onclick = function () { setZen(!ZEN); }; document.body.appendChild(b); }
+    b.style.display = zenOk() ? "" : "none"; b.textContent = ZEN ? "退出全屏 ⤢" : "全屏 ⛶"; b.title = ZEN ? "退出全屏（Esc）" : "全屏专注：只留眼前这一步（F）";
+  }
+  function setZen(on) {
+    ZEN = !!on; app.classList.toggle("is-zen", ZEN);
+    var de = document.documentElement;
+    try {
+      if (ZEN && !document.fullscreenElement && de.requestFullscreen) de.requestFullscreen().catch(function () {});
+      if (!ZEN && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+    } catch (e) {}
+    zenBtn(); rerender();
+  }
+  function rerender() { var h = location.hash || ""; if (F && /^#\/practice\//.test(h)) renderF(); else if (/^#\/juan\/\d+\/card\//.test(h)) route(); }
+  document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && ZEN) setZen(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "f" && e.key !== "F") return;
+    var t = e.target; if (t && (t.tagName === "TEXTAREA" || t.tagName === "INPUT")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || !zenOk()) return;
+    e.preventDefault(); setZen(!ZEN);
+  });
+
   /* focus */
   var F = null;
   function vPractice(step) {
@@ -411,7 +461,7 @@
   document.addEventListener("keydown", function (e) {
     if (!F || !app.classList.contains("is-focus") || $(".x-modal")) return;
     if (e.isComposing || e.keyCode === 229 || Date.now() - IME_END < 80) return;
-    if (e.key === "Escape") { location.hash = "#/"; return; }
+    if (e.key === "Escape") { if (ZEN) { setZen(false); return; } location.hash = "#/"; return; }
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
       if (e.target && e.target.id === "note") return;
       e.preventDefault(); var b = $("#ck") || $("#nx"); if (b) b.click();
@@ -617,7 +667,8 @@
     if (k >= 6) sec.push('<h3>七 · 例句</h3><p style="font-size:21px;margin:0">' + esc(c.example_en) + ' <button class="x-chip-btn" id="sayx" aria-label="朗读例句">🔊</button></p><p class="x-muted" style="margin:4px 0 0">' + esc(c.example_zh) + "</p>");
     var foot = k < 7 ? '<button class="x-btn x-btn--red" id="nxt">' + (k === 0 ? "我想好了，看提示" : "下一步：" + CSTEP[k + 1]) + " →</button>" :
       '<button class="x-btn x-btn--green" id="ok">掌握了</button><button class="x-btn" id="ag">再练</button>';
-    view.innerHTML = '<p class="x-eye"><a href="#/map">功法图谱</a> / <a href="#/juan/' + JV + '">' + esc(V1.name) + "</a> / 第 " + n + ' 诀</p><div class="x-row" style="justify-content:space-between;margin-bottom:16px"><h1 class="x-h1" style="margin:0">主诀 ' + pad(n) + " / " + pad(CARDS.length) + "</h1>" + (S.mastered[c.id] ? '<span class="x-tag x-tag--green">已掌握</span>' : "") + "</div>" +
+    if (ZEN) view.innerHTML = '<div class="x-zen"><p class="x-zlab">' + CSTEP[k] + '</p><section class="x-stepsec">' + sec[sec.length - 1] + '</section><div class="x-zfoot">' + foot + "</div></div>";
+    else view.innerHTML = '<p class="x-eye"><a href="#/map">功法图谱</a> / <a href="#/juan/' + JV + '">' + esc(V1.name) + "</a> / 第 " + n + ' 诀</p><div class="x-row" style="justify-content:space-between;margin-bottom:16px"><h1 class="x-h1" style="margin:0">主诀 ' + pad(n) + " / " + pad(CARDS.length) + "</h1>" + (S.mastered[c.id] ? '<span class="x-tag x-tag--green">已掌握</span>' : "") + "</div>" +
       '<div class="x-bar" style="margin-bottom:20px"><i style="width:' + (k + 1) / 8 * 100 + '%;background:var(--x-red)"></i></div>' +
       '<article class="x-card x-gf">' + sec.map(function (s) { return '<section class="x-stepsec">' + s + "</section>"; }).join("") + '<div class="x-row" style="margin-top:18px">' + foot + "</div></article>" +
       '<div class="x-row" style="justify-content:space-between;margin-top:18px">' + (n > 1 ? '<a class="x-btn" href="#/juan/' + JV + '/card/' + (n - 1) + '">← 上一诀</a>' : "<span></span>") + (n < CARDS.length ? '<a class="x-btn" href="#/juan/' + JV + '/card/' + (n + 1) + '">下一诀 →</a>' : '<a class="x-btn" href="#/juan/' + JV + '">卷末小测 →</a>') + "</div>";
@@ -688,6 +739,7 @@
   function route() {
     var h = (location.hash || "#/").replace(/^#/, "") || "/", p = h.split("/").filter(Boolean);
     app.classList.remove("is-focus"); F = p[0] === "practice" ? F : null;
+    if (ZEN && !zenOk()) setZen(false); zenBtn();
     side(); window.scrollTo(0, 0);
     if (p[0] === "practice") return vPractice(p[1]);
     if (p[0] === "map") return vMap();

@@ -126,6 +126,33 @@
       .x-stepsec:first-child { border-top:0; }
       .x-stepsec h3 { margin:0 0 8px; font-size:13px; letter-spacing:.2em; color:var(--x-bronze-t); font-weight:400; }
       @keyframes xin { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+      /* 手感：橡皮擦 / 滑动盖印 / 开卷 */
+      .x-erasewrap { position:relative; }
+      .x-eraser { position:absolute; top:50%; left:-60px; width:58px; height:30px; margin-top:-15px; border-radius:7px; background:linear-gradient(90deg,#E9A6A0 0 38%,#F6F1E7 38%); box-shadow:0 6px 14px rgba(0,0,0,.18); transform:rotate(-8deg); pointer-events:none; animation:xerase .7s ease-in-out forwards; z-index:3; }
+      @keyframes xerase { 0% { left:-60px; top:30%; } 25% { top:70%; } 50% { top:35%; } 75% { top:65%; } 100% { left:calc(100% + 10px); top:45%; } }
+      .is-erasing { animation:xfade .7s ease-in forwards; }
+      @keyframes xfade { to { opacity:0; filter:blur(3px); } }
+      .x-seal-track { position:relative; width:min(340px,100%); height:56px; border-radius:999px; background:var(--x-card); border:1px solid var(--x-line); box-shadow:inset 0 2px 6px rgba(0,0,0,.08); user-select:none; touch-action:none; overflow:hidden; }
+      .x-seal-track .x-seal-txt { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding-left:44px; color:var(--x-soft); letter-spacing:.2em; font-size:15px; pointer-events:none; }
+      .x-seal-track .x-seal-fill { position:absolute; left:0; top:0; bottom:0; width:0; background:rgba(182,61,50,.10); pointer-events:none; }
+      .x-seal-thumb { position:absolute; left:4px; top:4px; width:48px; height:48px; border-radius:10px; border:0; background:var(--x-red); color:#F7F5EF; font-family:"Songti SC","STSong","SimSun",serif; font-size:18px; font-weight:700; box-shadow:0 3px 8px rgba(182,61,50,.35); cursor:grab; z-index:2; }
+      .x-seal-thumb:active { cursor:grabbing; }
+      .x-seal-track.is-sealed .x-seal-thumb { animation:xstamp .45s cubic-bezier(.3,1.6,.5,1) forwards; }
+      @keyframes xstamp { 0% { transform:scale(1.7) rotate(-12deg); opacity:.6; } 70% { transform:scale(.92) rotate(-4deg); opacity:1; } 100% { transform:scale(1) rotate(-6deg); } }
+      .x-pack { position:fixed; inset:0; z-index:55; background:rgba(28,30,29,.82); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; color:#F2ECE0; padding:24px; box-sizing:border-box; }
+      .x-pack-box { position:relative; width:220px; height:300px; cursor:pointer; }
+      .x-pack-top, .x-pack-body { position:absolute; left:0; right:0; background:linear-gradient(160deg,#B63D32,#7E241D); border:1px solid #D3AE6E; box-shadow:0 16px 40px rgba(0,0,0,.45); }
+      .x-pack-top { top:0; height:52px; border-radius:14px 14px 4px 4px; transition:transform .6s cubic-bezier(.5,-0.3,.6,1.4), opacity .6s; border-bottom:2px dashed rgba(247,245,239,.5); }
+      .x-pack-body { top:56px; bottom:0; border-radius:4px 4px 14px 14px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; font-family:"Songti SC","STSong","SimSun",serif; }
+      .x-pack-body b { font-size:34px; letter-spacing:.2em; }
+      .x-pack-body span { font-size:15px; opacity:.85; padding:0 18px; text-align:center; }
+      .x-pack.is-open .x-pack-top { transform:translate(60px,-160px) rotate(28deg); opacity:0; }
+      .x-pack.is-open .x-pack-body { animation:xsink .5s .3s ease forwards; }
+      @keyframes xsink { to { transform:translateY(30px) scale(.9); opacity:0; } }
+      .x-fan { position:absolute; left:50%; top:50%; width:0; height:0; }
+      .x-fan i { position:absolute; width:104px; height:146px; margin:-73px 0 0 -52px; border-radius:10px; background:#F7F5EF; color:#202321; border:1px solid #D3AE6E; display:flex; flex-direction:column; align-items:center; justify-content:center; font-style:normal; font-family:var(--x-serif); font-size:15px; letter-spacing:.08em; box-shadow:0 8px 20px rgba(0,0,0,.35); opacity:0; transform:translate(0,0) scale(.5); transition:transform .6s cubic-bezier(.2,1.2,.4,1), opacity .4s; }
+      .x-fan i small { font-family:"Songti SC","STSong","SimSun",serif; font-size:12px; color:#7A5A26; margin-bottom:6px; letter-spacing:0; }
+      @media (prefers-reduced-motion: reduce) { .x-eraser, .is-erasing, .x-seal-track.is-sealed .x-seal-thumb, .x-pack-body { animation:none !important; } .x-pack-top, .x-fan i { transition:none !important; } }
       /* 全屏模式：最小信息，大字，墨色底 */
       .x-app.is-zen { --x-paper:#1C1E1D; --x-card:#242725; --x-ink:#F2ECE0; --x-line:#3A3D3B; --x-soft:#9E9B92; --x-bronze-t:#D3AE6E; grid-template-columns:minmax(0,1fr); }
       .x-app.is-zen .x-side, .is-zen .x-fline, .is-zen .x-fkind, .is-zen .x-ftitle, .is-zen .x-fcount, .is-zen .x-exit { display:none; }
@@ -341,6 +368,39 @@
     $$("[data-int]").forEach(function (b) { b.onclick = function () { S.intensity = b.dataset.int; save(); vToday(); }; });
   }
 
+  /* 滑动盖印 */
+  function sealSlider(done) {
+    var tr = $("#sealt"), th = $("#ok"); if (!tr || !th) return;
+    var fill = $(".x-seal-fill", tr), x0 = 0, dx = 0, drag = false, fired = false;
+    var max = function () { return Math.max(1, tr.clientWidth - th.offsetWidth - 8); };
+    var set = function (v) { th.style.left = 4 + v + "px"; fill.style.width = v + 30 + "px"; };
+    var fire = function () { if (fired) return; fired = true; set(max()); tr.classList.add("is-sealed"); setTimeout(done, 420); };
+    th.onpointerdown = function (e) { if (fired) return; drag = true; x0 = e.clientX - dx; try { th.setPointerCapture(e.pointerId); } catch (er) {} th.style.transition = "none"; };
+    th.onpointermove = function (e) { if (!drag) return; dx = Math.max(0, Math.min(max(), e.clientX - x0)); set(dx); };
+    th.onpointerup = th.onpointercancel = function () { if (!drag) return; drag = false; if (dx >= max() * 0.85) return fire(); th.style.transition = "left .25s ease"; fill.style.transition = "width .25s ease"; dx = 0; set(0); };
+    th.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fire(); } };
+    th.onclick = function (e) { if (e.detail === 0) fire(); };
+  }
+  /* 开卷 */
+  function openPack(n, then) {
+    var d = volData(n); if (!d) return then();
+    var cs = (d.cards || []).slice(0, 7), cn = (d.name || "").split(" · ");
+    var m = document.createElement("div"); m.className = "x-pack"; m.setAttribute("role", "dialog"); m.setAttribute("aria-label", "开启新卷");
+    m.innerHTML = '<p class="x-eye" style="color:#D3AE6E;margin:0">新 卷 解 锁</p><div class="x-pack-box" id="pkb" tabindex="0" role="button" aria-label="撕开封条"><div class="x-pack-top"></div><div class="x-pack-body"><b>' + esc(cn[0] || "") + "</b><span>" + esc(cn[1] || "") + '</span></div><div class="x-fan">' + cs.map(function (c, i) { return "<i><small>第 " + (i + 1) + " 诀</small>" + esc(c.hint) + "</i>"; }).join("") + '</div></div><p id="pkt" style="margin:0;opacity:.8">点一下，撕开封条</p>';
+    document.body.appendChild(m);
+    var box = $("#pkb", m), opened = false;
+    var go = function () { m.remove(); then(); };
+    var open = function () {
+      if (opened) return go(); opened = true; m.classList.add("is-open");
+      var it = $$(".x-fan i", m), k = it.length;
+      it.forEach(function (el, i) { var a = (i - (k - 1) / 2) * 13; setTimeout(function () { el.style.opacity = 1; el.style.transform = "rotate(" + a + "deg) translate(" + a * 5 + "px," + (Math.abs(a) * 1.2 - 20) + "px)"; }, 450 + i * 70); });
+      $("#pkt", m).textContent = "进入" + (cn[0] || "") + " →";
+      $("#pkt", m).style.cursor = "pointer"; $("#pkt", m).onclick = go;
+    };
+    box.onclick = open; box.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } };
+    box.focus();
+  }
+
   /* zen 全屏 */
   var ZEN = false;
   function zenOk() { var h = location.hash || ""; return /^#\/practice\//.test(h) || /^#\/juan\/\d+\/card\//.test(h); }
@@ -415,7 +475,14 @@
     on("nx", advance);
     on("ck", check);
     on("pv", prev);
-    on("rd", function () { F.checked = false; F.last = ""; F.hint = false; delete F.scores[F.i + ":" + F.phase]; renderF(); });
+    on("rd", function () {
+      var reset = function () { F.checked = false; F.last = ""; F.hint = false; delete F.scores[F.i + ":" + F.phase]; renderF(); };
+      var ta0 = $("#ta"); if (!ta0 || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return reset();
+      var wrap = document.createElement("div"); wrap.className = "x-erasewrap"; ta0.parentNode.insertBefore(wrap, ta0); wrap.appendChild(ta0);
+      var er = document.createElement("span"); er.className = "x-eraser"; wrap.appendChild(er);
+      ta0.classList.add("is-erasing"); var dd = $(".x-diff"); if (dd) dd.classList.add("is-erasing");
+      setTimeout(reset, 720);
+    });
     var ta = $("#ta");
     if (ta) {
       ta.oninput = function () { if (F.checked) { var c = $("#ck"); if (c && ta.value !== F.last) c.textContent = "重新对答案 ↵"; } };
@@ -666,7 +733,7 @@
     if (k >= 5) sec.push('<h3>六 · 招式</h3><div class="x-row">' + c.family.map(function (f) { return '<button class="x-chip-btn' + (S.moves[f] ? " is-green" : "") + '" data-mv="' + esc(f) + '" title="点击听发音">🔊 ' + esc(f) + (S.moves[f] ? " ✓" : " · 学会 +3") + "</button>"; }).join("") + "</div>");
     if (k >= 6) sec.push('<h3>七 · 例句</h3><p style="font-size:21px;margin:0">' + esc(c.example_en) + ' <button class="x-chip-btn" id="sayx" aria-label="朗读例句">🔊</button></p><p class="x-muted" style="margin:4px 0 0">' + esc(c.example_zh) + "</p>");
     var foot = k < 7 ? '<button class="x-btn x-btn--red" id="nxt">' + (k === 0 ? "我想好了，看提示" : "下一步：" + CSTEP[k + 1]) + " →</button>" :
-      '<button class="x-btn x-btn--green" id="ok">掌握了</button><button class="x-btn" id="ag">再练</button>';
+      '<div class="x-seal-track" id="sealt"><div class="x-seal-fill"></div><div class="x-seal-txt">滑动盖印 · 掌握</div><button class="x-seal-thumb" id="ok" aria-label="掌握了（拖到最右，或按回车）">焚</button></div><button class="x-btn" id="ag">再练</button>';
     if (ZEN) view.innerHTML = '<div class="x-zen"><p class="x-zlab">' + CSTEP[k] + '</p><section class="x-stepsec">' + sec[sec.length - 1] + '</section><div class="x-zfoot">' + foot + "</div></div>";
     else view.innerHTML = '<p class="x-eye"><a href="#/map">功法图谱</a> / <a href="#/juan/' + JV + '">' + esc(V1.name) + "</a> / 第 " + n + ' 诀</p><div class="x-row" style="justify-content:space-between;margin-bottom:16px"><h1 class="x-h1" style="margin:0">主诀 ' + pad(n) + " / " + pad(CARDS.length) + "</h1>" + (S.mastered[c.id] ? '<span class="x-tag x-tag--green">已掌握</span>' : "") + "</div>" +
       '<div class="x-bar" style="margin-bottom:20px"><i style="width:' + (k + 1) / 8 * 100 + '%;background:var(--x-red)"></i></div>' +
@@ -679,7 +746,7 @@
     $$("[data-ans]").forEach(function (b) { b.onclick = function () { CK.ans = b.dataset.ans; vCard(n); }; });
     $$("[data-mv]").forEach(function (b) { b.onclick = function () { var f = b.dataset.mv; gsay(f); if (S.moves[f]) return; S.moves[f] = true; addQi(3); toast("学会招式 " + head(f) + " +3 斗气"); vCard(n); }; });
     var go = n < CARDS.length ? "#/juan/" + JV + "/card/" + (n + 1) : "#/juan/" + JV;
-    on("ok", function () {
+    sealSlider(function () {
       var g = [];
       if (!S.mastered[c.id]) { S.mastered[c.id] = true; delete S.again[c.id]; g.push({ n: 10, why: "掌握主诀 " + c.word }); g = g.concat(autoOpen()); }
       save();
@@ -744,7 +811,8 @@
     if (p[0] === "practice") return vPractice(p[1]);
     if (p[0] === "map") return vMap();
     if (p[0] === "mer") { useVol(1); return vMer(Math.max(0, Math.min(MER.length - 1, parseInt(p[1], 10) || 0))); }
-    if (p[0] === "juan") { var jn = parseInt(p[1], 10) || 1; if (!volOpen(jn) || !useVol(jn)) { location.hash = "#/map"; return; } }
+    if (p[0] === "juan") { var jn = parseInt(p[1], 10) || 1; if (!volOpen(jn) || !useVol(jn)) { location.hash = "#/map"; return; }
+      if (jn > 1 && !(S.packs || {})[jn]) { S.packs = S.packs || {}; S.packs[jn] = true; save(); return openPack(jn, route); } }
     if (p[0] === "juan" && p[2] === "mer") return vMer(Math.max(0, Math.min(MER.length - 1, parseInt(p[3], 10) || 0)));
     if (p[0] === "juan" && p[2] === "card") return vCard(Math.max(1, Math.min(CARDS.length, parseInt(p[3], 10) || 1)));
     if (p[0] === "juan") return vJuan();

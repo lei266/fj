@@ -24,7 +24,7 @@
       .x-app button { font:inherit; color:inherit; cursor:pointer; }
       .x-side { position:sticky; top:0; height:100vh; box-sizing:border-box; padding:28px 20px; border-right:1px solid var(--x-line); display:flex; flex-direction:column; gap:28px; background:var(--x-paper); }
       .x-brand { display:flex; align-items:center; gap:12px; }
-      .x-seal { width:52px; height:52px; background:var(--x-red); color:#F7F5EF; border-radius:6px; display:grid; place-items:center; font-size:20px; letter-spacing:2px; writing-mode:vertical-rl; font-weight:700; box-shadow:inset 0 0 0 3px rgba(247,245,239,.25); }
+      .x-seal { width:52px; height:52px; background:var(--x-red); color:#F7F5EF; border-radius:6px; display:grid; place-items:center; font-size:19px; line-height:1.08; text-align:center; font-weight:700; box-shadow:inset 0 0 0 3px rgba(247,245,239,.25); }
       .x-brand small { display:block; color:var(--x-soft); font-size:12px; }
       .x-brand b { font-size:18px; }
       .x-nav { display:flex; flex-direction:column; gap:4px; }
@@ -289,7 +289,7 @@
   function side() {
     var r = realmOf(S.qi), h = location.hash || "#/";
     var on = function (p) { return (p === "#/" ? h === "#/" || h === "" || h === "#" : h.indexOf(p) === 0) ? "is-on" : ""; };
-    $("#side").innerHTML = '<a class="x-brand" href="#/"><span class="x-seal">焚决</span><span><b>焚决</b><small>英语修炼 · v2</small></span></a>' +
+    $("#side").innerHTML = '<a class="x-brand" href="#/"><span class="x-seal">焚<br>决</span><span><b>焚决</b><small>英语修炼 · v2</small></span></a>' +
       '<nav class="x-nav" aria-label="主导航"><a class="' + on("#/") + '" href="#/"><i>◎</i>今日修炼</a><a class="' + (on("#/map") || on("#/juan")) + '" href="#/map"><i>⛰</i>功法图谱</a><a class="' + on("#/cards") + '" href="#/cards"><i>▤</i>词卡库</a><a class="' + on("#/me") + '" href="#/me"><i>✦</i>我的修为</a></nav>' +
       '<div class="x-realm"><p>当前境界</p><h4>' + esc(r.name) + '</h4><div class="x-bar"><i style="width:' + r.into / 60 * 100 + '%"></i></div><p style="margin-top:8px">' + r.into + " / 60 斗气 · 共 " + S.qi + "</p></div>";
   }
@@ -345,9 +345,8 @@
 
   /* today */
   function vToday() {
-    var now = new Date(), step = stepFor(now), w = RECITE[curWeek()] || { title: "（暂无文章）", paras: [] }, st = STEPS[step], done = doneToday(step);
+    var next = -1, now = new Date(), step = stepFor(now), w = RECITE[curWeek()] || { title: "（暂无文章）", paras: [] }, st = STEPS[step], done = doneToday(step);
     var mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7));
-    var next = CARDS.findIndex(function (c) { return !S.mastered[c.id]; });
     var words = []; w.paras.forEach(function (p) { (p.words || []).forEach(function (x) { words.push(x); }); });
     var h = '<p class="x-eye">' + (now.getMonth() + 1) + " 月 " + now.getDate() + " 日 · " + WD[now.getDay()] + '</p><h1 class="x-h1">今日修炼</h1><p class="x-sub">' + esc(G.motto || "") + "</p>" +
       '<div class="x-grid x-g2"><section class="x-card"><div class="x-row" style="justify-content:space-between"><span class="x-tag x-tag--red">今日 · ' + WD[now.getDay()] + '</span><select class="x-select" id="wk" aria-label="选择文章">' +
@@ -356,7 +355,7 @@
       '<div class="x-seg" role="group" aria-label="强度">' + Object.keys(INT).map(function (k) { return '<button data-int="' + k + '" class="' + (S.intensity === k ? "is-on" : "") + '">' + INT[k].name + " " + INT[k].time + (INT[k].n < 99 ? "（" + INT[k].n + "段）" : "") + "</button>"; }).join("") + "</div>" +
       '<p class="x-small x-muted" style="margin:10px 0 20px">本次 ' + itemsFor(step).length + " 项 · 完成 +20 斗气</p>" +
       '<div class="x-row"><a class="x-btn x-btn--red" href="#/practice/' + step + '">' + (done ? "再练一次 →" : "开始修炼 →") + "</a>" + (done ? '<span class="x-tag x-tag--green">今日已完成</span>' : "") + "</div></section>" +
-      (useVol(frontier()) ? "" : "") + '<section class="x-card"><p class="x-eye">功法 · 继续</p><h2 style="margin:0">' + esc(V1.name || "卷一") + '</h2><p class="x-muted x-small">' + mCount() + " / " + CARDS.length + ' 主诀已掌握</p><div class="x-bar" style="margin:8px 0 16px"><i style="width:' + (CARDS.length ? mCount() / CARDS.length * 100 : 0) + '%;background:var(--x-red)"></i></div>' +
+      (useVol(frontier()) ? "" : "") + (next = CARDS.findIndex(function (c) { return !S.mastered[c.id]; }), "") + '<section class="x-card"><p class="x-eye">功法 · 继续</p><h2 style="margin:0">' + esc(V1.name || "卷一") + '</h2><p class="x-muted x-small">' + mCount() + " / " + CARDS.length + ' 主诀已掌握</p><div class="x-bar" style="margin:8px 0 16px"><i style="width:' + (CARDS.length ? mCount() / CARDS.length * 100 : 0) + '%;background:var(--x-red)"></i></div>' +
       (next >= 0 ? '<p style="margin:0 0 16px">下一诀：' + esc(CARDS[next].concept) + '</p><a class="x-btn" href="#/juan/' + JV + '/card/' + (next + 1) + '">继续修炼 →</a>' : '<p>本卷主诀已全部掌握。</p><a class="x-btn" href="#/juan/' + JV + '">卷末小测 →</a>') +
       '<p class="x-small x-muted" style="margin:18px 0 8px">本篇词</p><div class="x-row" style="gap:6px">' + words.map(function (x) { return '<a class="x-chip-btn x-wlink" href="#/cards">' + esc(x) + "</a>"; }).join("") + "</div></section></div>" +
       '<section class="x-sec"><h2>本周七步</h2><div class="x-week">' + ORDER.map(function (k) {
